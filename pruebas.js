@@ -1,0 +1,27 @@
+// node build.js && node pruebas.js
+const fs=require('fs'),path=require('path'),as=require('assert');
+const {calcula,eur}=require('./static/calc.js');
+const ok=(a,b,t)=>as(Math.abs(a-b)<=Math.abs(b)*.004+1e-9,`${t}: ${a} != ${b}`);
+// ejemplos hechos a mano
+let r=calcula('horas',{w:2000,h:4,d:30,f:100},.2);ok(r.q,240,'horas');ok(r.mes,48,'€');ok(r.uni,.4,'hora');
+r=calcula('horas',{w:1500,h:8,d:30,f:50},.2);ok(r.q,180,'termostato');
+r=calcula('anual',{a:240},.2);ok(r.q,20,'nevera');ok(r.ano,48,'nevera año');
+r=calcula('clima',{fg:859.845*3.5,r:7,car:100,h:10,d:30},.2);ok(r.q,150,'clima');
+r=calcula('coche',{c:17,km:1000},.2);ok(r.q,170,'coche');ok(r.uni,3.4,'100km');
+r=calcula('ciclos',{c:.5,n:7},.2);ok(r.q,.5*7*(365/7/12),'ciclos');
+r=calcula('usos',{w:1000,min:60,n:7,f:100},.2);ok(r.q,365/12,'usos');
+r=calcula('agua',{l:100,dt:25,p:0},.2);ok(r.q,100*25*1.163/1000*365/12,'agua');
+r=calcula('pellet',{kw:4.8*.9,ren:90,h:1,d:30,saco:6},.2);ok(r.q,30,'pellet kg');ok(r.mes,12,'pellet €');
+as.equal(eur(.4),'40 céntimos');as.equal(eur(9.5),'9,50 €');as.equal(eur(.01),'1 céntimo');as.equal(eur(1234),'1.234 €');
+// páginas
+const D=path.join(__dirname,'dist'),P=[];(function w(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?w(p):f.endsWith('.html')&&P.push(p)}})(D);
+const T=new Map,De=new Map,mal=[],entran={};
+for(const p of P){const h=fs.readFileSync(p,'utf8'),n=path.relative(D,p);
+ const t=/<title>(.*?)</.exec(h)[1],d=/name="description" content="(.*?)"/.exec(h)[1];
+ if(T.has(t))mal.push('título repetido '+n);T.set(t,n);if(De.has(d))mal.push('desc repetida '+n);De.set(d,n);
+ if((h.match(/<h1/g)||[]).length!=1)mal.push('h1 '+n);if(/undefined|NaN|\$\{|href="@/.test(h.replace(/<script[\s\S]*?<\/script>/g,'')))mal.push('texto roto '+n);
+ const ids=[...h.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);if(new Set(ids).size!=ids.length)mal.push('id repetido '+n);
+ for(const [,u] of h.matchAll(/(?:href|src)="([^"]+)"/g)){if(/^(https?:|mailto:|#)/.test(u))continue;let q=path.resolve(path.dirname(p),u.split('#')[0]);if(fs.existsSync(q)&&fs.statSync(q).isDirectory())q+='/index.html';if(!fs.existsSync(q))mal.push(n+' enlace roto '+u);else entran[path.relative(D,q)]=1}
+ for(const s of h.matchAll(/ld\+json">(.*?)<\/script>/g))JSON.parse(s[1])}
+for(const p of P){const n=path.relative(D,p);if(!entran[n]&&n!='404.html')mal.push('nadie enlaza '+n)}
+if(mal.length){console.log(mal.join('\n'));process.exit(1)}console.log('Bien:',P.length,'páginas');

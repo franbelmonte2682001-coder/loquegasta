@@ -1,0 +1,85 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(barlow-condensed-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:light;--tierra:#f6d327;--verde:#1f7a3a;--azul:#14539a;--marron:#7a3f1f;--tinta:#1a1c20;--gris:#565b63;--raya:#d5d8dc;--chapa:#eef0f1;--t:"Barlow Condensed","Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:17px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--t);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,56px);font-weight:700}
+h2{font-size:clamp(26px,3.6vw,34px);font-weight:700;margin-bottom:12px}
+h3{font-size:22px;font-weight:600;margin:22px 0 6px}
+p{margin:0 0 14px;max-width:68ch}a{color:var(--azul);text-underline-offset:3px}
+ul,ol{padding-left:22px;max-width:66ch}li{margin-bottom:8px}
+.w{max-width:1120px;margin:auto;padding-inline:max(18px,4vw)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+.salta{position:absolute;left:-999px}.salta:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:9}
+header.top{background:var(--tierra)}
+header.top .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:12px}
+.marca{font:700 27px/1 var(--t);color:var(--tinta);text-decoration:none;margin-right:auto;padding:10px 0}
+nav.menu{display:flex;flex-wrap:wrap;gap:0 20px}nav.menu a{color:var(--tinta);font-weight:600;padding:10px 0;text-decoration:none}nav.menu a:hover{text-decoration:underline}
+/* el cable de tierra: verde y amarillo, como en cualquier enchufe */
+.cable{height:10px;background:repeating-linear-gradient(115deg,var(--verde) 0 26px,var(--tierra) 26px 52px)}
+.hero{background:var(--tierra);padding-block:clamp(14px,3vw,34px) clamp(28px,4vw,48px)}
+.hero p.sub{font-size:19px;margin:12px 0 0;max-width:52ch}
+.migas{font-size:15px;margin-bottom:10px}.migas a{color:var(--tinta)}
+main section{padding-block:clamp(28px,4vw,48px)}main section+section{padding-top:0}
+/* contador */
+.contador{background:var(--chapa);border:3px solid var(--tinta);border-radius:14px;padding:18px;text-align:center}
+.contador .rot{font-weight:600;display:block}
+.tambor{display:inline-flex;gap:4px;margin:10px 0 6px;align-items:flex-end}
+.tambor i{font:700 clamp(42px,8vw,62px)/1.15 var(--t);width:.72em;background:linear-gradient(#000,#33363c 30%,#33363c 70%,#000);color:#fff;border-radius:5px;font-style:normal;height:1.15em;overflow:hidden;display:block}
+.tambor i.dec{background:linear-gradient(#7d1010,#b3201c 30%,#b3201c 70%,#7d1010)}
+.tambor i b{display:block;font-weight:700;transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+.tambor i b span{display:block;height:1.15em}
+.tambor em{font:700 34px/1.5 var(--t);padding:0 2px}
+.disco{height:12px;border:2px solid var(--tinta);border-radius:6px;margin:8px auto 10px;max-width:230px;background:linear-gradient(90deg,#b8bdc3 0 46%,#c1201b 46% 54%,#b8bdc3 54%) 0 0/230px;animation:gira var(--v,6s) linear infinite}
+@keyframes gira{to{background-position:230px 0}}
+.contador small{font-size:15px;color:var(--gris);display:block}
+/* cuadro de la luz */
+.inicio{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+.inicio .contador{margin-top:22px}
+.cuadro{background:#fff;border:3px solid var(--tinta);border-radius:14px;min-width:0}
+.cuadro h2{font-size:22px;margin:0;padding:12px 16px;background:var(--tinta);color:#fff;display:flex;justify-content:space-between;position:sticky;top:0;z-index:2;border-radius:9px 9px 0 0}.cuadro h2 b{color:var(--amarillo,#f6d327)}
+.cir{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:6px 14px;border-top:1px solid var(--raya);min-height:56px}
+.cir a{font-weight:600;color:var(--tinta)}.cir output{font:600 21px/1 var(--t);min-width:74px;text-align:right}
+.cir:not(.on) output{color:#6d727a}
+.cir select{font:16px Barlow,Arial;min-height:44px;border:1px solid #8a9098;border-radius:6px;background:#fff;color:inherit;padding:0 6px}
+.pal{appearance:none;width:44px;height:44px;margin:0;border:2px solid var(--tinta);border-radius:6px;background:linear-gradient(var(--chapa) 50%,var(--tinta) 50%);cursor:pointer}
+.pal:checked{background:linear-gradient(var(--verde) 50%,var(--chapa) 50%)}
+.acc{display:flex;flex-wrap:wrap;gap:10px;padding:12px 14px;border-top:1px solid var(--raya)}
+button,.boton{font:600 17px/1.2 Barlow,Arial;min-height:44px;padding:10px 18px;border:2px solid var(--tinta);border-radius:8px;background:#fff;color:var(--tinta);cursor:pointer;text-decoration:none;display:inline-block}
+button.p,.boton.p{background:var(--azul);border-color:var(--azul);color:#fff}
+button:hover,.boton:hover{filter:brightness(.94)}
+/* calculadora */
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start;background:#fff;border:3px solid var(--tinta);border-radius:14px;padding:clamp(16px,3vw,26px);margin-top:24px}
+.calc h2{font-size:24px}.campo{margin-bottom:14px}.campo label{font-weight:600;display:block}
+.campo span.fila{display:grid;grid-template-columns:minmax(0,1fr) 104px 74px;gap:10px;align-items:center}
+.campo small{color:var(--gris);font-size:15px;display:block}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--azul)}
+input[type=number]{font:600 17px Barlow,Arial;height:44px;border:1px solid #8a9098;border-radius:6px;padding:0 8px;width:100%;color:inherit;background:#fff}
+.otros{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:left}
+.otros div{border-top:2px solid var(--tinta);padding-top:6px;font-size:15px}.otros b{display:block;font:700 26px/1.1 var(--t)}
+.resp{font-size:20px;margin:14px 0 0;max-width:62ch}
+.tabla{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--raya);text-align:left;vertical-align:top}
+th{font-weight:600;border-bottom:2px solid var(--tinta)}td.n,th.n{text-align:right;padding-right:0;padding-left:12px;white-space:nowrap}
+caption{text-align:left;color:var(--gris);font-size:15px;caption-side:bottom;padding-top:8px}
+.barra{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 84px;gap:12px;align-items:center;padding:5px 0}
+.barra i{display:block;height:20px;background:var(--azul);min-width:3px}.barra.yo i{background:var(--verde)}.barra.yo{font-weight:600}
+.barra.calor i{background:var(--marron)}.barra.yo.calor i{background:var(--verde)}
+.barra b{font:600 20px/1 var(--t);text-align:right}
+.dos{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.aviso{background:var(--chapa);border-radius:10px;padding:18px 20px}.aviso>:last-child{margin-bottom:0}
+.lista{list-style:none;padding:0;margin:0;max-width:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 28px}
+.lista li{margin:0;border-bottom:1px solid var(--raya);display:flex;gap:10px;justify-content:space-between;align-items:center}
+.lista a{padding:11px 0;font-weight:600}.lista b{font:600 19px var(--t);white-space:nowrap}
+details{border-bottom:1px solid var(--raya);max-width:72ch}summary{font-weight:600;padding:13px 0;cursor:pointer}
+footer{background:var(--tinta);color:#fff;padding-block:30px;margin-top:20px}footer a{color:#fff;margin-right:20px;display:inline-block;padding:8px 0}footer p{margin:14px 0 0;color:#cfd3d8;font-size:15px}
+.fuente{font-size:15px;color:var(--gris)}
+@media(max-width:800px){.inicio,.calc,.dos{grid-template-columns:minmax(0,1fr)}.calc .contador{order:-1}}
+@media(max-width:480px){.cir{grid-template-columns:40px minmax(0,1fr) auto 64px;gap:8px;padding:5px 10px}.cir select{font-size:16px;width:86px;padding:0 2px}.cir output{min-width:0;font-size:19px}.barra{grid-template-columns:minmax(0,118px) minmax(0,1fr) 72px;font-size:15px}.campo span.fila{grid-template-columns:minmax(0,1fr) 92px 60px}td,th{font-size:15px}}
+@media(min-width:801px){.inicio>div:first-child{position:sticky;top:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#b-pot{background:var(--verde)}

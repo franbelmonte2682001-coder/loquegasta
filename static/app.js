@@ -1,0 +1,97 @@
+{
+  const L = window.LQG, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const lee = (k, d) => { try { return JSON.parse(localStorage.getItem('lqg-' + k)) ?? d } catch { return d } };
+  const guarda = (k, v) => { try { localStorage.setItem('lqg-' + k, JSON.stringify(v)) } catch {} };
+  const lim = (x, a, b, d) => { x = parseFloat(String(x).replace(',', '.')); return isFinite(x) ? Math.min(b, Math.max(a, x)) : d };
+  const q = new URLSearchParams(location.search);
+  let precio = lim(q.get('p') ?? lee('precio', .2), .01, 2, .2);
+
+  // contador de ruedas: enteros en negro, céntimos en rojo
+  function tambor(el, x) {
+    const s = Math.min(9999.99, x).toFixed(2).padStart(6, '0');
+    const forma = s.replace(/\d/g, '0');
+    if (el.dataset.f !== forma) {
+      el.dataset.f = forma; let dec = false;
+      el.innerHTML = [...s].map(c => c === '.' ? (dec = true, '<em>,</em>') : `<i${dec ? ' class="dec"' : ''}><b>${'0123456789'.split('').map(n => `<span>${n}</span>`).join('')}</b></i>`).join('') + '<em>€</em>';
+    }
+    const d = s.replace('.', '');
+    $$('b', el).forEach((b, i) => b.style.transform = `translateY(${-d[i] * 10}%)`);
+  }
+  const giro = (c, x) => c.style.setProperty('--v', Math.max(.6, Math.min(14, 60 / Math.max(x, 1))) + 's');
+
+  const f = $('#calc');
+  if (f) {
+    const mod = f.dataset.modelo, ids = $$('[data-c]', f).map(e => e.dataset.c), nums = {};
+    ids.forEach(i => {
+      const n = $('#n-' + i), r = $('#r-' + i); nums[i] = n;
+      if (i === 'precio') n.value = precio; else if (q.has(i)) n.value = lim(q.get(i), +n.min, +n.max, n.value);
+      r.value = n.value;
+      r.addEventListener('input', () => { n.value = r.value; pinta() });
+      n.addEventListener('input', () => { r.value = n.value; pinta() });
+      n.addEventListener('change', () => { n.value = lim(n.value, +n.min, +n.max, n.defaultValue); r.value = n.value; pinta() });
+    });
+    function pinta() {
+      const v = {}; ids.forEach(i => v[i] = lim(nums[i].value, +nums[i].min, +nums[i].max, +nums[i].defaultValue));
+      if (v.precio && v.precio !== precio) { precio = v.precio; guarda('precio', precio) }
+      const o = L.calcula(mod, v, precio);
+      tambor($('.tambor'), o.mes); giro($('.contador'), o.mes);
+      $('#leido').textContent = L.eur(o.mes) + ' al mes';
+      $('#o-uni').textContent = L.eur(o.uni); $('#o-ano').textContent = L.eur(o.ano);
+      $('#o-q').textContent = L.num(o.q) + (mod === 'pellet' ? ' kg de pellet al mes' : ' kWh al mes');
+    }
+    pinta();
+    $('#copia').addEventListener('click', async e => {
+      const u = new URL(location.href); u.search = ''; ids.forEach(i => u.searchParams.set(i === 'precio' ? 'p' : i, nums[i].value));
+      try { await navigator.clipboard.writeText(u.href); e.target.textContent = 'Enlace copiado' } catch { e.target.textContent = 'No se ha podido copiar' }
+    });
+  }
+
+  const cu = $('#cuadro');
+  if (cu) {
+    const filas = $$('.cir', cu), pr = $('#n-precio'), est = lee('cuadro', null);
+    pr.value = precio;
+    if (est) filas.forEach(r => { const s = est[r.dataset.s]; if (s) { $('.pal', r).checked = !!s[0]; if ([...$('select', r).options].some(o => o.value === String(s[1]))) $('select', r).value = s[1] } });
+    function suma() {
+      let t = 0; const g = {};
+      filas.forEach(r => {
+        const on = $('.pal', r).checked, k = +$('select', r).value, e = r.dataset.kwh * k * precio;
+        g[r.dataset.s] = [on ? 1 : 0, k]; r.classList.toggle('on', on); $('output', r).textContent = L.eur(e); if (on) t += e;
+      });
+      tambor($('.tambor'), t); giro($('.contador'), t); $('#leido').textContent = L.eur(t) + ' al mes'; $('#total').textContent = L.eur(t); $('#encima').textContent = L.eur(t * 12);
+      return g;
+    }
+    suma();
+    cu.addEventListener('change', () => guarda('cuadro', suma()));
+    pr.addEventListener('input', () => { const x = parseFloat(pr.value); if (x >= .01 && x <= 2) { precio = x; guarda('precio', x); suma() } });
+    $('#apaga').addEventListener('click', () => { filas.forEach(r => $('.pal', r).checked = false); guarda('cuadro', suma()) });
+  }
+
+  const fr = $('#frig');
+  if (fr) {
+    const p = () => {
+      const v = i => lim($('#' + i).value, 0, 500, 0), m3 = v('f-m2') * v('f-alto');
+      const fg = m3 * 40 * (1 + ($('#f-sol').checked ? .1 : 0) + ($('#f-atico').checked ? .15 : 0) + ($('#f-cocina').checked ? .1 : 0));
+      $('#o-fg').textContent = L.num(Math.round(fg / 50) * 50); $('#o-kw').textContent = L.num(fg / L.FG); $('#o-btu').textContent = L.num(Math.round(fg / L.FG * 3412.14 / 100) * 100);
+    };
+    fr.addEventListener('input', p); p();
+    const cv = { fg: L.FG, kw: 1, btu: 3412.14 };
+    Object.keys(cv).forEach(k => $('#c-' + k).addEventListener('input', e => { const kw = parseFloat(e.target.value) / cv[k]; if (isFinite(kw)) Object.keys(cv).forEach(j => { if (j !== k) $('#c-' + j).value = +(kw * cv[j]).toFixed(j === 'kw' ? 2 : 0) }) }));
+  }
+
+  const po = $('#pot');
+  if (po) {
+    const p = () => {
+      const t = $$('input[type=checkbox]:checked', po).reduce((a, x) => a + +x.value, 0) / 1000, c = +$('#p-con').value;
+      $('#o-pot').textContent = L.num(t) + ' kW'; $('#o-jui').textContent = t > c ? 'Te pasas: es fácil que salte.' : t > c * .85 ? 'Vas muy justo.' : 'Cabe sin problema.';
+      const b = $('#b-pot'); b.style.width = Math.min(100, t / c * 100) + '%'; b.style.background = t > c ? '#b3201c' : '';
+    };
+    po.addEventListener('change', p); p();
+  }
+
+  const b = $('#busca');
+  if (b) b.addEventListener('input', () => {
+    const n = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), t = n(b.value); let h = 0;
+    $$('.lista li').forEach(l => { const ok = n(l.textContent + ' ' + (l.dataset.b || '')).includes(t); l.hidden = !ok; l.style.display = ok ? '' : 'none'; h += ok });
+    $$('.grupo').forEach(g => g.hidden = !$$('li', g).some(l => !l.hidden)); $('#nada').hidden = h > 0;
+  });
+}
