@@ -11,6 +11,7 @@ fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT);
 for (const f of fs.readdirSync('static')) fs.copyFileSync('static/' + f, OUT + '/' + f);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const may = s => s[0].toUpperCase() + s.slice(1);
+const INDEXNOW = '33ba3d4043ab114a802f7c9cdcb94051'; // clave pública para avisar a Bing y otros buscadores
 const paginas = [], A = Object.fromEntries(aparatos.map(a => [a.s, a]));
 for (const a of aparatos) { a.o = calcula(a.mod, a.d, P); a.ruta = `aparatos/${a.s}/` }
 
@@ -147,6 +148,7 @@ fs.writeFileSync(OUT + '/icono.svg', '<svg xmlns="http://www.w3.org/2000/svg" vi
 if (SITIO) {
   fs.writeFileSync(OUT + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(r => `<url><loc>${SITIO}/${r}</loc><lastmod>${ISO}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(OUT + '/CNAME', SITIO.replace(/^https?:\/\//, '') + '\n'); fs.writeFileSync(OUT + '/.nojekyll', '');
+  fs.writeFileSync(`${OUT}/${INDEXNOW}.txt`, INDEXNOW);
 }
 fs.writeFileSync(OUT + '/robots.txt', SITIO ? `User-agent: *\nAllow: /\nSitemap: ${SITIO}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n');
 console.log(paginas.length, 'páginas', SITIO || '(vista previa)');
