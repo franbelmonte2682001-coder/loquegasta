@@ -14,7 +14,7 @@ r=calcula('agua',{l:100,dt:25,p:0},.2);ok(r.q,100*25*1.163/1000*365/12,'agua');
 r=calcula('pellet',{kw:4.8*.9,ren:90,h:1,d:30,saco:6},.2);ok(r.q,30,'pellet kg');ok(r.mes,12,'pellet €');
 as.equal(eur(.4),'40 céntimos');as.equal(eur(9.5),'9,50 €');as.equal(eur(.01),'1 céntimo');as.equal(eur(1234),'1.234 €');
 // páginas
-const D=path.join(__dirname,'dist'),P=[];(function w(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?w(p):f.endsWith('.html')&&P.push(p)}})(D);
+const D=path.resolve(__dirname,process.env.SALIDA||'dist'),P=[];(function w(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?w(p):f.endsWith('.html')&&P.push(p)}})(D);
 const T=new Map,De=new Map,mal=[],entran={};
 for(const p of P){const h=fs.readFileSync(p,'utf8'),n=path.relative(D,p);
  const t=/<title>(.*?)</.exec(h)[1],d=/name="description" content="(.*?)"/.exec(h)[1];

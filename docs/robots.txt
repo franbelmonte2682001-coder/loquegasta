@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://loquegasta.com/sitemap.xml
