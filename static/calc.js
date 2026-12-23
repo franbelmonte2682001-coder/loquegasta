@@ -1,6 +1,6 @@
 // Cálculos de Lo que gasta. Los usan el navegador y build.js: una sola fórmula para todo.
 (function (g) {
-  const SEM = 52 / 12, DIAS = 365 / 12, FG = 859.845;
+  const SEM = 52 / 12, DIAS = 365 / 12, FG = 859.845, GLP = 12.778;
   const M = {
     // potencia (W) x horas al día x días al mes x % del tiempo que calienta de verdad
     horas: v => v.w / 1000 * v.h * v.d * (v.f == null ? 100 : v.f) / 100,
@@ -14,14 +14,16 @@
     agua: v => (v.l * v.dt * 1.163 / 1000 + v.p) * DIAS,
     coche: v => v.c * v.km / 100,
     // kilos de pellet: 4,8 kWh por kilo
-    pellet: v => v.kw / (4.8 * v.ren / 100) * v.h * v.d
+    pellet: v => v.kw / (4.8 * v.ren / 100) * v.h * v.d,
+    // kilos de butano: 12,778 kWh por kilo (Directiva 2012/27/UE, anexo IV)
+    butano: v => v.kw / GLP * v.h * v.d
   };
   function calcula(modelo, v, precio) {
     const q = M[modelo](v);                       // kWh al mes (kg en pellet)
-    const mes = modelo === 'pellet' ? q / 15 * v.saco : q * precio;
+    const mes = modelo === 'pellet' ? q / 15 * v.saco : modelo === 'butano' ? q / 12.5 * v.bot : q * precio;
     const meses = v.m == null ? 12 : v.m;
     let uni = null;
-    if (modelo === 'horas' || modelo === 'clima' || modelo === 'pellet') uni = [mes / (v.h * v.d), 'por hora'];
+    if (modelo === 'horas' || modelo === 'clima' || modelo === 'pellet' || modelo === 'butano') uni = [mes / (v.h * v.d), 'por hora'];
     if (modelo === 'usos') uni = [mes / (v.n * SEM), 'cada vez'];
     if (modelo === 'ciclos') uni = [v.c * precio, 'cada vez'];
     if (modelo === 'coche') uni = [v.c * precio, 'cada 100 km'];
@@ -40,6 +42,9 @@
     return (x >= 100 ? n0.format(x) : corta(n2.format(x)).replace(/,(\d)$/, ',$10')) + ' €';
   }
   const num = x => corta((x >= 100 ? n0 : x >= 10 ? n1 : n2).format(x));
-  const api = { calcula, eur, num, FG, SEM, DIAS };
+  // € por cada kWh de calor que llega a la habitación. r: 1 = 100 %; en la bomba de calor, el SCOP
+  const calor = { bomba: (p, r) => p / r, radiador: p => p, gas: (p, r) => p / r, gasoil: (p, r) => p / (9.9 * r), pellet: (p, r) => p / (15 * 4.8 * r), butano: (p, r) => p / (12.5 * GLP * r) };
+  const UNI = { pellet: 'kg de pellet', butano: 'kg de butano' };
+  const api = { calcula, calor, eur, num, FG, GLP, SEM, DIAS, UNI };
   if (typeof module !== 'undefined') module.exports = api; else g.LQG = api;
 })(this);

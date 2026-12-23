@@ -37,7 +37,7 @@
       tambor($('.tambor'), o.mes); giro($('.contador'), o.mes);
       $('#leido').textContent = L.eur(o.mes) + ' al mes';
       $('#o-uni').textContent = L.eur(o.uni); $('#o-ano').textContent = L.eur(o.ano);
-      $('#o-q').textContent = L.num(o.q) + (mod === 'pellet' ? ' kg de pellet al mes' : ' kWh al mes');
+      $('#o-q').textContent = L.num(o.q) + ' ' + (L.UNI[mod] || 'kWh') + ' al mes';
     }
     pinta();
     $('#copia').addEventListener('click', async e => {
@@ -86,6 +86,19 @@
       const b = $('#b-pot'); b.style.width = Math.min(100, t / c * 100) + '%'; b.style.background = t > c ? '#b3201c' : '';
     };
     po.addEventListener('change', p); p();
+  }
+
+  const ca = $('#cal');
+  if (ca) {
+    const p = () => {
+      const kwh = lim($('#h-kwh').value, 1, 50000, 600), fs = $$('[data-e]', ca).map(r => {
+        const [a, b] = $$('input', r), pr = lim(a.value, .001, 100, +a.defaultValue), re = b ? lim(b.value, +b.min, +b.max, +b.defaultValue) : 1;
+        return [r.dataset.t, L.calor[r.dataset.e](pr, r.dataset.e === 'bomba' ? re : re / 100)];
+      }).sort((x, y) => x[1] - y[1]), m = fs[fs.length - 1][1];
+      $('#h-res').innerHTML = fs.map(([t, v], i) => `<div class="barra calor${i ? '' : ' yo'}"><span>${t}</span><i style="width:${(v / m * 100).toFixed(1)}%"></i><b>${L.eur(v * kwh)}</b></div>`).join('');
+      $('#h-gana').textContent = `Con estos precios gana: ${fs[0][0].toLowerCase()}.`;
+    };
+    ca.addEventListener('input', p); p();
   }
 
   const b = $('#busca');

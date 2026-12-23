@@ -1,6 +1,6 @@
 // Cada aparato: s (dirección), n (nombre), a (con artículo), g (grupo), mod (fórmula de calc.js), d (valores de partida),
 // tabla (variantes), q (títulos), y textos propios. e(kWh) da euros con el precio de referencia.
-const { eur, num, calcula, FG } = require('../static/calc.js');
+const { eur, num, calcula, FG, GLP } = require('../static/calc.js');
 const P = 0.20, e = k => eur(k * P);
 const agua = (l, t) => l * t * 1.163 / 1000;
 module.exports = { P, grupos: { calor: 'Calefacción', frio: 'Frío y aire', agua: 'Agua caliente', cocina: 'Cocina', ropa: 'Ropa y limpieza', ocio: 'Pantallas y ocio', mover: 'Moverse' }, aparatos: [
@@ -202,4 +202,22 @@ module.exports = { P, grupos: { calor: 'Calefacción', frio: 'Frío y aire', agu
   t: [['Cómo calcular el tuyo', 'Busca los Wh en la batería o el cargador. Si solo ves voltios y amperios hora, multiplícalos: 36 V por 12,5 Ah son 450 Wh. Divide entre 1.000 y suma algo más de un 10 % por las pérdidas.'], ['Lo caro no es la luz', `Tres cargas por semana suman ${e(.5 * 156)} al año. En un patinete pesan mucho más las ruedas, los frenos y, con el tiempo, la batería.`]],
   c: ['Usa siempre su cargador.', 'Cárgalo donde puedas verlo, no mientras duermes ni en la salida de casa.', 'Si lo guardas meses, deja la batería a media carga.'],
   f: [['¿Hay que esperar a que se vacíe?', 'No. A las baterías de litio les va mejor no vaciarse del todo.'], ['¿Gasta más una bici eléctrica?', 'Por carga, parecido. Por kilómetro puede gastar menos, porque pedaleas.']] },
+{ s: 'estufa-de-butano', n: 'Estufa de butano', a: 'una estufa de butano', g: 'calor', mod: 'butano', b: 'gas bombona catalitica llama azul', d: { kw: 2.8, h: 5, d: 30, bot: 19.55, m: 4 },
+  tabla: [['Al mínimo, 1,4 kW', { kw: 1.4 }], ['A media, 2,8 kW', { kw: 2.8 }], ['A tope, 4,2 kW', { kw: 4.2 }]],
+  clave: `A media potencia, 2,8 kW, una estufa de butano quema ${num(2.8 / GLP)} kg de gas por hora: ${eur(2.8 / GLP / 12.5 * 19.55)} con la bombona a 19,55 €. A ese ritmo, la bombona dura unas ${Math.round(12.5 * GLP / 2.8)} horas.`,
+  t: [['Más barata que un radiador, con un pero', `Cada kWh de calor sale a ${eur(19.55 / 12.5 / GLP)}, frente a ${e(1)} de un radiador eléctrico. El pero es que quema el aire de la habitación: hay que ventilar, y al abrir se va parte del calor que has pagado.`], ['Humedad en casa', 'Al quemar butano sale vapor de agua, más de un litro por cada kilo de gas. Si ya tienes condensación en las ventanas, esta estufa la empeora.']],
+  c: ['Ventila mientras está encendida: puede producir monóxido de carbono, que no huele.', 'No la uses para dormir ni en baños o dormitorios.', 'Enciéndela a tope solo para arrancar y luego baja la potencia.'],
+  f: [['¿Cuántas bombonas gasta al mes?', `Con 5 horas al día a media potencia, unas ${num(Math.round(2.8 * 150 / GLP / 12.5 * 10) / 10)}.`], ['¿Catalítica o de llama azul?', 'En gasto manda la potencia, no el tipo: a los mismos kW queman el mismo gas. Cambia cómo reparten el calor.']] },
+{ s: 'toallero-electrico', n: 'Toallero eléctrico', a: 'un toallero eléctrico', g: 'calor', mod: 'horas', b: 'radiador bano secatoallas', d: { w: 500, f: 60, h: 3, d: 30, m: 5 },
+  tabla: [['De 100 W, solo toallas', { w: 100, f: 100 }], ['De 300 W', { w: 300 }], ['De 500 W', { w: 500 }], ['De 750 W', { w: 750 }], ['De 500 W, 24 horas', { h: 24 }]],
+  clave: `Un toallero de 500 W que calienta el 60 % del tiempo gasta 0,3 kWh por hora: ${e(.3)}. Con 3 horas al día son ${e(27)} al mes; si se queda puesto todo el día, ${e(216)}.`,
+  t: [['El problema es olvidarlo', `La diferencia entre 3 horas y 24 horas son ${e(189)} al mes. Con un programador de enchufe o el del propio aparato se arregla.`], ['¿Sirve para calentar el baño?', 'Los de 500 W o más templan un baño pequeño si los enciendes un rato antes. Con las toallas encima calienta menos el aire. Para una ducha rápida, un calefactor diez minutos gasta menos.']],
+  c: ['Prográmalo una hora antes de la ducha.', 'Escurre bien las toallas: secarlas es evaporar agua y eso cuesta energía.', 'En verano, desconéctalo.'],
+  f: [['¿Cuánto gasta por secar una toalla?', `Con dos horas a 500 W y el 60 % del tiempo calentando, 0,6 kWh: ${e(.6)}.`], ['¿Gasta más el de agua o el eléctrico?', 'El de agua usa la caldera. Con gas natural, el mismo calor suele salir bastante más barato, pero solo funciona con la calefacción puesta.']] },
+{ s: 'luces-de-navidad', n: 'Luces de Navidad', a: 'unas luces de Navidad', pl: 1, g: 'ocio', mod: 'horas', b: 'arbol guirnalda led bombillas', d: { w: 10, h: 6, d: 30, m: 1 },
+  tabla: [['Una tira LED, 5 W', { w: 5 }], ['Árbol con LED, 10 W', { w: 10 }], ['Árbol y balcón con LED, 40 W', { w: 40 }], ['Bombillas antiguas, 100 W', { w: 100 }], ['Árbol LED, 24 horas', { h: 24 }]],
+  clave: `Un árbol con 10 W de luces LED, 6 horas al día durante 30 días, gasta 1,8 kWh: ${e(1.8)} en toda la Navidad. Con bombillas antiguas de 100 W serían ${e(18)}.`,
+  t: [['LED o de las antiguas', 'Una tira LED suele pedir unos pocos vatios. Las guirnaldas de bombillitas incandescentes, que se notan calientes al tocarlas, gastan muchas veces más. Los vatios vienen en la etiqueta del transformador o de la caja.'], ['¿Merece la pena apagarlas?', `Con LED, dejarlas día y noche en vez de 6 horas sube el gasto del mes de ${e(1.8)} a ${e(7.2)}. Por dinero importa poco; por seguridad, sí: apágalas al acostarte y al salir de casa.`]],
+  c: ['Un temporizador de enchufe evita tener que acordarse.', 'En el balcón usa solo luces marcadas para exterior.', 'No juntes varias tiras en un mismo ladrón sin mirar cuánto aguanta.'],
+  f: [['¿Cuánto gastan por noche?', `Con 10 W y 6 horas, 0,06 kWh: ${e(.06)}.`], ['¿Compensa cambiar las antiguas por LED?', `En este ejemplo ahorras ${e(16.2)} cada Navidad. Una tira nueva se paga en una o dos.`]] },
 ].filter(x => !x.oculto) };
