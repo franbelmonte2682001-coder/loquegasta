@@ -1,0 +1,196 @@
+{
+ "calefactor": {
+  "w": 415,
+  "h": 560,
+  "b": 1
+ },
+ "radiador-de-aceite": {
+  "w": 339,
+  "h": 560,
+  "b": 1
+ },
+ "emisor-termico": {
+  "w": 560,
+  "h": 436,
+  "b": 1
+ },
+ "manta-electrica": {
+  "w": 560,
+  "h": 440,
+  "b": 1
+ },
+ "bomba-de-calor": {
+  "w": 560,
+  "h": 187,
+  "b": 1
+ },
+ "aire-acondicionado": {
+  "w": 560,
+  "h": 560,
+  "b": 1
+ },
+ "ventilador": {
+  "w": 192,
+  "h": 560,
+  "b": 1
+ },
+ "deshumidificador": {
+  "w": 376,
+  "h": 560,
+  "b": 1
+ },
+ "nevera": {
+  "w": 292,
+  "h": 560,
+  "b": 1
+ },
+ "termo-electrico": {
+  "w": 303,
+  "h": 560,
+  "b": 1
+ },
+ "freidora-de-aire": {
+  "w": 560,
+  "h": 560,
+  "b": 1
+ },
+ "microondas": {
+  "w": 560,
+  "h": 350,
+  "b": 1
+ },
+ "placa-de-induccion": {
+  "w": 560,
+  "h": 560,
+  "b": 1
+ },
+ "vitroceramica": {
+  "w": 560,
+  "h": 279,
+  "b": 1
+ },
+ "hervidor": {
+  "w": 483,
+  "h": 560,
+  "b": 1
+ },
+ "lavadora": {
+  "w": 412,
+  "h": 560,
+  "b": 1
+ },
+ "lavavajillas": {
+  "w": 393,
+  "h": 560,
+  "b": 1
+ },
+ "plancha": {
+  "w": 560,
+  "h": 460,
+  "b": 1
+ },
+ "secador-de-pelo": {
+  "w": 317,
+  "h": 560,
+  "b": 1
+ },
+ "television": {
+  "w": 560,
+  "h": 356,
+  "b": 1
+ },
+ "router": {
+  "w": 340,
+  "h": 443,
+  "b": 1
+ },
+ "bombilla-led": {
+  "w": 326,
+  "h": 560,
+  "b": 1
+ },
+ "coche-electrico": {
+  "w": 405,
+  "h": 560,
+  "b": 1
+ },
+ "ducha": {
+  "w": 341,
+  "h": 560,
+  "b": 1
+ },
+ "portatil": {
+  "w": 560,
+  "h": 368,
+  "b": 1
+ },
+ "enchufe": {
+  "w": 254,
+  "h": 560,
+  "b": 1
+ },
+ "horno": {
+  "w": 560,
+  "h": 560,
+  "b": 0,
+  "autor": "Thomas van de Weerd",
+  "url": "https://www.flickr.com/photos/thms/2498951827"
+ },
+ "gasolina": {
+  "w": 560,
+  "h": 560,
+  "b": 0,
+  "autor": "Senado Federal",
+  "url": "https://www.flickr.com/photos/agenciasenado/16330953910"
+ },
+ "banera": {
+  "w": 560,
+  "h": 560,
+  "b": 0,
+  "autor": "Darius Dunlap",
+  "url": "https://www.flickr.com/photos/dariusdunlap/15739487459"
+ },
+ "patinete-electrico": {
+  "w": 560,
+  "h": 560,
+  "b": 0,
+  "autor": "jean-louis Zimmermann",
+  "url": "https://www.flickr.com/photos/jeanlouis_zimmermann/14601470007"
+ },
+ "estufa-de-butano": {
+  "w": 560,
+  "h": 560,
+  "b": 0,
+  "autor": "pika1935",
+  "url": "https://www.flickr.com/photos/93256705@N05/8799974304"
+ },
+ "estufa-de-pellets": {
+  "w": 560,
+  "h": 560,
+  "b": 0,
+  "autor": "EnergieAgentur.NRW",
+  "url": "https://www.flickr.com/photos/energieagentur-nrw/10153122475"
+ },
+ "bombona-de-butano": {
+  "w": 560,
+  "h": 560,
+  "b": 0,
+  "autor": "Fotos GOVBA",
+  "url": "https://www.flickr.com/photos/agecombahia/6050734767"
+ },
+ "toallero-electrico": {
+  "w": 560,
+  "h": 560,
+  "b": 0
+ },
+ "luces-de-navidad": {
+  "w": 560,
+  "h": 560,
+  "b": 0
+ },
+ "ordenador": {
+  "w": 560,
+  "h": 560,
+  "b": 0
+ }
+}

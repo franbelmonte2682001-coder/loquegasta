@@ -6,7 +6,6 @@
   const q = new URLSearchParams(location.search);
   let precio = lim(q.get('p') ?? lee('precio', .2), .01, 2, .2);
 
-  const cts = x => x < 1 ? L.num(x * 100) + ' cts.' : L.eur(x);
 
   const f = $('#calc');
   if (f) {
@@ -39,14 +38,14 @@
   if (cu) {
     const filas = $$('.cir', cu), pr = $('#n-precio'), est = lee('cuadro', null);
     pr.value = precio;
-    if (est) filas.forEach(r => { const s = est[r.dataset.s]; if (s) { $('.pal', r).checked = !!s[0]; if ([...$('select', r).options].some(o => o.value === String(s[1]))) $('select', r).value = s[1] } });
+    if (est) filas.forEach(r => { const s = est[r.dataset.s]; if (s) $('.pal', r).checked = !!s[0] });
     function suma() {
       let t = 0; const g = {};
       filas.forEach(r => {
-        const on = $('.pal', r).checked, k = +$('select', r).value, e = r.dataset.kwh * k * precio;
-        g[r.dataset.s] = [on ? 1 : 0, k]; r.classList.toggle('on', on); $('output', r).textContent = cts(e); if (on) t += e;
+        const on = $('.pal', r).checked, e = r.dataset.kwh * precio;
+        g[r.dataset.s] = [on ? 1 : 0]; r.classList.toggle('on', on); $('output', r).innerHTML = L.pre(e); if (on) t += e;
       });
-      $('.tambor').textContent = L.eur(t); $('#leido').textContent = L.eur(t) + ' al mes'; $('#encima').textContent = L.eur(t * 12);
+      $('.tambor').textContent = L.eur(t); $('#leido').textContent = L.eur(t) + ' al mes';
       return g;
     }
     suma();
@@ -72,7 +71,7 @@
     const p = () => {
       const t = $$('input[type=checkbox]:checked', po).reduce((a, x) => a + +x.value, 0) / 1000, c = +$('#p-con').value;
       $('#o-pot').textContent = L.num(t) + ' kW'; $('#o-jui').textContent = t > c ? 'Te pasas: es fácil que salte.' : t > c * .85 ? 'Vas muy justo.' : 'Cabe sin problema.';
-      const b = $('#b-pot'); b.style.width = Math.min(100, t / c * 100) + '%'; b.style.background = t > c ? '#b3201c' : '';
+      const b = $('#b-pot'); b.style.width = Math.min(100, t / c * 100) + '%'; b.style.background = t > c ? '#d0121b' : '';
     };
     po.addEventListener('change', p); p();
   }

@@ -44,10 +44,12 @@
     if (c < 99.5) { const t = c < 9.95 ? corta(n1.format(c)) : n0.format(c); return t + (t === '1' ? ' céntimo' : ' céntimos') }
     return (x >= 100 ? n0.format(x) : corta(n2.format(x)).replace(/,(\d)$/, ',$10')) + ' €';
   }
+  // precio de folleto: euros grandes y céntimos pequeños arriba
+  const pre = x => x < .995 ? eur(x).replace(/ céntimos?$/, ' <i>cts.</i>') : eur(x).replace(/,(\d+) €/, '<sup>,$1</sup> €');
   const num = x => corta((x >= 100 ? n0 : x >= 10 ? n1 : n2).format(x));
   // € por cada kWh de calor que llega a la habitación. r: 1 = 100 %; en la bomba de calor, el SCOP
   const calor = { bomba: (p, r) => p / r, radiador: p => p, gas: (p, r) => p / r, gasoil: (p, r) => p / (9.9 * r), pellet: (p, r) => p / (15 * 4.8 * r), butano: (p, r) => p / (12.5 * GLP * r) };
   const UNI = { pellet: 'kg de pellet', butano: 'kg de butano', gas: 'kWh de gas', gasoil: 'litros de gasoil' };
-  const api = { calcula, calor, eur, num, FG, GLP, SEM, DIAS, UNI };
+  const api = { calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
   if (typeof module !== 'undefined') module.exports = api; else g.LQG = api;
 })(this);
