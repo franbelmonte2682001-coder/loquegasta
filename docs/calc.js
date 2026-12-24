@@ -22,6 +22,7 @@
     gasoil: v => v.kw / (9.9 * v.ren / 100) * v.h * v.d
   };
   function calcula(modelo, v, precio) {
+    if (v.d === 30.4) v = { ...v, d: DIAS };        // en pantalla 30,4; en la cuenta, 365 / 12
     const q = M[modelo](v);                       // kWh al mes (kg en pellet)
     const mes = modelo === 'pellet' ? q / 15 * v.saco : modelo === 'butano' ? q / 12.5 * v.bot : modelo === 'gas' ? q * v.pg : modelo === 'gasoil' ? q * v.po : q * precio;
     const meses = v.m == null ? 12 : v.m;
@@ -45,7 +46,7 @@
     return (x >= 100 ? n0.format(x) : corta(n2.format(x)).replace(/,(\d)$/, ',$10')) + ' €';
   }
   // precio de folleto: euros grandes y céntimos pequeños arriba
-  const pre = x => x < .995 ? eur(x).replace(/ céntimos?$/, ' <i>cts.</i>') : eur(x).replace(/,(\d+) €/, '<sup>,$1</sup> €');
+  const pre = x => x < .995 ? eur(x).replace(/ céntimos$/, ' <i>cts.</i>').replace(/ céntimo$/, ' <i>ct.</i>') : eur(x).replace(/,(\d+) €/, '<sup>,$1</sup> €');
   const num = x => corta((x >= 100 ? n0 : x >= 10 ? n1 : n2).format(x));
   // € por cada kWh de calor que llega a la habitación. r: 1 = 100 %; en la bomba de calor, el SCOP
   const calor = { bomba: (p, r) => p / r, radiador: p => p, gas: (p, r) => p / r, gasoil: (p, r) => p / (9.9 * r), pellet: (p, r) => p / (15 * 4.8 * r), butano: (p, r) => p / (12.5 * GLP * r) };
