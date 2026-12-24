@@ -1,0 +1,31 @@
+// Títulos ajustados a lo que la gente escribe en Google y enlaces entre páginas que van juntas.
+module.exports = {
+  // Solo promete lo que la página enseña. Máximo, 62 letras.
+  TITULOS: {
+    calefactor: 'Cuánto gasta un calefactor de 2000 W por hora y al mes',
+    'radiador-de-aceite': 'Cuánto gasta un radiador de aceite por hora y al mes',
+    'estufa-de-pellets': 'Cuánto gasta una estufa de pellets por hora y al mes',
+    'manta-electrica': 'Cuánto gasta una manta eléctrica por noche y al mes',
+    deshumidificador: 'Cuánto gasta un deshumidificador al día y al mes en euros',
+    'termo-electrico': 'Cuánto gasta un termo eléctrico de 50, 80 y 100 litros',
+    'bomba-de-calor': 'Cuánto gasta el aire acondicionado en calor, por hora y al mes',
+    nevera: 'Cuánto gasta una nevera al día y al mes en euros',
+    congelador: 'Cuánto gasta un congelador o un arcón al mes en euros',
+    television: 'Cuánto gasta una tele por hora, de 32 a 75 pulgadas'
+  },
+  // aparato → [ruta, texto]
+  ENLACES: {
+    calefactor: [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'emisor-termico': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['potencia/', '¿Saltará la luz?']],
+    'estufa-de-pellets': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'estufa-de-butano': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'calefaccion-de-gas': [['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'calefaccion-de-gasoil': [['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'bomba-de-calor': [['frigorias/', '¿Cuántas frigorías necesito?'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'aire-acondicionado': [['frigorias/', '¿Cuántas frigorías necesito?']],
+    'pellets-o-aire-acondicionado': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco']],
+    'estufa-de-butano-o-radiador-electrico': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['radiador-1000-1500-2000-w/', 'Radiadores por vatios']],
+    'calefactor-o-radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios']]
+  }
+};
