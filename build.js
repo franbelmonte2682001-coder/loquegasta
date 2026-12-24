@@ -11,6 +11,8 @@ if (SITIO && (!TIT || !MAIL)) throw Error('Para publicar hacen falta TITULAR y C
 const OUT = path.resolve(__dirname, process.env.SALIDA || 'dist'), FECHA = '24 de diciembre de 2026', ISO = '2026-12-24', MARCA = 'Lo que gasta';
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT);
 for (const f of fs.readdirSync('static')) fs.copyFileSync('static/' + f, OUT + '/' + f);
+// Huella de los archivos: si cambian, el navegador no usa la copia vieja.
+const VER = require('crypto').createHash('sha1').update(['calc.js', 'app.js', 'estilo.css'].map(f => fs.readFileSync('static/' + f)).join('')).digest('hex').slice(0, 8);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const may = s => s[0].toUpperCase() + s.slice(1);
 const INDEXNOW = '33ba3d4043ab114a802f7c9cdcb94051'; // clave pública para avisar a Bing y otros buscadores
@@ -29,13 +31,13 @@ function pagina({ ruta, titulo, desc, cuerpo, ld = [], oculta, js = true }) {
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(desc)}">
 ${SITIO && !oculta ? `<link rel="canonical" href="${SITIO}/${ruta}"><meta property="og:url" content="${SITIO}/${ruta}">` : '<meta name="robots" content="noindex">'}
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES">${SITIO ? `<meta property="og:image" content="${SITIO}/compartir.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ''}<meta name="theme-color" content="#f6d327">
-<link rel="icon" href="${raiz}icono.svg" type="image/svg+xml"><link rel="preload" href="${raiz}barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${raiz}estilo.css">
+<link rel="icon" href="${raiz}icono.svg" type="image/svg+xml"><link rel="preload" href="${raiz}barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${raiz}estilo.css?v=${VER}">
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('')}</head><body>
 <a class="salta" href="#main">Ir al contenido</a>
 <header class="top"><div class="w"><a class="marca" href="@">${MARCA}</a><nav class="menu" aria-label="Principal"><a href="@aparatos/">Aparatos</a><a href="@comparar/">Comparar</a><a href="@frigorias/">Frigorías</a><a href="@potencia/">¿Salta la luz?</a><a href="@calefaccion-mas-barata/">Calefacción</a></nav></div></header>
 <main id="main">${cuerpo}</main>
 <div class="cable"></div><footer style="margin-top:0"><div class="w"><nav aria-label="Pie"><a href="@calculadora/">Calculadora de vatios a euros</a><a href="@precio-de-la-luz/">Precio de la luz</a><a href="@para-tu-web/">Pon la calculadora en tu web</a><a href="@metodo/">Fuentes y método</a><a href="@contacto/">Contacto</a><a href="@privacidad/">Privacidad</a><a href="@aviso-legal/">Aviso legal</a></nav><p>Los resultados son estimaciones con los datos que ves en pantalla. Tu factura incluye además una parte fija.</p></div></footer>
-${js ? `<script src="${raiz}calc.js"></script><script src="${raiz}app.js"></script>` : ''}${SITIO ? CONTADOR : ''}</body></html>
+${js ? `<script src="${raiz}calc.js?v=${VER}"></script><script src="${raiz}app.js?v=${VER}"></script>` : ''}${SITIO ? CONTADOR : ''}</body></html>
 `;
   const f = path.join(OUT, ruta, ruta.endsWith('.html') ? '' : 'index.html');
   fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, enl(html));
@@ -125,7 +127,7 @@ pagina({ ruta: 'precio-de-la-luz/', titulo: 'Precio del kWh: cuál es el tuyo y 
 <section class="w"><div class="dos"><div><h2>Dónde está en la factura</h2><ol><li>Busca el apartado de energía consumida. Verás algo como «250 kWh × 0,14 €/kWh».</li><li>Ese precio suele ir sin impuestos. Multiplícalo por 1,0511 (impuesto eléctrico, 5,11 %) y luego por 1,21 (IVA). En ese ejemplo, 0,14 € se quedan en ${num(.14 * 1.0511269632 * 1.21)} €.</li><li>Si tienes tres precios según la hora, usa el de las horas en que enciendes el aparato.</li></ol><p>En Canarias, Ceuta y Melilla los impuestos son otros. El IVA de la luz puede cambiar: comprueba el que aparece en tu última factura.</p></div><div><div class="aviso"><h2>¿Y la parte fija?</h2><p>La potencia contratada y el alquiler del contador se pagan igual aunque no enciendas nada. Por eso no la sumamos al gasto de un aparato.</p></div></div></div></section>
 <section class="w"><h2>Lo que pagan los hogares en España</h2>${barras(EURO.map(([t, v]) => [t, v]))}<p style="margin-top:18px">Cuanto menos gastas, más caro parece cada kWh, porque la parte fija se reparte entre menos. En los hogares que más consumen casi desaparece, y el precio baja a unos 0,20 €. De ahí sale el precio con el que empieza esta web.</p><p class="fuente">Fuente: Eurostat, <a href="https://doi.org/10.2908/NRG_PC_204">precios de la electricidad para hogares (nrg_pc_204)</a>, primer semestre de 2026, impuestos incluidos. Consultado el ${FECHA}. La explicación es nuestra, no de Eurostat.</p></section>` });
 
-require('./data/invierno.js')({ pagina, migas, ldMigas, barras, SITIO, OUT, FECHA, A });
+require('./data/invierno.js')({ VER, pagina, migas, ldMigas, barras, SITIO, OUT, FECHA, A });
 
 // ---------- portada ----------
 const PORT = [['calefactor', 1], ['radiador-de-aceite', 0], ['bomba-de-calor', 0], ['estufa', 0], ['termo-electrico', 1], ['nevera', 1], ['lavadora', 1], ['secadora', 0], ['lavavajillas', 1], ['horno', 1], ['freidora-de-aire', 0], ['placa-de-induccion', 1], ['television', 1], ['ordenador', 0], ['router', 1], ['aire-acondicionado', 0], ['coche-electrico', 0]].filter(([s]) => A[s]);

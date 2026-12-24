@@ -24,7 +24,7 @@ for(const p of P){const h=fs.readFileSync(p,'utf8'),n=path.relative(D,p);
  if(T.has(t))mal.push('título repetido '+n);T.set(t,n);if(De.has(d))mal.push('desc repetida '+n);De.set(d,n);
  if((h.match(/<h1/g)||[]).length!=1)mal.push('h1 '+n);if(/undefined|NaN|\$\{|href="@/.test(h.replace(/<script[\s\S]*?<\/script>/g,'')))mal.push('texto roto '+n);
  const ids=[...h.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);if(new Set(ids).size!=ids.length)mal.push('id repetido '+n);
- for(const [,u] of h.matchAll(/(?:href|src)="([^"]+)"/g)){if(/^(https?:|mailto:|#)/.test(u))continue;let q=path.resolve(path.dirname(p),u.split('#')[0]);if(fs.existsSync(q)&&fs.statSync(q).isDirectory())q+='/index.html';if(!fs.existsSync(q))mal.push(n+' enlace roto '+u);else entran[path.relative(D,q)]=1}
+ for(const [,u] of h.matchAll(/(?:href|src)="([^"]+)"/g)){if(/^(https?:|mailto:|#)/.test(u))continue;let q=path.resolve(path.dirname(p),u.split(/[#?]/)[0]);if(fs.existsSync(q)&&fs.statSync(q).isDirectory())q+='/index.html';if(!fs.existsSync(q))mal.push(n+' enlace roto '+u);else entran[path.relative(D,q)]=1}
  for(const s of h.matchAll(/ld\+json">(.*?)<\/script>/g))JSON.parse(s[1])}
 for(const p of P){const n=path.relative(D,p);if(!entran[n]&&n!='404.html')mal.push('nadie enlaza '+n)}
 if(mal.length){console.log(mal.join('\n'));process.exit(1)}console.log('Bien:',P.length,'páginas');
