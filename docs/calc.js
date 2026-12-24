@@ -16,14 +16,17 @@
     // kilos de pellet: 4,8 kWh por kilo
     pellet: v => v.kw / (4.8 * v.ren / 100) * v.h * v.d,
     // kilos de butano: 12,778 kWh por kilo (Directiva 2012/27/UE, anexo IV)
-    butano: v => v.kw / GLP * v.h * v.d
+    butano: v => v.kw / GLP * v.h * v.d,
+    // kWh de gas natural y litros de gasoil (9,9 kWh por litro)
+    gas: v => v.kw / (v.ren / 100) * v.h * v.d,
+    gasoil: v => v.kw / (9.9 * v.ren / 100) * v.h * v.d
   };
   function calcula(modelo, v, precio) {
     const q = M[modelo](v);                       // kWh al mes (kg en pellet)
-    const mes = modelo === 'pellet' ? q / 15 * v.saco : modelo === 'butano' ? q / 12.5 * v.bot : q * precio;
+    const mes = modelo === 'pellet' ? q / 15 * v.saco : modelo === 'butano' ? q / 12.5 * v.bot : modelo === 'gas' ? q * v.pg : modelo === 'gasoil' ? q * v.po : q * precio;
     const meses = v.m == null ? 12 : v.m;
     let uni = null;
-    if (modelo === 'horas' || modelo === 'clima' || modelo === 'pellet' || modelo === 'butano') uni = [mes / (v.h * v.d), 'por hora'];
+    if (modelo === 'horas' || modelo === 'clima' || modelo === 'pellet' || modelo === 'butano' || modelo === 'gas' || modelo === 'gasoil') uni = [mes / (v.h * v.d), 'por hora'];
     if (modelo === 'usos') uni = [mes / (v.n * SEM), 'cada vez'];
     if (modelo === 'ciclos') uni = [v.c * precio, 'cada vez'];
     if (modelo === 'coche') uni = [v.c * precio, 'cada 100 km'];
@@ -44,7 +47,7 @@
   const num = x => corta((x >= 100 ? n0 : x >= 10 ? n1 : n2).format(x));
   // € por cada kWh de calor que llega a la habitación. r: 1 = 100 %; en la bomba de calor, el SCOP
   const calor = { bomba: (p, r) => p / r, radiador: p => p, gas: (p, r) => p / r, gasoil: (p, r) => p / (9.9 * r), pellet: (p, r) => p / (15 * 4.8 * r), butano: (p, r) => p / (12.5 * GLP * r) };
-  const UNI = { pellet: 'kg de pellet', butano: 'kg de butano' };
+  const UNI = { pellet: 'kg de pellet', butano: 'kg de butano', gas: 'kWh de gas', gasoil: 'litros de gasoil' };
   const api = { calcula, calor, eur, num, FG, GLP, SEM, DIAS, UNI };
   if (typeof module !== 'undefined') module.exports = api; else g.LQG = api;
 })(this);

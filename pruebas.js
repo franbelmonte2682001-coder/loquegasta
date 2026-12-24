@@ -13,6 +13,7 @@ r=calcula('usos',{w:1000,min:60,n:7,f:100},.2);ok(r.q,365/12,'usos');
 r=calcula('agua',{l:100,dt:25,p:0},.2);ok(r.q,100*25*1.163/1000*365/12,'agua');
 r=calcula('pellet',{kw:4.8*.9,ren:90,h:1,d:30,saco:6},.2);ok(r.q,30,'pellet kg');ok(r.mes,12,'pellet €');
 r=calcula('butano',{kw:12.778/10,h:1,d:30,bot:20},.2);ok(r.q,3,'butano kg');ok(r.mes,4.8,'butano €');
+r=calcula('gas',{kw:9,ren:90,pg:.064,h:2,d:30},.2);ok(r.q,600,'gas kWh');ok(r.mes,38.4,'gas €');r=calcula('gasoil',{kw:9.9,ren:100,po:1.1,h:3,d:10},.2);ok(r.q,30,'gasoil l');ok(r.uni,1.1,'gasoil hora');
 const {calor}=require('./static/calc.js');ok(calor.bomba(.2,4),.05,'bomba');ok(calor.pellet(6,.88),.0947,'pellet kWh');ok(calor.butano(19.55,1),.1224,'butano kWh');ok(calor.gas(.063,.9),.07,'gas');
 as.equal(eur(.4),'40 céntimos');as.equal(eur(9.5),'9,50 €');as.equal(eur(.01),'1 céntimo');as.equal(eur(1234),'1.234 €');
 // páginas
