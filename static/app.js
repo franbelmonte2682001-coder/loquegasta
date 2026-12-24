@@ -6,18 +6,7 @@
   const q = new URLSearchParams(location.search);
   let precio = lim(q.get('p') ?? lee('precio', .2), .01, 2, .2);
 
-  // contador de ruedas: enteros en negro, céntimos en rojo
-  function tambor(el, x) {
-    const s = Math.min(9999.99, x).toFixed(2).padStart(6, '0');
-    const forma = s.replace(/\d/g, '0');
-    if (el.dataset.f !== forma) {
-      el.dataset.f = forma; let dec = false;
-      el.innerHTML = [...s].map(c => c === '.' ? (dec = true, '<em>,</em>') : `<i${dec ? ' class="dec"' : ''}><b>${'0123456789'.split('').map(n => `<span>${n}</span>`).join('')}</b></i>`).join('') + '<em>€</em>';
-    }
-    const d = s.replace('.', '');
-    $$('b', el).forEach((b, i) => b.style.transform = `translateY(${-d[i] * 10}%)`);
-  }
-  const giro = (c, x) => c.style.setProperty('--v', Math.max(.6, Math.min(14, 60 / Math.max(x, 1))) + 's');
+  const cts = x => x < 1 ? L.num(x * 100) + ' cts.' : L.eur(x);
 
   const f = $('#calc');
   if (f) {
@@ -34,7 +23,7 @@
       const v = {}; ids.forEach(i => v[i] = lim(nums[i].value, +nums[i].min, +nums[i].max, +nums[i].defaultValue));
       if (v.precio && v.precio !== precio) { precio = v.precio; guarda('precio', precio) }
       const o = L.calcula(mod, v, precio);
-      tambor($('.tambor'), o.mes); giro($('.contador'), o.mes);
+      $('.tambor').textContent = L.eur(o.mes);
       $('#leido').textContent = L.eur(o.mes) + ' al mes';
       $('#o-uni').textContent = L.eur(o.uni); $('#o-ano').textContent = L.eur(o.ano);
       $('#o-q').textContent = L.num(o.q) + ' ' + (L.UNI[mod] || 'kWh') + ' al mes';
@@ -55,9 +44,9 @@
       let t = 0; const g = {};
       filas.forEach(r => {
         const on = $('.pal', r).checked, k = +$('select', r).value, e = r.dataset.kwh * k * precio;
-        g[r.dataset.s] = [on ? 1 : 0, k]; r.classList.toggle('on', on); $('output', r).textContent = L.eur(e); if (on) t += e;
+        g[r.dataset.s] = [on ? 1 : 0, k]; r.classList.toggle('on', on); $('output', r).textContent = cts(e); if (on) t += e;
       });
-      tambor($('.tambor'), t); giro($('.contador'), t); $('#leido').textContent = L.eur(t) + ' al mes'; $('#total').textContent = L.eur(t); $('#encima').textContent = L.eur(t * 12);
+      $('.tambor').textContent = L.eur(t); $('#leido').textContent = L.eur(t) + ' al mes'; $('#encima').textContent = L.eur(t * 12);
       return g;
     }
     suma();
