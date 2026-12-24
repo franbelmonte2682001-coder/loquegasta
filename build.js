@@ -3,6 +3,7 @@
 const fs = require('fs'), path = require('path');
 const { calcula, eur, num, FG, UNI } = require('./static/calc.js');
 const { aparatos, grupos, P } = require('./data/aparatos.js');
+const REF = require('./data/refuerzos.js');
 const guias = require('./data/guias.js');
 const SITIO = (process.env.SITIO || '').replace(/\/$/, ''), TIT = process.env.TITULAR, MAIL = process.env.CORREO;
 // Contador de visitas sin cookies (Cloudflare Web Analytics). Solo en la versión publicada; la clave es pública.
@@ -17,6 +18,7 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const may = s => s[0].toUpperCase() + s.slice(1);
 const INDEXNOW = '33ba3d4043ab114a802f7c9cdcb94051'; // clave pública para avisar a Bing y otros buscadores
 const paginas = [], A = Object.fromEntries(aparatos.map(a => [a.s, a]));
+for (const [k, r] of Object.entries(REF)) { const a = aparatos.find(x => x.s === k); a.x = r.x; a.tit = r.tit; a.f = [...a.f, ...r.f]; if (r.tabla) { a.tabla = [...a.tabla, ...r.tabla]; const k0 = a.mod === 'horas' ? 'w' : a.mod === 'anual' ? 'a' : ''; if (k0) a.tabla.sort((p, q) => p[1][k0] - q[1][k0]) } }
 for (const a of aparatos) { a.o = calcula(a.mod, a.d, P); a.ruta = `aparatos/${a.s}/` }
 
 // Escribe una página. En los textos, los enlaces internos van como href="@ruta/".
@@ -82,11 +84,12 @@ for (const a of aparatos) {
   const DIR = ['Directiva 2012/27/UE, anexo IV', 'https://eur-lex.europa.eu/eli/dir/2012/27/oj'];
   const fu = a.mod === 'gas' ? ['BOE, tarifa regulada TUR 2 de octubre a diciembre de 2026', 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20389'] : a.mod === 'gasoil' ? DIR : a.s === 'estufa-de-butano' ? ['Directiva 2012/27/UE, anexo IV, y BOE del 16 de noviembre de 2026', 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23896'] : a.s === 'patinete-electrico' ? null : a.s === 'lavavajillas' ? ['Reglamento (UE) 2019/2017, etiqueta de los lavavajillas', 'https://eur-lex.europa.eu/eli/reg_del/2019/2017/oj'] : a.s === 'secadora' ? ['Reglamento (UE) 2023/2534, etiqueta de las secadoras', 'https://eur-lex.europa.eu/eli/reg_del/2023/2534/oj'] : a.s === 'lavadora' ? ['Reglamento (UE) 2019/2014, etiqueta de las lavadoras', FUENTE.ciclos[1]] : FUENTE[a.mod];
   const dsc = `${may(a.a)} cuesta unos ${eur(o.uni)} ${uso} y ${eur(o.mes)} al mes con un uso normal. Calcula el tuyo con ${a.mod === 'butano' ? 'tus horas y el precio de tu bombona' : a.mod === 'gas' || a.mod === 'gasoil' ? 'tus horas y tu precio' : 'tus vatios, tus horas y tu precio de la luz'}.`;
-  pagina({ ruta: a.ruta, titulo: `Cuánto gasta ${a.a}: euros ${uso.replace('cada vez', 'por uso')} y al mes`.replace('en modo calor: euros por hora y al mes', 'en modo calor: euros al mes'), desc: dsc.length > 165 ? `${may(a.a)}: unos ${eur(o.uni)} ${uso} y ${eur(o.mes)} al mes. Calcula el tuyo con tus datos y tu precio de la luz.` : dsc,
+  pagina({ ruta: a.ruta, titulo: a.tit || `Cuánto gasta ${a.a}: euros ${uso.replace('cada vez', 'por uso')} y al mes`.replace('en modo calor: euros por hora y al mes', 'en modo calor: euros al mes'), desc: dsc.length > 165 ? `${may(a.a)}: unos ${eur(o.uni)} ${uso} y ${eur(o.mes)} al mes. Calcula el tuyo con tus datos y tu precio de la luz.` : dsc,
     ld: [ldMigas(['Aparatos', 'aparatos/'], [a.n, a.ruta])],
     cuerpo: `<div class="hero"><div class="w">${migas(['Aparatos', 'aparatos/'], [a.n])}<h1>${t1}</h1><p class="resp">${a.clave}</p>${calc(a.mod, a.d, 'Calcula el tuyo')}</div></div>
 <section class="w"><div class="dos"><div>${a.t.map(([h, p]) => `<h2>${h}</h2><p>${p}</p>`).join('')}</div><div><div class="aviso"><h2>Para gastar menos</h2><ul>${a.c.map(x => `<li>${x}</li>`).join('')}</ul></div></div></div></section>
 <section class="w"><h2>Según el modelo o el uso</h2><div class="tabla"><table><caption>${a.mod === 'pellet' ? 'Con el saco a 6 €' : a.mod === 'butano' ? 'Con la bombona a 19,55 €' : a.mod === 'gas' ? 'Con el gas a 0,064 € por kWh' : a.mod === 'gasoil' ? 'Con el gasoil a 1,10 € el litro' : 'Con la luz a 0,20 € por kWh'}. Lo que no se indica es igual que en la calculadora al abrir la página.</caption><thead><tr><th>${a.n}</th><th class="n">${unidad}</th><th class="n">Al mes</th></tr></thead><tbody>${filas}</tbody></table></div></section>
+${a.x ? `<section class="w"><h2>${a.x.h}</h2><p>${a.x.p}</p><div class="tabla"><table>${a.x.nota ? `<caption>${a.x.nota}</caption>` : ''}<thead><tr>${a.x.cab.map((c, i) => `<th${i ? ' class="n"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${a.x.filas.map(f => `<tr>${f.map((c, i) => `<td${i ? ' class="n"' : ''}>${String(c).replace(' céntimos', ' cts.').replace(' céntimo', ' ct.').replace('menos de una décima de ct.', 'casi nada')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
 <section class="w"><h2>Al lado de otros aparatos</h2><p>Gasto al mes con un uso normal de cada uno.</p>${barras(cerca.map(x => [x.n, x.o.mes, x.s, x.g === 'calor' ? 'calor' : '']), a.s)}${a.g === 'calor' ? '<p style="margin-top:16px">Ojo: no todos dan el mismo calor. Una estufa de pellets calienta media casa y una manta, solo a ti. Para comparar a igual calor, mira <a href="@comparar/radiador-electrico-o-bomba-de-calor/">radiador o bomba de calor</a> y <a href="@comparar/pellets-o-aire-acondicionado/">pellets o aire acondicionado</a>.</p>' : ''}</section>
 <section class="w"><h2>Dudas habituales</h2>${faq(a.f)}${gs.length ? `<h2 style="margin-top:34px">Compáralo</h2><ul>${gs.map(g => `<li><a href="@comparar/${g.s}/">${g.t}</a></li>`).join('')}</ul>` : ''}
 <p class="fuente" style="margin-top:24px">${fu ? `${a.mod === 'butano' ? 'Energía y precio del butano' : a.mod === 'gas' ? 'Precio del gas, al que sumamos los impuestos' : a.mod === 'gasoil' ? 'Energía del gasoil' : 'Datos de la etiqueta'}: <a href="${fu[1]}">${fu[0]}</a>. ` : ''}Los valores de partida son ejemplos nuestros: cámbialos por los tuyos. <a href="@metodo/">Cómo hacemos las cuentas</a>. Revisado el ${FECHA}.</p></section>` });
