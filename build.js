@@ -26,7 +26,9 @@ for (const a of aparatos) { Object.assign(a, TEXTOS[a.s]); a.clave = a.corta || 
 const cts = v => v < 1 ? num(v * 100) + (num(v * 100) === '1' ? ' ct.' : ' cts.') : eur(v);
 // Una casilla del folleto: [foto, precio, nombre, ruta, es el de esta página]. Sin foto, el nombre ocupa su sitio.
 const casillas = (f, c = '') => `<ul class="folleto ${c}">${f.map(([d, v, n, r, yo]) => `<li${yo ? ' class="yo"' : ''}><a href="@${r}">${foto(d) || `<span class="f sin">${n}</span>`}${v == null ? '' : `<span class="pr"><span>${pre(v)}</span></span>`}${F[d] ? `<span class="nom">${n}</span>` : ''}</a></li>`).join('')}</ul>`;
-function pagina({ ruta, titulo, desc, cuerpo, ld = [], oculta, js = true }) {
+// arriba: cuántas fotos pequeñas se ven sin bajar; esas no esperan a que se baje la página.
+function pagina({ ruta, titulo, desc, cuerpo, ld = [], oculta, js = true, arriba = 0 }) {
+  cuerpo = cuerpo.replace(/ loading="lazy"/g, x => arriba-- > 0 ? '' : x);
   const raiz = '../'.repeat(ruta.split('/').length - 1) || './';
   const idx = SITIO ? '' : 'index.html', rev = REVISADAS[ruta];
   if (rev) cuerpo = cuerpo.replace(`Revisado el ${FECHA}`, `Revisado el ${rev[0]}`).replace(`Última revisión: ${FECHA}`, `Última revisión: ${rev[0]}`);
@@ -40,7 +42,7 @@ function pagina({ ruta, titulo, desc, cuerpo, ld = [], oculta, js = true }) {
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(desc)}">
 ${SITIO && !oculta ? `<link rel="canonical" href="${SITIO}/${ruta}"><meta property="og:url" content="${SITIO}/${ruta}">` : '<meta name="robots" content="noindex">'}
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:locale" content="es_ES">${SITIO ? `<meta property="og:image" content="${SITIO}/${fs.existsSync(`static/og/${ruta.split('/').slice(-2)[0]}.jpg`) ? `og/${ruta.split('/').slice(-2)[0]}.jpg` : 'compartir.png'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">` : ''}<meta name="theme-color" content="#ffde00">
-<link rel="icon" href="${raiz}icono.svg" type="image/svg+xml"><link rel="preload" href="${raiz}asap-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${raiz}estilo.css?v=${VER}">
+<link rel="icon" href="${raiz}favicon.ico" sizes="48x48"><link rel="icon" href="${raiz}icono.svg" type="image/svg+xml"><link rel="icon" href="${raiz}icono-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="${raiz}icono-180.png"><link rel="preload" href="${raiz}asap-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${raiz}estilo.css?v=${VER}">
 ${ld.map(x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>`).join('')}</head><body>
 <a class="salta" href="#main">Ir al contenido</a>
 <header class="top"><div class="w"><a class="marca" href="@">${MARCA}</a><nav class="menu" aria-label="Principal"><a href="@aparatos/">Aparatos</a><a href="@comparar/">Comparar</a><a href="@calefaccion-mas-barata/">Calefacción</a><a href="@frigorias/">Frigorías</a></nav></div></header>
@@ -57,7 +59,7 @@ const ldMigas = (...x) => ({ '@context': 'https://schema.org', '@type': 'Breadcr
 const ldApp = (name, r) => ({ '@context': 'https://schema.org', '@type': 'WebApplication', name, url: `${SITIO}/${r}`, applicationCategory: 'UtilitiesApplication', operatingSystem: 'Cualquiera', browserRequirements: 'JavaScript', inLanguage: 'es', offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' } });
 const juntas = s => ENLACES[s] ? `<ul class="enlaces sep">${ENLACES[s].map(([r, t]) => `<li><a href="@${r}">${t}</a></li>`).join('')}</ul>` : '';
 const cont = (x, extra = '') => `<div class="contador"><span class="rot">Al mes</span><div class="tambor" aria-hidden="true">${eur(x)}</div><span id="leido" class="oculto" role="status">${eur(x)} al mes</span>${extra}</div>`;
-const barras = (f, yo, cls = '') => { const m = Math.max(...f.map(x => x[1])); return f.map(([t, v, r, k]) => `<div class="barra ${k || cls}${r && r === yo ? ' yo' : ''}"><span>${r && r !== yo ? `<a href="@aparatos/${r}/">${t}</a>` : t}</span><i style="width:${(v / m * 100).toFixed(1)}%"></i><b>${cts(v)}</b></div>`).join('') };
+const barras = (f, yo, cls = '') => { const m = Math.max(...f.map(x => x[1])); return f.map(([n, v, r, k]) => [n.replace(/(\d) €/g, '$1\u00a0€').replace(/(SCOP|SEER) /g, '$1\u00a0'), v, r, k]).map(([t, v, r, k]) => `<div class="barra ${k || cls}${r && r === yo ? ' yo' : ''}"><span>${r && r !== yo ? `<a href="@aparatos/${r}/">${t}</a>` : t}</span><i style="width:${(v / m * 100).toFixed(1)}%"></i><b>${cts(v)}</b></div>`).join('') };
 
 const CAMPO = {
   w: ['Potencia', 'W', 1, 4000, 5, 'Viene en la placa o en la etiqueta del aparato.'], h: ['Horas al día', 'horas', .25, 24, .25], d: ['Días al mes', 'días', 1, 31, 1], f: ['Tiempo calentando', '%', 5, 100, 5, 'El termostato lo apaga a ratos. 100 es sin parar.'],
@@ -115,7 +117,7 @@ ${(() => {
 <p class="fuente">${fu ? `${a.mod === 'butano' ? 'Energía y precio del butano' : a.mod === 'gas' ? 'Precio del gas, al que sumamos los impuestos' : a.mod === 'gasoil' ? 'Energía del gasoil' : 'Datos de la etiqueta'}: <a href="${fu[1]}">${fu[0]}</a>. ` : ''}${a.mod === 'gasoil' ? 'Precio: media de España el 21 de diciembre de 2026, <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en">Comisión Europea</a>. ' : ''}Los valores de partida son ejemplos. <a href="@metodo/">Cómo hacemos las cuentas</a>. Revisado el ${FECHA}.</p></section>` });
 }
 const listaAp = Object.entries(grupos).map(([k, t]) => `<div class="grupo"><h2>${t}</h2>${casillas(aparatos.filter(a => a.g === k).sort((x, y) => y.o.mes - x.o.mes).map(a => [a.s, a.o.mes, a.n, a.ruta]), 'lista')}</div>`).join('').replace(/<li><a href="@aparatos\/([^/]+)\/">/g, (m, s) => m.replace('<li>', `<li data-b="${A[s].b}">`));
-pagina({ ruta: 'aparatos/', titulo: 'Lista de consumo de electrodomésticos en euros al mes', desc: `Lo que gastan al mes ${aparatos.length} aparatos de casa, del calefactor a la bombilla, ordenados por grupos. Toca uno y haz tu cuenta.`, ld: [ldMigas(['Aparatos', 'aparatos/'])],
+pagina({ ruta: 'aparatos/', arriba: 12, titulo: 'Lista de consumo de electrodomésticos en euros al mes', desc: `Lo que gastan al mes ${aparatos.length} aparatos de casa, del calefactor a la bombilla, ordenados por grupos. Toca uno y haz tu cuenta.`, ld: [ldMigas(['Aparatos', 'aparatos/'])],
   cuerpo: `<div class="w cab">${migas(['Aparatos'])}<h1>Lo que gasta cada aparato al mes</h1><p class="sub">Uso normal, luz a 0,20 € por kWh.</p><div class="campo busca"><label for="busca" class="oculto">Buscar aparato</label><input id="busca" type="search" placeholder="Buscar: radiador, horno, tele…"></div><p id="nada" hidden>No lo tenemos. Prueba con la <a href="@calculadora/">calculadora de vatios a euros</a>.</p>${listaAp}</div>` });
 
 // ---------- comparativas ----------
@@ -124,10 +126,18 @@ const enlazada = {}, PAREJAS = Object.fromEntries(guias.map(g => {
   const o = guias.filter(x => x !== g).map(x => [x, x.ver.filter(v => g.ver.includes(v)).length * 2 + x.ver.some(v => g.ver.some(w => A[v].g === A[w].g)) - (enlazada[x.s] || 0) * .6]).sort((x, y) => y[1] - x[1]).slice(0, 3).map(x => x[0]);
   o.forEach(x => enlazada[x.s] = (enlazada[x.s] || 0) + 1); return [g.s, o];
 }));
+// Las barras de una comparación se rehacen con el precio de luz de cada uno. Las filas de otra energía llevan su coste fijo; el coche ya trae el precio en cada fila.
+const FIJA = /^(pellet|estufa de butano|butano|gas,)/i;
+const conPrecio = g => {
+  const b = barras(g.filas.map(x => [x[0], x[1]]));
+  if (g.s === 'coche-electrico-o-gasolina') return b;
+  const v = g.filas.map(([t, x]) => FIJA.test(t) ? [0, +x.toFixed(6)] : [+(x / P).toFixed(6), 0]);
+  return `<div id="barras" data-v="${JSON.stringify(v)}">${b}</div><p class="fuente">Con la luz a <label class="enfrase"><span class="oculto">Precio de la luz, €/kWh</span><input type="number" inputmode="decimal" id="b-precio" min=".01" max="2" step="any" value="0.2"></label> € el kWh. ${g.pie || 'Pon el de tu factura.'} <span id="b-nota" role="status"></span></p>`;
+};
 for (const g of guias) pagina({ ruta: `comparar/${g.s}/`, titulo: g.t.length > 62 ? g.corto + ': cuál gasta menos' : g.t, desc: g.d, ld: [ldMigas(['Comparar', 'comparar/'], [g.corto, `comparar/${g.s}/`])],
-  cuerpo: `<div class="w cab">${migas(['Comparar', 'comparar/'], [g.corto])}<h1>${g.t}</h1><p class="resp">${g.r}</p>${(() => { const m = Math.min(...g.duelo.map(d => g.filas[d[1]][1])); return `<div class="duelo" style="--n:${g.duelo.length}">${g.duelo.map(([d, i, n]) => `<figure>${foto(d, '', 1) || ''}<span class="grande${g.filas[i][1] > m + 1e-9 ? ' b' : ''}">${pre(g.filas[i][1])}</span><figcaption>${n || g.filas[i][0]}</figcaption></figure>`).join('')}</div>` })()}</div><section class="w"><h2>${g.u}</h2>${barras(g.filas.map(x => [x[0], x[1]]))}<p class="fuente">${g.pie || 'Luz a 0,20 € por kWh.'}</p></section><section class="w notas">${g.x.slice(0, g.nx || 2).map(([h, p]) => `<div><h2>${h}</h2><p>${p}</p></div>`).join('')}</section><section class="w"><h2>Haz tu cuenta</h2>${casillas(g.ver.slice(0, 4).map(v => [v, null, A[v].n, A[v].ruta]), 'cuatro')}${juntas(g.s)}<h2 class="sep">Otras dudas parecidas</h2>${duelos(PAREJAS[g.s])}
+  cuerpo: `<div class="w cab">${migas(['Comparar', 'comparar/'], [g.corto])}<h1>${g.t}</h1><p class="resp">${g.r}</p>${(() => { const m = Math.min(...g.duelo.map(d => g.filas[d[1]][1])); return `<div class="duelo" style="--n:${g.duelo.length}">${g.duelo.map(([d, i, n]) => `<figure>${foto(d, '', 1) || ''}<span class="grande${g.filas[i][1] > m + 1e-9 ? ' b' : ''}">${pre(g.filas[i][1])}</span><figcaption>${n || g.filas[i][0]}</figcaption></figure>`).join('')}</div>` })()}</div><section class="w"><h2>${g.u}</h2>${conPrecio(g)}</section><section class="w notas">${g.x.slice(0, g.nx || 2).map(([h, p]) => `<div><h2>${h}</h2><p>${p}</p></div>`).join('')}</section><section class="w"><h2>Haz tu cuenta</h2>${casillas(g.ver.slice(0, 4).map(v => [v, null, A[v].n, A[v].ruta]), 'cuatro')}${juntas(g.s)}<h2 class="sep">Otras dudas parecidas</h2>${duelos(PAREJAS[g.s])}
 <p class="fuente"><a href="@metodo/">Cómo hacemos las cuentas</a>. Revisado el ${FECHA}.</p></section>` });
-pagina({ ruta: 'comparar/', titulo: 'Comparativas: qué gasta menos en casa, con números', desc: 'Freidora u horno, radiador o bomba de calor, pellets o aire acondicionado. Respuestas cortas y las cuentas a la vista.', ld: [ldMigas(['Comparar', 'comparar/'])],
+pagina({ ruta: 'comparar/', arriba: 18, titulo: 'Comparativas: qué gasta menos en casa, con números', desc: 'Freidora u horno, radiador o bomba de calor, pellets o aire acondicionado. Respuestas cortas y las cuentas a la vista.', ld: [ldMigas(['Comparar', 'comparar/'])],
   cuerpo: `<div class="w cab">${migas(['Comparar'])}<h1>¿Este o el otro?</h1>${duelos(guias)}</div>` });
 
 // ---------- herramientas ----------
@@ -161,7 +171,7 @@ require('./data/invierno.js')({ VER, pagina, migas, ldMigas, ldApp, barras, SITI
 // ---------- portada ----------
 const PORT = [['calefactor', 1], ['nevera', 1], ['lavadora', 1], ['television', 1], ['horno', 1], ['termo-electrico', 1], ['radiador-de-aceite', 0], ['bomba-de-calor', 0], ['placa-de-induccion', 1], ['router', 1], ['lavavajillas', 1], ['luces-de-navidad', 1], ['microondas', 0], ['freidora-de-aire', 0], ['deshumidificador', 0], ['ordenador', 0], ['manta-electrica', 0], ['coche-electrico', 0]];
 const tot = PORT.reduce((t, [s, on]) => t + (on ? A[s].o.mes : 0), 0);
-pagina({ ruta: '', titulo: 'Lo que gasta: cuánto cuesta encender cada aparato', desc: 'Marca los aparatos de tu casa y mira cuánto suman al mes. Calculadoras en euros para calefactor, termo, nevera, horno, aire acondicionado y más.',
+pagina({ ruta: '', arriba: 18, titulo: 'Lo que gasta: cuánto cuesta encender cada aparato', desc: 'Marca los aparatos de tu casa y mira cuánto suman al mes. Calculadoras en euros para calefactor, termo, nevera, horno, aire acondicionado y más.',
   ld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: MARCA, url: SITIO + '/', inLanguage: 'es' }],
   cuerpo: `<div class="w cab"><h1>¿Cuánto gasta cada aparato al mes?</h1><p class="sub">Marca lo que usas en casa. Con la luz a <label class="enfrase"><span class="oculto">Precio de la luz, €/kWh</span><input type="number" inputmode="decimal" id="n-precio" min=".01" max="2" step="any" value="0.2"></label> € el kWh.</p>
 <ul class="folleto marcar" id="cuadro">${PORT.map(([s, on]) => { const a = A[s]; return `<li class="cir${on ? ' on' : ''}" data-s="${s}" data-kwh="${a.o.q.toFixed(3)}"><label>${foto(s) || `<span class="f sin">${a.n}</span>`}<span class="pr"><input class="pal" type="checkbox" id="k-${s}" aria-label="${a.n}" ${on ? 'checked' : ''}><output>${pre(a.o.mes)}</output></span></label><a class="nom" href="@${a.ruta}">${a.n}</a></li>` }).join('')}</ul></div>

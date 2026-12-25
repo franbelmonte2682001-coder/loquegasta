@@ -7,6 +7,14 @@
   let precio = lim(q.get('p') ?? lee('precio', .2), .01, 2, .2);
 
 
+  // Dice entre qué valores hay que escribir y avisa cuando se corrige uno.
+  const avisa = (n, t) => {
+    const c = n.closest('.campo'); let s = $('.aviso', c);
+    if (!s) { if (!t) return; s = document.createElement('small'); s.className = 'aviso'; s.id = n.id + '-aviso'; s.setAttribute('role', 'status'); c.append(s); n.setAttribute('aria-describedby', s.id) }
+    s.textContent = t; n.classList.toggle('mal', !!t);
+  };
+  const fuera = n => n.value !== '' && (+n.value < +n.min || +n.value > +n.max);
+
   const f = $('#calc');
   if (f) {
     const mod = f.dataset.modelo, ids = $$('[data-c]', f).map(e => e.dataset.c), nums = {};
@@ -14,9 +22,9 @@
       const n = $('#n-' + i), r = $('#r-' + i); nums[i] = n;
       if (i === 'precio') n.value = precio; else if (q.has(i)) n.value = lim(q.get(i), +n.min, +n.max, n.value);
       r.value = n.value;
-      r.addEventListener('input', () => { n.value = r.value; pinta() });
-      n.addEventListener('input', () => { r.value = n.value; pinta() });
-      n.addEventListener('change', () => { n.value = lim(n.value, +n.min, +n.max, n.defaultValue); r.value = n.value; pinta() });
+      r.addEventListener('input', () => { n.value = r.value; avisa(n, ''); pinta() });
+      n.addEventListener('input', () => { r.value = n.value; avisa(n, fuera(n) ? `Pon un valor entre ${L.num(+n.min)} y ${L.num(+n.max)}.` : ''); pinta() });
+      n.addEventListener('change', () => { const mal = fuera(n), alto = +n.value > +n.max; n.value = lim(n.value, +n.min, +n.max, n.defaultValue); r.value = n.value; avisa(n, mal ? `Lo dejamos en ${L.num(+n.value)}, el ${alto ? 'máximo' : 'mínimo'}.` : ''); n.classList.remove('mal'); pinta() });
     });
     function pinta() {
       const v = {}; ids.forEach(i => v[i] = lim(nums[i].value, +nums[i].min, +nums[i].max, +nums[i].defaultValue));
@@ -51,7 +59,21 @@
     suma();
     cu.addEventListener('change', () => guarda('cuadro', suma()));
     pr.addEventListener('input', () => { const x = parseFloat(pr.value); if (x >= .01 && x <= 2) { precio = x; guarda('precio', x); suma() } });
+    pr.addEventListener('change', () => pr.value = precio);
     $('#apaga').addEventListener('click', () => { filas.forEach(r => $('.pal', r).checked = false); guarda('cuadro', suma()) });
+  }
+
+  const ba = $('#barras');
+  if (ba) {
+    const v = JSON.parse(ba.dataset.v), pr = $('#b-precio'), filas = $$('.barra', ba);
+    const p = () => {
+      const c = v.map(([k, fijo]) => k * precio + fijo), m = Math.max(...c);
+      filas.forEach((r, i) => { const t = L.num(c[i] * 100); $('i', r).style.width = (c[i] / m * 100).toFixed(1) + '%'; $('b', r).textContent = c[i] < 1 ? t + (t === '1' ? ' ct.' : ' cts.') : L.eur(c[i]) });
+      $('#b-nota').textContent = precio === .2 ? '' : 'Lo de arriba está calculado a 0,20 €.';
+    };
+    pr.value = precio; p();
+    pr.addEventListener('input', () => { const x = parseFloat(pr.value); if (x >= .01 && x <= 2) { precio = x; guarda('precio', x); p() } });
+    pr.addEventListener('change', () => pr.value = precio);
   }
 
   const fr = $('#frig');

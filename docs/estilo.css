@@ -109,3 +109,5 @@ nav.menu{gap:0 16px}nav.menu a{font-size:15px;padding:7px 0 9px}.marca{font-size
 .calc>div:first-child{padding:18px 14px 8px}.contador{padding:16px 14px 18px}.campo span.fila{grid-template-columns:minmax(0,1fr) 86px 60px}
 .barra{grid-template-columns:minmax(0,130px) minmax(0,1fr) 68px;font-size:15px}td,th{font-size:15px}.enlaces{columns:1}.duelos{gap:20px 14px}.duelos .f.sin{font-size:15px}.duelo figure{padding:12px 8px}.caja .tambor{font-size:34px}main section{padding-block:22px}
 }
+.campo .aviso{color:var(--rojo);font-weight:700}.campo .aviso:empty{display:none}input.mal{border-color:var(--rojo)}
+@media print{nav.menu,.salta,.migas,.campo input[type=range],.folleto,.duelos,.sep,h2:has(+.folleto),button,footer{display:none!important}.ficha{grid-template-columns:200px 1fr}.notas>div,tr,.campo{break-inside:avoid}h2{break-after:avoid}.barra i{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{font-size:12pt}}
