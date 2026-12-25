@@ -39,7 +39,7 @@ function nombre(x){var v=val('ver','mudo');return'mapa-'+C.base+(v=='mudo'?'':'-
 if(C.d){['baja','imprime','foto'].forEach(function(i){$(i).addEventListener('click',function(e){e.stopImmediatePropagation();avisa('En esta vista de prueba no se puede imprimir ni descargar. En la web sí.')},true)})}
 $('baja').onclick=function(){hazPDF().then(function(b){guarda(b,nombre('pdf'))}).catch(falla)};
 function falla(){avisa('No se ha podido preparar. Mira si tienes conexión y vuelve a intentarlo.')}
-function llena(pa){$('impreso').innerHTML=m?hojas().map(function(h){return Hoja.aSVG(h,m)}).join(''):caja.querySelector('svg').outerHTML;var v=$('impreso').querySelector('svg').viewBox.baseVal,s=$('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+pa+' '+(v.width>v.height?'landscape':'portrait')+';margin:0}'}
+function llena(pa){$('impreso').innerHTML=m?hojas().map(function(h){return Hoja.aSVG(h,m)}).join(''):caja.innerHTML;var v=m?{width:m.w,height:m.h}:caja.querySelector('img')||{width:297,height:210},s=$('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+pa+' '+(v.width>v.height?'landscape':'portrait')+';margin:0}'}
 /* Ctrl+P sin pasar por el botón */
 addEventListener('beforeprint',function(){llena(val('papel','A4').replace(/^mural.*/,'A4'))});
 $('imprime').onclick=function(){var pa=val('papel','A4');trae().then(function(){
