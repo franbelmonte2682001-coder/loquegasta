@@ -1,0 +1,113 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/letra/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/imagen/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, no-transform
+/pdf/mapa-mudo-espana-provincias*
+  Link: <https://mapasparaimprimir.com/espana/provincias/>; rel="canonical"
+/pdf/mapa-mudo-espana-comunidades*
+  Link: <https://mapasparaimprimir.com/espana/comunidades/>; rel="canonical"
+/pdf/mapa-mudo-espana-rios*
+  Link: <https://mapasparaimprimir.com/espana/rios/>; rel="canonical"
+/pdf/mapa-mudo-espana-fisico*
+  Link: <https://mapasparaimprimir.com/espana/fisico/>; rel="canonical"
+/pdf/mapa-mudo-espana-contorno*
+  Link: <https://mapasparaimprimir.com/espana/contorno/>; rel="canonical"
+/pdf/mapa-mudo-espana-andalucia*
+  Link: <https://mapasparaimprimir.com/espana/andalucia/>; rel="canonical"
+/pdf/mapa-mudo-espana-aragon*
+  Link: <https://mapasparaimprimir.com/espana/aragon/>; rel="canonical"
+/pdf/mapa-mudo-espana-asturias*
+  Link: <https://mapasparaimprimir.com/espana/asturias/>; rel="canonical"
+/pdf/mapa-mudo-espana-baleares*
+  Link: <https://mapasparaimprimir.com/espana/baleares/>; rel="canonical"
+/pdf/mapa-mudo-espana-canarias*
+  Link: <https://mapasparaimprimir.com/espana/canarias/>; rel="canonical"
+/pdf/mapa-mudo-espana-cantabria*
+  Link: <https://mapasparaimprimir.com/espana/cantabria/>; rel="canonical"
+/pdf/mapa-mudo-espana-castilla-y-leon*
+  Link: <https://mapasparaimprimir.com/espana/castilla-y-leon/>; rel="canonical"
+/pdf/mapa-mudo-espana-castilla-la-mancha*
+  Link: <https://mapasparaimprimir.com/espana/castilla-la-mancha/>; rel="canonical"
+/pdf/mapa-mudo-espana-cataluna*
+  Link: <https://mapasparaimprimir.com/espana/cataluna/>; rel="canonical"
+/pdf/mapa-mudo-espana-comunidad-valenciana*
+  Link: <https://mapasparaimprimir.com/espana/comunidad-valenciana/>; rel="canonical"
+/pdf/mapa-mudo-espana-extremadura*
+  Link: <https://mapasparaimprimir.com/espana/extremadura/>; rel="canonical"
+/pdf/mapa-mudo-espana-galicia*
+  Link: <https://mapasparaimprimir.com/espana/galicia/>; rel="canonical"
+/pdf/mapa-mudo-espana-madrid*
+  Link: <https://mapasparaimprimir.com/espana/madrid/>; rel="canonical"
+/pdf/mapa-mudo-espana-murcia*
+  Link: <https://mapasparaimprimir.com/espana/murcia/>; rel="canonical"
+/pdf/mapa-mudo-espana-navarra*
+  Link: <https://mapasparaimprimir.com/espana/navarra/>; rel="canonical"
+/pdf/mapa-mudo-espana-pais-vasco*
+  Link: <https://mapasparaimprimir.com/espana/pais-vasco/>; rel="canonical"
+/pdf/mapa-mudo-espana-la-rioja*
+  Link: <https://mapasparaimprimir.com/espana/la-rioja/>; rel="canonical"
+/pdf/mapa-mudo-mundo-paises*
+  Link: <https://mapasparaimprimir.com/mundo/paises/>; rel="canonical"
+/pdf/mapa-mudo-mundo-continentes*
+  Link: <https://mapasparaimprimir.com/mundo/continentes/>; rel="canonical"
+/pdf/mapa-mudo-europa-paises*
+  Link: <https://mapasparaimprimir.com/europa/paises/>; rel="canonical"
+/pdf/mapa-mudo-europa-fisico*
+  Link: <https://mapasparaimprimir.com/europa/fisico/>; rel="canonical"
+/pdf/mapa-mudo-europa-union-europea*
+  Link: <https://mapasparaimprimir.com/europa/union-europea/>; rel="canonical"
+/pdf/mapa-mudo-america-paises*
+  Link: <https://mapasparaimprimir.com/america/paises/>; rel="canonical"
+/pdf/mapa-mudo-america-sur*
+  Link: <https://mapasparaimprimir.com/america/sur/>; rel="canonical"
+/pdf/mapa-mudo-america-central-y-caribe*
+  Link: <https://mapasparaimprimir.com/america/central-y-caribe/>; rel="canonical"
+/pdf/mapa-mudo-africa-paises*
+  Link: <https://mapasparaimprimir.com/africa/paises/>; rel="canonical"
+/pdf/mapa-mudo-asia-paises*
+  Link: <https://mapasparaimprimir.com/asia/paises/>; rel="canonical"
+/pdf/mapa-mudo-oceania-paises*
+  Link: <https://mapasparaimprimir.com/oceania/paises/>; rel="canonical"
+/pdf/mapa-mudo-mexico-estados*
+  Link: <https://mapasparaimprimir.com/mexico/estados/>; rel="canonical"
+/pdf/mapa-mudo-argentina-provincias*
+  Link: <https://mapasparaimprimir.com/argentina/provincias/>; rel="canonical"
+/pdf/mapa-mudo-colombia-departamentos*
+  Link: <https://mapasparaimprimir.com/colombia/departamentos/>; rel="canonical"
+/pdf/mapa-mudo-peru-departamentos*
+  Link: <https://mapasparaimprimir.com/peru/departamentos/>; rel="canonical"
+/pdf/mapa-mudo-chile-regiones*
+  Link: <https://mapasparaimprimir.com/chile/regiones/>; rel="canonical"
+/pdf/mapa-mudo-venezuela-estados*
+  Link: <https://mapasparaimprimir.com/venezuela/estados/>; rel="canonical"
+/pdf/mapa-mudo-ecuador-provincias*
+  Link: <https://mapasparaimprimir.com/ecuador/provincias/>; rel="canonical"
+/pdf/mapa-mudo-bolivia-departamentos*
+  Link: <https://mapasparaimprimir.com/bolivia/departamentos/>; rel="canonical"
+/pdf/mapa-mudo-paraguay-departamentos*
+  Link: <https://mapasparaimprimir.com/paraguay/departamentos/>; rel="canonical"
+/pdf/mapa-mudo-uruguay-departamentos*
+  Link: <https://mapasparaimprimir.com/uruguay/departamentos/>; rel="canonical"
+/pdf/mapa-mudo-guatemala-departamentos*
+  Link: <https://mapasparaimprimir.com/guatemala/departamentos/>; rel="canonical"
+/pdf/mapa-mudo-costa-rica-provincias*
+  Link: <https://mapasparaimprimir.com/costa-rica/provincias/>; rel="canonical"
+/pdf/mapa-mudo-republica-dominicana-provincias*
+  Link: <https://mapasparaimprimir.com/republica-dominicana/provincias/>; rel="canonical"
+/pdf/mapa-mudo-estados-unidos-estados*
+  Link: <https://mapasparaimprimir.com/estados-unidos/estados/>; rel="canonical"
+/pdf/mapa-mudo-francia-regiones*
+  Link: <https://mapasparaimprimir.com/francia/regiones/>; rel="canonical"
+/pdf/mapa-mudo-italia-regiones*
+  Link: <https://mapasparaimprimir.com/italia/regiones/>; rel="canonical"
+/pdf/mapa-mudo-alemania-estados*
+  Link: <https://mapasparaimprimir.com/alemania/estados/>; rel="canonical"
+/pdf/mapa-mudo-portugal-distritos*
+  Link: <https://mapasparaimprimir.com/portugal/distritos/>; rel="canonical"

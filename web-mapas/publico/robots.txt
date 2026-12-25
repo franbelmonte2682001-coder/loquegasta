@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mapasparaimprimir.com/sitemap.xml

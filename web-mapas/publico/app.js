@@ -1,0 +1,48 @@
+(function(){
+'use strict';
+var C=window.MAPA,$=function(i){return document.getElementById(i)},panel=$('panel'),caja=$('hoja'),m=null,pinta={},tinta=Hoja.COL[0],juego=null;
+if(C.d)m=C.d;
+function trae(){return m?Promise.resolve(m):fetch(C.datos).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(d){return m=d})}
+function val(n,d){var i=panel.querySelector('input[name='+n+']:checked');return i?i.value:d}
+function op(){var o={titulo:C.titulo,credito:C.credito,marca:C.marca,ver:val('ver','mudo'),color:val('color','blanco'),idioma:val('idioma','es')};
+  ['capitales','municipios','contorno','mar'].forEach(function(k){o[k]=!!($(k)&&$(k).checked)});if(o.color=='pintar')o.pinta=pinta;return o}
+function hojas(){var o=op(),h=[Hoja.hoja(m,o)];if(o.ver=='numeros'){h.push(Hoja.lista(m,o));h.push(Hoja.lista(m,o,1))}return h}
+function dibuja(){return trae().then(function(){var o=op();if(juego)o={titulo:C.titulo,credito:C.credito,marca:C.marca,ficha:false,pinta:juego.pinta,mar:o.mar};
+  var con=document.activeElement&&caja.contains(document.activeElement)&&document.activeElement.getAttribute('data-r'),vivo=juego||o.color=='pintar';
+  caja.innerHTML=Hoja.aSVG(Hoja.hoja(m,o),m,vivo?' role="group" aria-label="Elige una zona del mapa"':' role="img" aria-label="'+C.h1+'"');
+  /* con el teclado: tabulador para moverse, Intro o espacio para elegir */
+  if(vivo)[].forEach.call(caja.querySelectorAll('path[data-r]'),function(t){var z=region(t);if(!z||juego&&!z.n)return;t.setAttribute('tabindex',0);t.setAttribute('role','button');t.setAttribute('aria-label',juego?'Zona '+z.n:z.nombre);if(z.id==con)t.focus()});
+  caja.className=juego?'jugando':o.color=='pintar'?'pintando':'';
+  if($('tintas'))$('tintas').hidden=o.color!='pintar'||!!juego}).catch(function(){avisa('No se ha podido cargar el mapa. Recarga la página.')})}
+function region(t){var id=t.getAttribute('data-r');return m.regiones.filter(function(r){return String(r.id)==id})[0]}
+function avisa(t){var j=$('juego');j.hidden=false;j.textContent=t}
+var T=$('tintas');if(T){Hoja.COL.concat('#ffffff').forEach(function(c,i){var b=document.createElement('button');b.type='button';b.style.background=c;b.setAttribute('aria-label',i==7?'Borrar':'Color '+(i+1));b.setAttribute('aria-pressed',i==0);b.onclick=function(){tinta=c;[].forEach.call(T.children,function(x){x.setAttribute('aria-pressed',x==b)})};T.appendChild(b)})}
+panel.addEventListener('change',function(){if(juego)acaba();dibuja()});panel.addEventListener('submit',function(e){e.preventDefault()});
+/* la región tocada, o la más cercana si es diminuta */
+function toca(e){var t=e.target.closest&&e.target.closest('path[data-r]');var s=caja.querySelector('svg'),q=s.createSVGPoint();q.x=e.clientX;q.y=e.clientY;q=q.matrixTransform(s.getScreenCTM().inverse());var ap=m.w>m.h,x=q.x-100,y=q.y-(ap?250:260);
+  var cerca=null,dm=70;m.regiones.forEach(function(r){if(!r.n||r.a>2500)return;var d=Math.hypot(r.x-x,r.y-y);if(d<dm){dm=d;cerca=r}});
+  if(cerca&&(!t||dm<28))return cerca;return t?region(t):cerca}
+caja.addEventListener('click',function(e){if(!m||(!juego&&val('color')!='pintar'))return;elige(toca(e))});
+caja.addEventListener('keydown',function(e){if((e.key!='Enter'&&e.key!=' ')||!e.target.getAttribute('data-r'))return;e.preventDefault();elige(region(e.target))});
+function elige(r){if(!r)return;
+  if(juego){if(r.n)responde(r);return}if(tinta=='#ffffff')delete pinta[r.id];else pinta[r.id]=tinta;dibuja()}
+function siguiente(){if(!juego.cola.length){avisa('Has acertado '+juego.bien+' de '+juego.total+' a la primera.');juego.fin=1;return}juego.r=juego.cola.shift();juego.fallo=0;pide()}
+function pide(x){var j=$('juego');j.hidden=false;j.textContent='';var s=document.createElement('small');s.textContent=(juego.total-juego.cola.length)+' de '+juego.total;j.appendChild(s);if(x)j.appendChild(document.createTextNode(x+' '));j.appendChild(document.createTextNode('Toca: '));var b=document.createElement('b');b.textContent=juego.r.nombre;j.appendChild(b)}
+function responde(r){if(juego.fin)return;if(r==juego.r){juego.pinta[r.id]=juego.fallo?'#fff0a6':'#a9d68c';if(!juego.fallo)juego.bien++;siguiente()}else{juego.fallo++;if(juego.fallo>2){juego.pinta[juego.r.id]='#e58a80';var n=juego.r.nombre;siguiente();if(!juego.fin)pide('En rojo, '+n+'.')}else pide('Eso es '+r.nombre+'.')}dibuja()}
+function acaba(){juego=null;$('juego').hidden=true;var b=$('practica');if(b){b.setAttribute('aria-pressed','false');b.textContent='Practicar en pantalla'}}
+if($('practica'))$('practica').onclick=function(){var b=this;if(juego){acaba();dibuja();return}trae().then(function(){var l=m.regiones.filter(function(r){return r.n});for(var i=l.length-1;i>0;i--){var k=Math.floor(Math.random()*(i+1)),t=l[i];l[i]=l[k];l[k]=t}l=l.slice(0,20);juego={cola:l,total:l.length,bien:0,pinta:{}};b.setAttribute('aria-pressed','true');b.textContent='Dejar de practicar';siguiente();dibuja();var y=$('juego').getBoundingClientRect();if(y.bottom>innerHeight||y.top<0)caja.scrollIntoView({block:'start'})})};
+function comprime(s){var b=Hoja.aBytes(s);return new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer().then(function(a){a=new Uint8Array(a);var o='';for(var i=0;i<a.length;i+=8192)o+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return o})}
+function hazPDF(){return trae().then(function(){var h=hojas(),o={titulo:C.titulo,marca:C.marca,papel:val('papel','A4')};if(typeof CompressionStream=='undefined')return Hoja.aPDF(h,m,o);
+  var t=[];Hoja.aPDF(h,m,Object.assign({},o,{comprime:function(s){t.push(s);return''}}));return Promise.all(t.map(comprime)).then(function(c){var i=0;return Hoja.aPDF(h,m,Object.assign({},o,{comprime:function(){return c[i++]}}))})}).then(function(s){return new Blob([Hoja.aBytes(s)],{type:'application/pdf'})})}
+function guarda(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
+function nombre(x){var v=val('ver','mudo');return'mapa-'+C.base+(v=='mudo'?'':'-'+v)+(x=='pdf'&&val('papel','A4')!='A4'?'-'+val('papel'):'')+'.'+x}
+if(C.d){['baja','imprime','foto'].forEach(function(i){$(i).addEventListener('click',function(e){e.stopImmediatePropagation();avisa('En esta vista de prueba no se puede imprimir ni descargar. En la web sí.')},true)})}
+$('baja').onclick=function(){hazPDF().then(function(b){guarda(b,nombre('pdf'))}).catch(falla)};
+function falla(){avisa('No se ha podido preparar. Mira si tienes conexión y vuelve a intentarlo.')}
+$('imprime').onclick=function(){var pa=val('papel','A4');trae().then(function(){
+  if(/^mural/.test(pa)){hazPDF().then(function(b){guarda(b,nombre('pdf'))}).catch(falla);return}
+  $('impreso').innerHTML=hojas().map(function(h){return Hoja.aSVG(h,m)}).join('');var s=$('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+pa+' '+(m.w>m.h?'landscape':'portrait')+';margin:0}';print()}).catch(falla)};
+$('foto').onclick=function(){trae().then(function(){var h=Hoja.hoja(m,op()),i=new Image();i.onload=function(){var c=document.createElement('canvas');c.width=h.w;c.height=h.h;c.getContext('2d').drawImage(i,0,0,h.w,h.h);c.toBlob(function(b){guarda(b,nombre('png'))})};i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(Hoja.aSVG(h,m,' width="'+h.w+'" height="'+h.h+'"'))}).catch(falla)};
+[].forEach.call(panel.querySelectorAll('input[name=papel]'),function(i){i.addEventListener('change',function(){$('imprime').textContent=/^mural/.test(val('papel'))?'Bajar los '+val('papel').slice(5)+' folios':'Imprimir'})});
+if(panel.querySelector('input:checked:not([value=mudo]):not([value=blanco]):not([value=relieve]):not([value=es]):not([value=A4])'))dibuja();
+})();
