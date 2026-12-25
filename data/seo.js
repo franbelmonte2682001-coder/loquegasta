@@ -2,6 +2,8 @@
 module.exports = {
   // Solo promete lo que la página enseña. Máximo, 62 letras.
   TITULOS: {
+    'calefaccion-de-gasoil': 'Cuánto gasta una caldera de gasoil por hora, al día y al mes',
+    'calefaccion-de-gas': 'Cuánto gasta la calefacción de gas por hora, al día y al mes',
     calefactor: 'Cuánto gasta un calefactor de 2000 W por hora y al mes',
     'radiador-de-aceite': 'Cuánto gasta un radiador de aceite por hora y al mes',
     'estufa-de-pellets': 'Cuánto gasta una estufa de pellets por hora y al mes',
@@ -20,8 +22,8 @@ module.exports = {
     'emisor-termico': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['potencia/', '¿Saltará la luz?']],
     'estufa-de-pellets': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'estufa-de-butano': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
-    'calefaccion-de-gas': [['calefaccion-mas-barata/', 'La calefacción más barata']],
-    'calefaccion-de-gasoil': [['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'calefaccion-de-gas': [['aparatos/calefaccion-de-gasoil/', 'Lo que gasta la de gasoil'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'calefaccion-de-gasoil': [['aparatos/calefaccion-de-gas/', 'Lo que gasta la de gas'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'bomba-de-calor': [['frigorias/', '¿Cuántas frigorías necesito?'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'aire-acondicionado': [['frigorias/', '¿Cuántas frigorías necesito?']],
     'pellets-o-aire-acondicionado': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco']],

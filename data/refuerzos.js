@@ -5,7 +5,14 @@ const dur = h => { const m = Math.round(h * 60 / 5) * 5; return (m >= 60 ? Math.
 const lleno = l => l * 45 * 1.163 / 1000; // de 15 a 60 °C
 const horno = t => .0022 * (t - 20) + .0045 * (t - 20); // precalentar + una hora, ajustado a 1,21 kWh a 200 °C
 const lv45 = i => (.09 * 10 + .45) * i / 100; // Reglamento (UE) 2019/2017: consumo de referencia en modelos de hasta 50 cm
+const lit = kw => kw / 9.9 / .85; // litros de gasoil por hora de llama, rendimiento del 85 %
 module.exports = {
+'calefaccion-de-gasoil': {
+  x: { h: 'Litros según la potencia de la caldera', p: 'La llama no está encendida siempre: va a ratos.', cab: ['Caldera', 'Litros por hora de llama', 'Esa hora cuesta', 'Con 3 horas de llama al día'], filas: [20, 25, 30, 40].map(k => [k + ' kW', num(Math.round(lit(k) * 10) / 10), eur(lit(k) * 1.19), num(Math.round(lit(k) * 30) / 10) + ' litros']) },
+  f: [] },
+'calefaccion-de-gas': {
+  x: { h: 'Al día y al mes, según las horas', p: 'Un piso medio, con la caldera dando 6 kW de media.', cab: ['Horas al día', 'Gas al día', 'Al día', 'Al mes'], filas: [3, 6, 10, 14].map(h => [h + ' horas', num(Math.round(h * 6 / .9)) + ' kWh', eur(h * 6 / .9 * .064), eur(h * 180 / .9 * .064)]) },
+  f: [] },
 calefactor: {
   tabla: [['De 500 W', { w: 500 }], ['De 800 W', { w: 800 }], ['De 3.000 W', { w: 3000 }]],
   x: { h: 'Lo que cuesta según para qué lo uses', p: 'Un calefactor es barato por minutos y caro por horas. Estas son situaciones de diario con uno de 2.000 W soplando sin parar.', cab: ['Uso', 'Cada vez', 'Todos los días, un mes'],

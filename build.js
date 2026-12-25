@@ -10,6 +10,8 @@ const SITIO = (process.env.SITIO || '').replace(/\/$/, ''), TIT = process.env.TI
 const CONTADOR = `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c420853e3ade44cd9af3f017305326ad"}'></script>`;
 if (SITIO && (!TIT || !MAIL)) throw Error('Para publicar hacen falta TITULAR y CORREO del aviso legal.');
 const OUT = path.resolve(__dirname, process.env.SALIDA || 'dist'), FECHA = '24 de diciembre de 2026', ISO = '2026-12-24', MARCA = 'Lo que gasta';
+// Páginas revisadas después de FECHA: ruta → [fecha escrita, fecha ISO].
+const REVISADAS = Object.fromEntries(['aparatos/calefaccion-de-gas/', 'aparatos/calefaccion-de-gasoil/', 'calefaccion-mas-barata/'].map(r => [r, ['25 de diciembre de 2026', '2026-12-25']]));
 fs.rmSync(OUT, { recursive: true, force: true }); fs.cpSync('static', OUT, { recursive: true });
 // Huella de los archivos: si cambian, el navegador no usa la copia vieja.
 const VER = require('crypto').createHash('sha1').update(['calc.js', 'app.js', 'estilo.css'].map(f => fs.readFileSync('static/' + f)).join('')).digest('hex').slice(0, 8);
@@ -26,12 +28,13 @@ const cts = v => v < 1 ? num(v * 100) + (num(v * 100) === '1' ? ' ct.' : ' cts.'
 const casillas = (f, c = '') => `<ul class="folleto ${c}">${f.map(([d, v, n, r, yo]) => `<li${yo ? ' class="yo"' : ''}><a href="@${r}">${foto(d) || `<span class="f sin">${n}</span>`}${v == null ? '' : `<span class="pr"><span>${pre(v)}</span></span>`}${F[d] ? `<span class="nom">${n}</span>` : ''}</a></li>`).join('')}</ul>`;
 function pagina({ ruta, titulo, desc, cuerpo, ld = [], oculta, js = true }) {
   const raiz = '../'.repeat(ruta.split('/').length - 1) || './';
-  const idx = SITIO ? '' : 'index.html';
+  const idx = SITIO ? '' : 'index.html', rev = REVISADAS[ruta];
+  if (rev) cuerpo = cuerpo.replace(`Revisado el ${FECHA}`, `Revisado el ${rev[0]}`);
   const enl = h => h.replace(/src="@fotos\//g, `src="${raiz}fotos/`).replace('nuestra calculadora de frigorías', '<a href="@frigorias/">$&</a>').replace('nuestra herramienta de potencia', '<a href="@potencia/">$&</a>').replace('la calculadora general', '<a href="@calculadora/">$&</a>').replace('Tenemos la comparación con números', '<a href="@comparar/freidora-de-aire-u-horno/">Mira la comparación con números</a>').replace(/(href|src)="@([^"#]*)(#[^"]*)?"/g, (_, at, r, k = '') => `${at}="${raiz}${r}${idx}${k}"`);
   if (titulo.length > 65) console.warn('Título largo', titulo.length, titulo);
   if (desc.length > 165) console.warn('Descripción larga', desc.length, ruta);
   // Ficha para buscadores: solo datos que también se ven en la página.
-  if (SITIO && !oculta && ruta) ld = [...ld, { '@context': 'https://schema.org', '@type': 'WebPage', name: titulo, description: desc, url: `${SITIO}/${ruta}`, inLanguage: 'es', isPartOf: { '@type': 'WebSite', name: MARCA, url: `${SITIO}/` }, publisher: { '@type': 'Person', name: TIT }, ...(cuerpo.includes('Revisado el') ? { dateModified: ISO } : {}), ...(F[ruta.split('/').slice(-2)[0]] ? { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITIO}/fotos/${ruta.split('/').slice(-2)[0]}.webp` } } : {}) }];
+  if (SITIO && !oculta && ruta) ld = [...ld, { '@context': 'https://schema.org', '@type': 'WebPage', name: titulo, description: desc, url: `${SITIO}/${ruta}`, inLanguage: 'es', isPartOf: { '@type': 'WebSite', name: MARCA, url: `${SITIO}/` }, publisher: { '@type': 'Person', name: TIT }, ...(cuerpo.includes('Revisado el') ? { dateModified: rev ? rev[1] : ISO } : {}), ...(F[ruta.split('/').slice(-2)[0]] ? { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITIO}/fotos/${ruta.split('/').slice(-2)[0]}.webp` } } : {}) }];
   const html = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>${esc(titulo)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="${esc(desc)}">
@@ -87,7 +90,7 @@ const FUENTE = { ciclos: ['Reglamentos europeos de etiquetado', 'https://eur-lex
 const duelos = f => `<ul class="duelos">${f.map(g => `<li><a href="@comparar/${g.s}/"><span class="par">${(g.duelo[0][0] === g.duelo[1][0] && F[g.duelo[0][0]] ? g.duelo.slice(0, 1) : g.duelo.slice(0, 2)).map(d => foto(d[0]) || `<span class="f sin">${d[2] || A[d[0]].n}</span>`).join('')}</span><span>${g.corto}</span></a></li>`).join('')}</ul>`;
 // ---------- aparatos ----------
 for (const a of aparatos) {
-  const { o } = a, uso = o.por, t1 = `¿Cuánto gasta${a.pl ? 'n' : ''} ${a.a}?`;
+  const { o } = a, uso = o.por, t1 = a.h1 || `¿Cuánto gasta${a.pl ? 'n' : ''} ${a.a}?`;
   const unidad = { horas: 'Por hora', clima: 'Por hora', pellet: 'Por hora', butano: 'Por hora', gas: 'Por hora', gasoil: 'Por hora', usos: 'Cada vez', ciclos: 'Cada vez', coche: 'Cada 100 km', agua: 'Al día', anual: 'Al día' }[a.mod];
   const filas = a.tabla.map(([t, x]) => { const q = calcula(a.mod, { ...a.d, ...x }, P); return `<tr><td>${t}</td><td class="n">${eur(q.uni)}</td><td class="n">${eur(q.mes)}</td></tr>` }).join('');
   const orden = [...aparatos].sort((x, y) => y.o.mes - x.o.mes), i = orden.indexOf(a), ini = Math.max(0, Math.min(orden.length - 5, i - 2));
@@ -97,19 +100,19 @@ for (const a of aparatos) {
   const fu = a.mod === 'gas' ? ['BOE, tarifa regulada TUR 2 de octubre a diciembre de 2026', 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-20389'] : a.mod === 'gasoil' ? DIR : a.s === 'estufa-de-butano' ? ['Directiva 2012/27/UE, anexo IV, y BOE del 16 de noviembre de 2026', 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23896'] : a.s === 'patinete-electrico' ? null : a.s === 'lavavajillas' ? ['Reglamento (UE) 2019/2017, etiqueta de los lavavajillas', 'https://eur-lex.europa.eu/eli/reg_del/2019/2017/oj'] : a.s === 'secadora' ? ['Reglamento (UE) 2023/2534, etiqueta de las secadoras', 'https://eur-lex.europa.eu/eli/reg_del/2023/2534/oj'] : a.s === 'congelador' || a.s === 'nevera' ? ['Reglamento (UE) 2019/2016, etiqueta de neveras y congeladores', 'https://eur-lex.europa.eu/eli/reg_del/2019/2016/oj'] : a.s === 'lavadora' ? ['Reglamento (UE) 2019/2014, etiqueta de las lavadoras', FUENTE.ciclos[1]] : FUENTE[a.mod];
   const tus = a.mod === 'butano' ? 'tus horas y el precio de tu bombona' : a.mod === 'pellet' ? 'tus horas y el precio de tu saco' : a.mod === 'gas' || a.mod === 'gasoil' ? 'tus horas y tu precio' : 'tus datos y tu precio de la luz';
   const cu = eur(o.uni) === '1 céntimo' ? '1 céntimo' : `unos ${eur(o.uni)}`;
-  const dsc = `${may(a.a)} cuesta${a.pl ? 'n' : ''} ${cu} ${uso} y ${eur(o.mes)} al mes con un uso normal. Haz la cuenta con ${tus}.`;
+  const dsc = a.desc || `${may(a.a)} cuesta${a.pl ? 'n' : ''} ${cu} ${uso} y ${eur(o.mes)} al mes con un uso normal. Haz la cuenta con ${tus}.`;
   pagina({ ruta: a.ruta, titulo: TITULOS[a.s] || a.tit || `Cuánto gasta${a.pl ? 'n' : ''} ${a.a}: euros ${uso.replace('cada vez', 'por uso')} y al mes`.replace('en modo calor: euros por hora y al mes', 'en modo calor: euros al mes'), desc: dsc.length > 165 ? `${may(a.a)}: ${cu} ${uso} y ${eur(o.mes)} al mes. Haz la cuenta con ${tus}.` : dsc,
     ld: [ldMigas(['Aparatos', 'aparatos/'], [a.n, a.ruta])],
     cuerpo: `<div class="w cab">${migas(['Aparatos', 'aparatos/'], [a.n])}<div class="ficha${F[a.s] ? '' : ' nofoto'}">${foto(a.s, a.n)}<div><h1>${t1}</h1><p class="grande">${pre(o.uni)} <small>${uso}</small></p><p class="resp">${a.clave}</p></div></div>${calc(a.mod, a.d, 'Haz tu cuenta', a.s)}</div>
 ${(() => {
-      const dudas = (REF[a.s] ? REF[a.s].f : a.f).slice(0, 2);
+      const dudas = (REF[a.s] && REF[a.s].f.length ? REF[a.s].f : a.f).slice(0, 2);
       const texto = `<section class="w notas">${[...a.t.slice(0, 2), ...dudas].map(([h, p]) => `<div><h2>${h}</h2><p>${p}</p></div>`).join('')}</section>`;
-      const precios = `<div><h2>${may(a.el)}, ${TABLA2[a.s] || TABLA[a.mod]}</h2><div class="tabla"><table><caption>${a.mod === 'pellet' ? 'Saco a 6 €' : a.mod === 'butano' ? 'Bombona a 19,55 €' : a.mod === 'gas' ? 'Gas a 0,064 € por kWh' : a.mod === 'gasoil' ? 'Gasoil a 1,10 € el litro' : 'Luz a 0,20 € por kWh'}.</caption><thead><tr><th>${a.n}</th><th class="n">${unidad}</th><th class="n">Al mes</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
+      const precios = `<div><h2>${may(a.el)}, ${TABLA2[a.s] || TABLA[a.mod]}</h2><div class="tabla"><table><caption>${a.mod === 'pellet' ? 'Saco a 6 €' : a.mod === 'butano' ? 'Bombona a 19,55 €' : a.mod === 'gas' ? 'Gas a 0,064 € por kWh' : a.mod === 'gasoil' ? 'Gasoil a 1,19 € el litro' : 'Luz a 0,20 € por kWh'}.</caption><thead><tr><th>${a.n}</th><th class="n">${unidad}</th><th class="n">Al mes</th></tr></thead><tbody>${filas}</tbody></table></div></div>`;
       const propia = a.x ? `<div><h2>${a.x.h}</h2><div class="tabla"><table><caption>${a.x.p}</caption><thead><tr>${a.x.cab.map((c, i) => `<th${i ? ' class="n"' : ''}>${c}</th>`).join('')}</tr></thead><tbody>${a.x.filas.map(f => `<tr>${f.map((c, i) => `<td${i ? ' class="n"' : ''}>${String(c).replace(' céntimos', ' cts.').replace(' céntimo', ' ct.').replace('menos de una décima de ct.', 'casi nada')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>` : '';
       return `<section class="w tablas">${a.g === 'cocina' || a.g === 'ropa' ? precios + propia : propia + precios}</section>${texto}`;
     })()}
 <section class="w"><h2>Gastan parecido al mes</h2>${casillas(cerca.map(x => [x.s, x.o.mes, x.n, x.ruta]), 'cuatro')}${gs.length ? `<h2 class="sep">¿Este o el otro?</h2>${duelos(gs.slice(0, 3))}` : ''}${juntas(a.s)}
-<p class="fuente">${fu ? `${a.mod === 'butano' ? 'Energía y precio del butano' : a.mod === 'gas' ? 'Precio del gas, al que sumamos los impuestos' : a.mod === 'gasoil' ? 'Energía del gasoil' : 'Datos de la etiqueta'}: <a href="${fu[1]}">${fu[0]}</a>. ` : ''}Los valores de partida son ejemplos. <a href="@metodo/">Cómo hacemos las cuentas</a>. Revisado el ${FECHA}.</p></section>` });
+<p class="fuente">${fu ? `${a.mod === 'butano' ? 'Energía y precio del butano' : a.mod === 'gas' ? 'Precio del gas, al que sumamos los impuestos' : a.mod === 'gasoil' ? 'Energía del gasoil' : 'Datos de la etiqueta'}: <a href="${fu[1]}">${fu[0]}</a>. ` : ''}${a.mod === 'gasoil' ? 'Precio: media de España el 21 de diciembre de 2026, <a href="https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en">Comisión Europea</a>. ' : ''}Los valores de partida son ejemplos. <a href="@metodo/">Cómo hacemos las cuentas</a>. Revisado el ${FECHA}.</p></section>` });
 }
 const listaAp = Object.entries(grupos).map(([k, t]) => `<div class="grupo"><h2>${t}</h2>${casillas(aparatos.filter(a => a.g === k).sort((x, y) => y.o.mes - x.o.mes).map(a => [a.s, a.o.mes, a.n, a.ruta]), 'lista')}</div>`).join('').replace(/<li><a href="@aparatos\/([^/]+)\/">/g, (m, s) => m.replace('<li>', `<li data-b="${A[s].b}">`));
 pagina({ ruta: 'aparatos/', titulo: 'Lista de consumo de electrodomésticos en euros al mes', desc: `Lo que gastan al mes ${aparatos.length} aparatos de casa, del calefactor a la bombilla, ordenados por grupos. Toca uno y haz tu cuenta.`, ld: [ldMigas(['Aparatos', 'aparatos/'])],
@@ -184,7 +187,7 @@ pagina({ ruta: '404.html', titulo: 'Esta página no existe', desc: 'La página q
 
 fs.writeFileSync(OUT + '/icono.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#ffde00"/><path d="M46 17a18 18 0 1 0 0 30M12 28h24M12 37h24" fill="none" stroke="#d0121b" stroke-width="7"/></svg>');
 if (SITIO) {
-  fs.writeFileSync(OUT + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(r => `<url><loc>${SITIO}/${r}</loc><lastmod>${ISO}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(OUT + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paginas.map(r => `<url><loc>${SITIO}/${r}</loc><lastmod>${REVISADAS[r] ? REVISADAS[r][1] : ISO}</lastmod></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(OUT + '/CNAME', SITIO.replace(/^https?:\/\//, '') + '\n'); fs.writeFileSync(OUT + '/.nojekyll', '');
   fs.writeFileSync(`${OUT}/${INDEXNOW}.txt`, INDEXNOW);
 }
