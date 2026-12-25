@@ -17,6 +17,16 @@ module.exports = {
   },
   // aparato → [ruta, texto]
   ENLACES: {
+    aerotermia: [['calefaccion-mas-barata/', 'La calefacción más barata'], ['aparatos/suelo-radiante-electrico/', 'Suelo radiante eléctrico'], ['aparatos/termo-electrico/', 'Lo que gasta un termo']],
+    'suelo-radiante-electrico': [['aparatos/aerotermia/', 'Lo que gasta la aerotermia'], ['radiador-1000-1500-2000-w/', 'Radiadores por vatios']],
+    'chimenea-electrica': [['aparatos/calefactor/', 'Lo que gasta un calefactor'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    ventilador: [['aparatos/ventilador-de-techo/', 'Ventilador de techo']],
+    'ventilador-de-techo': [['aparatos/ventilador/', 'Ventilador de pie'], ['comparar/ventilador-o-aire-acondicionado/', 'Ventilador o aire acondicionado']],
+    'aire-acondicionado-portatil': [['frigorias/', '¿Cuántas frigorías necesito?'], ['aparatos/aire-acondicionado/', 'Aire acondicionado de pared']],
+    ordenador: [['aparatos/ordenador-gaming/', 'Ordenador gaming']],
+    'ordenador-gaming': [['aparatos/ordenador/', 'Ordenador de sobremesa'], ['potencia/', '¿Saltará la luz?']],
+    router: [['aparatos/cargador-del-movil/', 'Cargador del móvil']],
+    hervidor: [['aparatos/cafetera/', 'Lo que gasta una cafetera']],
     calefactor: [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'emisor-termico': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['potencia/', '¿Saltará la luz?']],
@@ -24,8 +34,8 @@ module.exports = {
     'estufa-de-butano': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'calefaccion-de-gas': [['aparatos/calefaccion-de-gasoil/', 'Lo que gasta la de gasoil'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'calefaccion-de-gasoil': [['aparatos/calefaccion-de-gas/', 'Lo que gasta la de gas'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
-    'bomba-de-calor': [['frigorias/', '¿Cuántas frigorías necesito?'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
-    'aire-acondicionado': [['frigorias/', '¿Cuántas frigorías necesito?']],
+    'bomba-de-calor': [['aparatos/aerotermia/', 'Lo que gasta la aerotermia'], ['frigorias/', '¿Cuántas frigorías necesito?'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'aire-acondicionado': [['frigorias/', '¿Cuántas frigorías necesito?'], ['aparatos/aire-acondicionado-portatil/', 'Aire portátil']],
     'pellets-o-aire-acondicionado': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco']],
     'estufa-de-butano-o-radiador-electrico': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['radiador-1000-1500-2000-w/', 'Radiadores por vatios']],
     'calefactor-o-radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios']]

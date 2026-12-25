@@ -10,6 +10,8 @@
     anual: v => v.a / 12,
     // frío o calor entregado / rendimiento
     clima: v => v.fg / FG * v.car / 100 / v.r * v.h * v.d,
+    // calor de media (kW) / SCOP
+    aero: v => v.kw / v.r * v.h * v.d,
     // 1,163 Wh por litro y grado + lo que se escapa del depósito
     agua: v => (v.l * v.dt * 1.163 / 1000 + v.p) * DIAS,
     coche: v => v.c * v.km / 100,
@@ -31,6 +33,7 @@
     if (modelo === 'usos') uni = [mes / (v.n * SEM), 'cada vez'];
     if (modelo === 'ciclos') uni = [v.c * precio, 'cada vez'];
     if (modelo === 'coche') uni = [v.c * precio, 'cada 100 km'];
+    if (modelo === 'aero') uni = [mes / v.d, 'al día'];
     if (modelo === 'agua' || modelo === 'anual') uni = [mes / DIAS, 'al día'];
     return { q, mes, ano: mes * meses, uni: uni[0], por: uni[1], meses };
   }

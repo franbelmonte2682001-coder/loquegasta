@@ -26,7 +26,7 @@
  },
  "aire-acondicionado": {
   "w": 560,
-  "h": 560,
+  "h": 187,
   "b": 1
  },
  "ventilador": {
@@ -190,6 +190,61 @@
   "b": 0
  },
  "ordenador": {
+  "w": 560,
+  "h": 560,
+  "b": 0
+ },
+ "ventilador-de-techo": {
+  "w": 560,
+  "h": 199,
+  "b": 1
+ },
+ "aire-acondicionado-portatil": {
+  "w": 330,
+  "h": 560,
+  "b": 1
+ },
+ "cafetera": {
+  "w": 560,
+  "h": 560,
+  "b": 1
+ },
+ "chimenea-electrica": {
+  "w": 560,
+  "h": 222,
+  "b": 1
+ },
+ "cargador-del-movil": {
+  "w": 526,
+  "h": 560,
+  "b": 1
+ },
+ "aspiradora": {
+  "w": 371,
+  "h": 560,
+  "b": 1
+ },
+ "cinta-de-correr": {
+  "w": 560,
+  "h": 560,
+  "b": 1
+ },
+ "robot-aspirador": {
+  "w": 560,
+  "h": 538,
+  "b": 1
+ },
+ "tostador": {
+  "w": 545,
+  "h": 560,
+  "b": 1
+ },
+ "humidificador": {
+  "w": 451,
+  "h": 560,
+  "b": 1
+ },
+ "secadora": {
   "w": 560,
   "h": 560,
   "b": 0
