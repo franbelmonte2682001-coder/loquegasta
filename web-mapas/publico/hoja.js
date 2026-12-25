@@ -4,7 +4,7 @@
 'use strict';
 var W='278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
 function ancho(s,t){var a=0,b=s.normalize('NFD');for(var i=0;i<b.length;i++){var c=b.charCodeAt(i);if(c>=0x300&&c<0x370)continue;a+=c>31&&c<127?W[c-32]:c==0x2019?222:556}return a*t/1000}
-var COL=['#f6d7a7','#c9e2b3','#f3c1c0','#cfc6e6','#fff0a6','#b9dfe0','#e3cdb4'];
+var COL=['#ffcf74','#b1de8b','#ffaa99','#cdb8f2','#fff07d','#9bd8ef','#e3c39b'];
 var MAR='#dcecf5';
 /* mapas físicos: un tono por altura (0, 200, 500, 1.000 y 2.000 m) */
 var ALTO={relieve:['#d5e6bb','#f1ecb8','#f5d897','#e3b177','#bd8656'],gris:['#ffffff','#ececec','#d8d8d8','#bcbcbc','#949494']};
