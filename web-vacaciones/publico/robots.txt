@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://repartevacaciones.com/sitemap.xml
