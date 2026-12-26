@@ -395,7 +395,7 @@ function portada() {
   const q = sello === 'si' && f ? `${mayus(textoMal(f).replace('faltarán', 'faltan'))}` : sello || !mal ? '' : `Si aceptas, ${textoMal(mal)}`;
   return `<div class="muro"><div>${pared({ quieto: true })}<p class="clave">En rosa, los festivos. A rayas, lo que falta por contestar.</p></div><div class="lado">${papel(p, q, { sello })}</div></div>
   <section class="precio"><p class="grande">${CONF.pago ? '' : 'Ahora es gratis. Más adelante, '}<b>${CONF.precio} € al año</b> para todo el equipo.</p><p>Si sois menos de ${CONF.desde}, ${CONF.pago ? '' : 'tendréis '}${CONF.meses} meses de prueba sin tarjeta.${CONF.pago ? '' : ' Lo avisaremos aquí antes de cobrar nada.'}</p></section>
-  <p class="sigue"><a href="/cuadrante-vacaciones-2027-excel">¿Lo prefieres en Excel o en papel? Descárgalo gratis</a><a href="/repartir-vacaciones-agosto">Cómo repartir agosto por turnos</a><a href="/solicitud-de-vacaciones">Solicitud de vacaciones para rellenar</a></p>`;
+  <p class="sigue"><a href="/cuadrante-vacaciones-2027-excel">Plantilla de vacaciones 2027 en Excel y PDF, gratis</a><a href="/repartir-vacaciones-agosto">Cómo repartir agosto por turnos</a><a href="/solicitud-de-vacaciones">Solicitud de vacaciones para rellenar</a></p>`;
 }
 // Las dos formas de pedir los días. Con el enlace propio nadie puede pedir por otro sin querer; con el del grupo cada uno dice quién es.
 const porPedir = () => S.t.filter(t => !t.mv && !t.re && !t.av).map(t => t.i);
