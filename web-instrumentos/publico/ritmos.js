@@ -83,7 +83,7 @@
     if (a === 'borrar') { casillas.forEach((b) => b.setAttribute('aria-pressed', false)); document.querySelectorAll('[data-ritmo]').forEach((b) => b.setAttribute('aria-pressed', false)); }
     if (a === 'enlace') {
       const url = `${location.href.split('#')[0]}#r=${escribe()}`;
-      try { await navigator.clipboard.writeText(url); dice.textContent = 'Enlace copiado. Quien lo abra verá tu ritmo.'; } catch { history.replaceState(null, '', url); dice.textContent = 'Copia la dirección de esta página: lleva tu ritmo dentro.'; }
+      try { if (await Sonido.manda(url, 'Mira qué ritmo')) return; dice.textContent = 'Enlace copiado. Quien lo abra verá tu ritmo.'; } catch { history.replaceState(null, '', url); dice.textContent = 'Copia la dirección de esta página: lleva tu ritmo dentro.'; }
     }
   });
   tempo.addEventListener('input', verTempo);

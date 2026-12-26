@@ -103,7 +103,7 @@
   async function enlace() {
     const url = `${location.href.split('#')[0]}#m=${escribe()}`;
     try {
-      await navigator.clipboard.writeText(url);
+      if (await Sonido.manda(url, 'Escucha lo que he tocado')) return;
       di('Enlace copiado. Quien lo abra oirá lo que has tocado.');
     } catch {
       history.replaceState(null, '', url);

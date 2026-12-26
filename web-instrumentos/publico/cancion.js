@@ -2,6 +2,7 @@
 (function () {
   const C = window.CANCION; // { nombre, tempo, notas: [[nota|null, pulsos]], en: { piano, xilofono, flauta } }
   const D = window.Dibujos;
+  const escena = document.querySelector('.escena');
   const hueco = document.querySelector('.sitio');
   const aviso = document.querySelector('.guia [role=status]');
   const oir = document.querySelector('[data-c=oir]');
@@ -80,7 +81,7 @@
     paso++;
     senala();
     if (paso === orden.length) {
-      di(`<b>¡Canción terminada!</b> ${fallos ? `Has tocado ${fallos} ${fallos === 1 ? 'nota' : 'notas'} de más.` : 'Sin un solo fallo.'} <button type="button" class="b" data-c="otra">Tocarla otra vez</button>`);
+      di(`<b>¡Canción terminada!</b> ${fallos ? `Has tocado ${fallos} ${fallos === 1 ? 'nota' : 'notas'} de más.` : 'Sin un solo fallo.'} <span class="tras"><a class="b" href="${escena.dataset.sigue}">Siguiente: ${escena.dataset.sigueNombre}</a> <button type="button" class="b hueca" data-c="otra">Otra vez</button></span>`);
       try { const h = new Set(JSON.parse(localStorage.canciones || '[]')); h.add(C.url); localStorage.canciones = JSON.stringify([...h]); } catch { /* sin memoria: no pasa nada */ }
     }
   });

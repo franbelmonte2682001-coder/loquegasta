@@ -117,5 +117,13 @@ window.Sonido = (function () {
     despierta();
     eco.gain.value = v;
   }
-  return { despierta, carga, toca, volumen, ponEco, ajustes, hz, listo: (n) => !!banco[n]?.buffer };
+  // En el móvil abre «Compartir» (true); en el ordenador copia el enlace (false).
+  async function manda(url, title) {
+    if (navigator.share && matchMedia('(pointer:coarse)').matches) {
+      try { await navigator.share({ url, title }); return true; } catch (e) { if (e.name === 'AbortError') return true; }
+    }
+    await navigator.clipboard.writeText(url);
+    return false;
+  }
+  return { manda, despierta, carga, toca, volumen, ponEco, ajustes, hz, listo: (n) => !!banco[n]?.buffer };
 })();

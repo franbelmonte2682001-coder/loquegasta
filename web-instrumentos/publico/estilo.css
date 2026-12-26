@@ -184,7 +184,9 @@ select{min-height:44px;border:2px solid currentColor;border-radius:0;background:
 
 /* Canciones y partitura */
 .guia{margin-top:18px;font-size:1.25rem;min-height:2.4em}
-.guia .b{margin-left:8px}
+.tras{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:1.0625rem}
+.tras a{display:inline-flex;align-items:center;text-decoration:none}
+.tras .hueca{background:none;color:var(--tinta);border:2px solid}
 .sitio .instr{margin-top:8px}
 .elige{display:flex}
 .elige button{margin-right:-2px}
