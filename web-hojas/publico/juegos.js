@@ -86,7 +86,8 @@ function candidatos(T,g){return g.map(function(v,i){if(v)return 0;var m=T.todo;T
 /* cuenta soluciones hasta un tope */
 function resuelve(T,g,tope,rnd){g=g.slice();var sol=[];(function va(){var mb=99,mi=-1,mm=0;for(var i=0;i<g.length;i++)if(!g[i]){var m=T.todo;for(var k=0,p=T.p[i];k<p.length;k++)if(g[p[k]])m&=~(1<<g[p[k]]-1);var b=bits(m);if(b<mb){mb=b;mi=i;mm=m;if(b<2)break}}if(mi<0){sol.push(g.slice());return}if(!mb)return;var vs=[];for(var v=1;v<=T.n;v++)if(mm>>v-1&1)vs.push(v);if(rnd)vs=rnd.baraja(vs);for(var j=0;j<vs.length&&sol.length<tope;j++){g[mi]=vs[j];va()}g[mi]=0})();return sol}
 /* 1: sale con casillas únicas · 2: hacen falta parejas y alineaciones · 3: ni con eso */
-function nivel(T,g){g=g.slice();var c=candidatos(T,g),usa=1;function pon(i,b){g[i]=Math.log2(b)+1;c[i]=0;T.p[i].forEach(function(q){c[q]&=~b})}
+function nivel(T,g){g=g.slice();return avanza(T,g,candidatos(T,g))}
+function avanza(T,g,c){var usa=1;function pon(i,b){g[i]=Math.log2(b)+1;c[i]=0;T.p[i].forEach(function(q){c[q]&=~b})}
   for(;;){var hay=false,i,k;for(i=0;i<g.length;i++)if(!g[i]&&bits(c[i])==1){pon(i,c[i]);hay=true}
     T.u.forEach(function(u){for(var b=1;b<=T.todo;b<<=1){var s=u.filter(function(q){return c[q]&b});if(s.length==1){pon(s[0],b);hay=true}}});
     if(hay)continue;if(g.every(Boolean))return usa;
@@ -94,9 +95,13 @@ function nivel(T,g){g=g.slice();var c=candidatos(T,g),usa=1;function pon(i,b){g[
       u.forEach(function(a,x){if(bits(c[a])!=2)return;for(var y=x+1;y<u.length;y++)if(c[u[y]]==c[a]){var m=c[a],b=u[y];u.forEach(function(q){if(q!=a&&q!=b&&c[q]&m){c[q]&=~m;hay=true}})}});
       for(var b=1;b<=T.todo;b<<=1){var s=u.filter(function(q){return c[q]&b});if(s.length>1)T.u.forEach(function(z){if(z!=u&&s.every(function(q){return z.indexOf(q)>=0}))z.forEach(function(q){if(u.indexOf(q)<0&&c[q]&b){c[q]&=~b;hay=true}})})}});
     if(!hay)return 3;usa=2}}
-var NIV={facil:{n:1,min:38},medio:{n:1,min:30},dificil:{n:2,min:0},experto:{n:3,min:0}};
+/* cuántas veces hay que probar un número y ver que falla para acabarlo; 99 si ni así */
+function dureza(T,g){g=g.slice();var c=candidatos(T,g),veces=0;for(;;){if(avanza(T,g,c)<3||g.every(Boolean))return veces;var fuera=0;
+  for(var b=2;b<=T.n&&!fuera;b++)for(var i=0;i<g.length&&!fuera;i++)if(!g[i]&&bits(c[i])==b)for(var m=1;m<=T.todo&&!fuera;m<<=1)if(c[i]&m){var h=g.slice(),k=c.slice();h[i]=Math.log2(m)+1;k[i]=0;T.p[i].forEach(function(q){k[q]&=~m});avanza(T,h,k);if(h.some(function(v,q){return!v&&!k[q]})){c[i]&=~m;fuera=1}}
+  if(!fuera)return 99;veces++}}
+var NIV={facil:{n:1,min:38},medio:{n:1,min:30},dificil:{n:2,min:0},experto:{n:3,min:0},extremo:{n:3,min:0,d:4}};
 function unSudoku(n,niv,rnd){var T=tb(n),N=n==9?NIV[niv]:{n:1,min:{4:{facil:8,medio:7,dificil:5},6:{facil:20,medio:16,dificil:12}}[n][niv]||0};
-  for(var t=0;t<150;t++){var s=resuelve(T,new Array(n*n).fill(0),1,rnd)[0],g=s.slice(),q=n*n;var o=rnd.baraja(g.map(function(_,i){return i}));for(var k=0;k<o.length&&q>N.min;k++){var v=g[o[k]];g[o[k]]=0;if(resuelve(T,g,2).length>1)g[o[k]]=v;else{q--;if(N.n==1&&nivel(T,g)!=1){g[o[k]]=v;q++}}}var r=nivel(T,g);if(r==N.n&&(N.n>1||q<=N.min+2))return{g:g,s:s,n:n,nivel:r,pistas:q}}
+  for(var t=0;t<150;t++){var s=resuelve(T,new Array(n*n).fill(0),1,rnd)[0],g=s.slice(),q=n*n;var o=rnd.baraja(g.map(function(_,i){return i}));for(var k=0;k<o.length&&q>N.min;k++){var v=g[o[k]];g[o[k]]=0;if(resuelve(T,g,2).length>1)g[o[k]]=v;else{q--;if(N.n==1&&nivel(T,g)!=1){g[o[k]]=v;q++}}}var r=nivel(T,g);if(r==N.n&&(N.n>1||q<=N.min+2)&&(!N.d||dureza(T,g)>=N.d))return{g:g,s:s,n:n,nivel:r,pistas:q}}
   return{g:g,s:s,n:n,nivel:r,pistas:q}}
 function pintaSudoku(S,x,y,lado,sol){var T=tb(S.n),c=lado/S.n,l=[],i;for(i=1;i<S.n;i++){if(i%T.bf)l.push(L(x,y+i*c,x+lado,y+i*c,Math.max(1.5,lado*.002),'#555'));if(i%T.bc)l.push(L(x+i*c,y,x+i*c,y+lado,Math.max(1.5,lado*.002),'#555'))}for(i=0;i<=S.n;i++){if(i%T.bf==0)l.push(L(x,y+i*c,x+lado,y+i*c,lado*.007));if(i%T.bc==0)l.push(L(x+i*c,y,x+i*c,y+lado,lado*.007))}
   S.g.forEach(function(v,k){var w=sol?S.s[k]:v;if(w)l.push(X(x+(k%S.n+.5)*c,y+(Math.floor(k/S.n)+.5)*c+c*.22,String(w),c*.62,'c',v?1:0,v?TINTA:'#555'))});return l}
@@ -167,6 +172,6 @@ function prepara(T,o,PAL){o=Object.assign({},o);
     if(o.letra=='grande'&&!o.crea){o.lado=Math.min(o.lado,12);o.cuantas=Math.min(o.cuantas,12);o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=10})}}
   if(T=='bingo'&&o.clase=='lista'){if(o.base=='propias')o.lista=lee(o.palabras);else o.lista=PAL[o.base].l;}
   return o}
-var API={prepara:prepara,una:una,total:total,soluciones:soluciones,bombo:bombo,CONSOL:CONSOL,PAPEL:PAPEL,limpia:limpia,azar:azar,nivel:nivel,resuelve:resuelve,tb:tb,busca:busca,DIR:DIR,FEAS:FEAS,llevadas:llevadas,prestadas:prestadas};
+var API={prepara:prepara,una:una,total:total,soluciones:soluciones,bombo:bombo,CONSOL:CONSOL,PAPEL:PAPEL,limpia:limpia,azar:azar,nivel:nivel,dureza:dureza,unSudoku:unSudoku,semilla:semilla,resuelve:resuelve,tb:tb,busca:busca,DIR:DIR,FEAS:FEAS,llevadas:llevadas,prestadas:prestadas};
 if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Juegos=API;
 })(this);
