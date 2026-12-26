@@ -1,0 +1,91 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/letra/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/imagen/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400, no-transform
+/pdf/sopas-de-letras-crear*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/crear/>; rel="canonical"
+/pdf/sopas-de-letras-adultos*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/adultos/>; rel="canonical"
+/pdf/sopas-de-letras-letra-grande*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/letra-grande/>; rel="canonical"
+/pdf/sopas-de-letras-dificiles*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/dificiles/>; rel="canonical"
+/pdf/sopas-de-letras-100-palabras*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/100-palabras/>; rel="canonical"
+/pdf/sopas-de-letras-ninos*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/ninos/>; rel="canonical"
+/pdf/sopas-de-letras-animales*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/animales/>; rel="canonical"
+/pdf/sopas-de-letras-frutas-y-verduras*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/frutas-y-verduras/>; rel="canonical"
+/pdf/sopas-de-letras-cuerpo-humano*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/cuerpo-humano/>; rel="canonical"
+/pdf/sopas-de-letras-sistema-solar*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/sistema-solar/>; rel="canonical"
+/pdf/sopas-de-letras-valores*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/valores/>; rel="canonical"
+/pdf/sopas-de-letras-emociones*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/emociones/>; rel="canonical"
+/pdf/sopas-de-letras-paises*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/paises/>; rel="canonical"
+/pdf/sopas-de-letras-biblicas*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/biblicas/>; rel="canonical"
+/pdf/sopas-de-letras-independencia-de-mexico*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/independencia-de-mexico/>; rel="canonical"
+/pdf/bingos-90-bolas*
+  Link: <https://hojasparaimprimir.com/bingos/90-bolas/>; rel="canonical"
+/pdf/bingos-75-bolas*
+  Link: <https://hojasparaimprimir.com/bingos/75-bolas/>; rel="canonical"
+/pdf/bingos-en-blanco*
+  Link: <https://hojasparaimprimir.com/bingos/en-blanco/>; rel="canonical"
+/pdf/bingos-numeros-1-al-20*
+  Link: <https://hojasparaimprimir.com/bingos/numeros-1-al-20/>; rel="canonical"
+/pdf/bingos-sumas*
+  Link: <https://hojasparaimprimir.com/bingos/sumas/>; rel="canonical"
+/pdf/bingos-tablas-de-multiplicar*
+  Link: <https://hojasparaimprimir.com/bingos/tablas-de-multiplicar/>; rel="canonical"
+/pdf/bingos-abecedario*
+  Link: <https://hojasparaimprimir.com/bingos/abecedario/>; rel="canonical"
+/pdf/bingos-baby-shower*
+  Link: <https://hojasparaimprimir.com/bingos/baby-shower/>; rel="canonical"
+/pdf/sudokus-faciles*
+  Link: <https://hojasparaimprimir.com/sudokus/faciles/>; rel="canonical"
+/pdf/sudokus-nivel-medio*
+  Link: <https://hojasparaimprimir.com/sudokus/nivel-medio/>; rel="canonical"
+/pdf/sudokus-dificiles*
+  Link: <https://hojasparaimprimir.com/sudokus/dificiles/>; rel="canonical"
+/pdf/sudokus-experto*
+  Link: <https://hojasparaimprimir.com/sudokus/experto/>; rel="canonical"
+/pdf/sudokus-para-ninos*
+  Link: <https://hojasparaimprimir.com/sudokus/para-ninos/>; rel="canonical"
+/pdf/laberintos-faciles*
+  Link: <https://hojasparaimprimir.com/laberintos/faciles/>; rel="canonical"
+/pdf/laberintos-dificiles*
+  Link: <https://hojasparaimprimir.com/laberintos/dificiles/>; rel="canonical"
+/pdf/laberintos-muy-dificiles*
+  Link: <https://hojasparaimprimir.com/laberintos/muy-dificiles/>; rel="canonical"
+/pdf/laberintos-circulares*
+  Link: <https://hojasparaimprimir.com/laberintos/circulares/>; rel="canonical"
+/pdf/cuentas-sumas-sin-llevar*
+  Link: <https://hojasparaimprimir.com/cuentas/sumas-sin-llevar/>; rel="canonical"
+/pdf/cuentas-sumas-llevando*
+  Link: <https://hojasparaimprimir.com/cuentas/sumas-llevando/>; rel="canonical"
+/pdf/cuentas-sumas-y-restas*
+  Link: <https://hojasparaimprimir.com/cuentas/sumas-y-restas/>; rel="canonical"
+/pdf/cuentas-tablas-de-multiplicar*
+  Link: <https://hojasparaimprimir.com/cuentas/tablas-de-multiplicar/>; rel="canonical"
+/pdf/hojas-cuadriculada*
+  Link: <https://hojasparaimprimir.com/hojas/cuadriculada/>; rel="canonical"
+/pdf/hojas-milimetrada*
+  Link: <https://hojasparaimprimir.com/hojas/milimetrada/>; rel="canonical"
+/pdf/hojas-caligrafia*
+  Link: <https://hojasparaimprimir.com/hojas/caligrafia/>; rel="canonical"
+/pdf/hojas-plano-cartesiano*
+  Link: <https://hojasparaimprimir.com/hojas/plano-cartesiano/>; rel="canonical"

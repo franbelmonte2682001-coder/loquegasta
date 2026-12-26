@@ -1,0 +1,42 @@
+/* Una hoja es {w,h,l:[…]} en décimas de milímetro. Sale en SVG (pantalla e impresora) o en PDF. */
+(function(raiz){
+'use strict';
+var W='278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584'.split(' ').map(Number);
+var WB='278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'.split(' ').map(Number);
+function ancho(s,t,b){var a=0,T=b?WB:W,d=s.normalize('NFD');for(var i=0;i<d.length;i++){var c=d.charCodeAt(i);if(c>=0x300&&c<0x370)continue;a+=c>31&&c<127?T[c-32]:c==0xd7||c==0xf7?584:c==0xb7?278:c==0xbf?611:c==0xa1?333:556}return a*t/1000}
+function r1(v){return Math.round(v*10)/10}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+/* parte un texto en renglones que caben */
+function renglones(s,t,max,b){var o=[],l='';s.split(' ').forEach(function(p){var n=l?l+' '+p:p;if(l&&ancho(n,t,b)>max){o.push(l);l=p}else l=n});if(l)o.push(l);return o}
+/* copia unas piezas a otra escala y sitio (para las soluciones pequeñas) */
+function encaja(l,k,x,y){return l.map(function(e){var n=Object.assign({},e);['x','x1','x2'].forEach(function(p){if(p in n)n[p]=n[p]*k+x});['y','y1','y2'].forEach(function(p){if(p in n)n[p]=n[p]*k+y});['w','h','z','g'].forEach(function(p){if(p in n)n[p]=n[p]*k});if(n.xs)n.xs=n.xs.map(function(v){return v*k+x});if(n.p)n.p=n.p.map(function(q){return q.map(function(v,i){return v*k+(i%2?y:x)})});return n})}
+/* piezas: x texto · f fila de letras centradas · l línea · r rectángulo · p trazos [[x,y,x,y…],…] */
+function aSVG(H,x){var s='';H.l.forEach(function(e){
+  if(e.t=='x')s+='<text x="'+r1(e.x)+'" y="'+r1(e.y)+'" font-size="'+r1(e.z)+'"'+(e.al=='c'?' text-anchor="middle"':e.al=='d'?' text-anchor="end"':'')+(e.b?' font-weight="700"':'')+(e.c&&e.c!='#111'?' fill="'+e.c+'"':'')+'>'+esc(e.s)+'</text>';
+  else if(e.t=='f')s+='<text text-anchor="middle" x="'+e.xs.map(r1).join(' ')+'" y="'+r1(e.y)+'" font-size="'+r1(e.z)+'"'+(e.b?' font-weight="700"':'')+'>'+esc(e.s)+'</text>';
+  else if(e.t=='l')s+='<path d="M'+r1(e.x1)+' '+r1(e.y1)+'L'+r1(e.x2)+' '+r1(e.y2)+'" stroke="'+e.c+'" stroke-width="'+r1(e.g)+'"/>';
+  else if(e.t=='r')s+='<rect x="'+r1(e.x)+'" y="'+r1(e.y)+'" width="'+r1(e.w)+'" height="'+r1(e.h)+'" fill="'+(e.re||'none')+'"'+(e.c?' stroke="'+e.c+'" stroke-width="'+r1(e.g)+'"':'')+'/>';
+  else if(e.t=='p')s+='<path d="'+e.p.map(function(q){var d='';for(var i=0;i<q.length;i+=2)d+=(i?'L':'M')+r1(q[i])+' '+r1(q[i+1]);return d}).join('')+'" fill="none" stroke="'+e.c+'" stroke-width="'+r1(e.g)+'"/>'});
+  return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+H.w+' '+H.h+'" font-family="Helvetica,Arial,sans-serif" fill="#111" stroke-linejoin="round" stroke-linecap="round"'+(x||'')+'><rect width="'+H.w+'" height="'+H.h+'" fill="#fff"/>'+s+'</svg>'}
+var CP={0x2019:0x92,0x2018:0x91,0x201c:0x93,0x201d:0x94,0x2013:0x96,0x2014:0x97,0x2026:0x85,0x20ac:0x80,0x2212:0x96};
+function cod(s){var o='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(CP[c])c=CP[c];else if(c>255){var b=s[i].normalize('NFD').charCodeAt(0);c=b<256?b:63}o+=c==40||c==41||c==92?'\\'+String.fromCharCode(c):String.fromCharCode(c)}return o}
+function rgb(h){return[1,3,5].map(function(i){return Math.round(parseInt((h.length==4?'#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3]:h).substr(i,2),16)/255*1000)/1000}).join(' ')}
+function trazo(H){var s='1 j 1 J\n';H.l.forEach(function(e){
+  function pinta(t,x){s+='BT /'+(e.b?'F2':'F1')+' '+r1(e.z)+' Tf '+rgb(e.c||'#111')+' rg 1 0 0 -1 '+r1(x)+' '+r1(e.y)+' Tm ('+cod(t)+') Tj ET\n'}
+  if(e.t=='x'){var a=e.al?ancho(e.s,e.z,e.b):0;pinta(e.s,e.x-(e.al=='c'?a/2:a))}
+  else if(e.t=='f')e.xs.forEach(function(x,i){pinta(e.s[i],x-ancho(e.s[i],e.z,e.b)/2)});
+  else if(e.t=='l')s+=rgb(e.c)+' RG '+r1(e.g)+' w '+r1(e.x1)+' '+r1(e.y1)+' m '+r1(e.x2)+' '+r1(e.y2)+' l S\n';
+  else if(e.t=='r')s+=(e.re?rgb(e.re)+' rg ':'')+(e.c?rgb(e.c)+' RG '+r1(e.g)+' w ':'')+r1(e.x)+' '+r1(e.y)+' '+r1(e.w)+' '+r1(e.h)+' re '+(e.re&&e.c?'B':e.re?'f':'S')+'\n';
+  else if(e.t=='p'){s+=rgb(e.c)+' RG '+r1(e.g)+' w ';e.p.forEach(function(q){for(var i=0;i<q.length;i+=2)s+=r1(q[i])+' '+r1(q[i+1])+(i?' l ':' m ')});s+='S\n'}});return s}
+function aPDF(hojas,op){op=op||{};var K=72/254,ob=['',''],pag=[];function mete(s){ob.push(s);return ob.length}
+  ['Helvetica','Helvetica-Bold'].forEach(function(f){mete('<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>')});
+  hojas.forEach(function(H){var ph=H.h*K,c='q '+K.toFixed(6)+' 0 0 '+(-K).toFixed(6)+' 0 '+ph.toFixed(2)+' cm\n'+trazo(H)+'Q',f='';if(op.comprime){c=op.comprime(c);f='/Filter/FlateDecode'}
+    var st=mete('<</Length '+c.length+f+'>>\nstream\n'+c+'\nendstream');pag.push(mete('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+(H.w*K).toFixed(2)+' '+ph.toFixed(2)+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+st+' 0 R>>'))});
+  ob[0]='<</Type/Catalog/Pages 2 0 R/Lang(es)/ViewerPreferences<</DisplayDocTitle true/PrintScaling/None>>>>';ob[1]='<</Type/Pages/Count '+pag.length+'/Kids['+pag.map(function(p){return p+' 0 R'}).join(' ')+']>>';
+  var inf=mete('<</Title('+cod(op.titulo||'Hojas')+')/Creator(Hojas para imprimir)>>'),s='%PDF-1.5\n%\xe2\xe3\xcf\xd3\n',pos=[];
+  ob.forEach(function(b,i){pos.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});var x=s.length;
+  return s+'xref\n0 '+(ob.length+1)+'\n0000000000 65535 f \n'+pos.map(function(p){return('000000000'+p).slice(-10)+' 00000 n \n'}).join('')+'trailer\n<</Size '+(ob.length+1)+'/Root 1 0 R/Info '+inf+' 0 R>>\nstartxref\n'+x+'\n%%EOF'}
+function aBytes(s){var b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i)&255;return b}
+var API={aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,renglones:renglones,encaja:encaja};
+if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Hoja=API;
+})(this);
