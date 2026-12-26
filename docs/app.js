@@ -111,6 +111,33 @@
     ca.addEventListener('input', p); p();
   }
 
+  const bat = $('#bat');
+  if (bat) {
+    const M = JSON.parse(bat.dataset.m), cajas = $$('.pal', bat), otro = $('#e-otro'), est = lee('bat', null), kg = v => L.num(v) + ' kg';
+    if (est) cajas.forEach(c => c.checked = est.includes(c.id));
+    // [texto, valor, gana el mayor (1), el menor (-1) o ninguno (0)]
+    const DATO = { h: (e, h) => [h == null ? (cajas.some(c => c.checked) || +otro.value ? 'No puede' : '–') : L.dura(h), h || 0, 1], wh: e => [L.num(e.wh) + ' Wh', e.wh, 1], w: e => [L.num(e.w) + ' W', e.w, 1], kg: e => [kg(e.kg), e.kg, -1], ci: e => [L.num(e.ci) + (e.cp ? ' (al ' + e.cp + ' %)' : ''), e.ci, 1], eu: e => [L.eur(e.wh / 1000 / .85 * precio), 0, 0] };
+    const p = () => {
+      let w = lim(otro.value, 0, 10000, 0), m = w;
+      cajas.forEach(c => { c.closest('li').classList.toggle('on', c.checked); if (c.checked) { w += +c.dataset.w; m += +c.dataset.m } });
+      const nev = $('#e-nevera').checked, h = Object.fromEntries(M.map(e => [e.s, !w || m > e.w ? null : L.horas(e.wh, w)])), tope = L.horas(M[M.length - 1].wh, w);
+      $('#e-tit').textContent = w ? L.num(w) + ' W entre todo' : 'Marca algún aparato';
+      $$('li', $('#e-lista')).forEach((li, i) => {
+        const e = M[i], x = h[e.s], no = !!w && x == null;
+        li.classList.toggle('no', no); $('i', li).style.width = x == null ? 0 : (x / tope * 100).toFixed(1) + '%';
+        $('b', li).textContent = x == null ? (w ? 'No puede' : '') : L.dura(x);
+        $('em', li).textContent = no ? `Pides ${L.num(m)} W de golpe` : nev && e.w < 600 ? 'Puede no arrancar la nevera' : '';
+      });
+      const a = M.find(e => e.s === $('#e-a').value), b = M.find(e => e.s === $('#e-b').value);
+      $$('tbody tr', $('#e-contra')).forEach(r => {
+        const x = DATO[r.dataset.k](a, h[a.s]), y = DATO[r.dataset.k](b, h[b.s]), g = (x[1] - y[1]) * x[2];
+        [[x, g > 0], [y, g < 0]].forEach(([d, gana], i) => { const c = r.cells[i + 1]; c.textContent = d[0]; c.classList.toggle('gana', gana) });
+      });
+    };
+    bat.addEventListener('change', () => { guarda('bat', cajas.filter(c => c.checked).map(c => c.id)); p() });
+    otro.addEventListener('input', p); $('#e-contra').addEventListener('change', p); p();
+  }
+
   const b = $('#busca');
   if (b) b.addEventListener('input', () => {
     const n = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), t = n(b.value); let h = 0;
