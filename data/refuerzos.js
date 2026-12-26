@@ -1,5 +1,5 @@
 // Una sección propia por aparato, con lo que la gente pregunta en Google. x: { h, p, cab, filas, nota }; tit: título propio; f: dudas que se añaden; tabla: filas que se añaden.
-const { eur, num } = require('../static/calc.js');
+const { eur, num, FG } = require('../static/calc.js');
 const P = .2, e = k => eur(k * P), kwh = k => num(k) + ' kWh', MES = 365 / 12;
 const dur = h => { const m = Math.round(h * 60 / 5) * 5; return (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + (m % 60 ? m % 60 + ' min' : '') };
 const lleno = l => l * 45 * 1.163 / 1000; // de 15 a 60 °C
@@ -71,6 +71,9 @@ ordenador: {
   tit: 'Cuánto gasta un ordenador por hora y encendido 24 horas',
   x: { h: 'Encendido 24 horas, en reposo o apagado', p: 'Dejarlo puesto todo el día es donde se escapa el dinero. Vatios de ejemplo de un sobremesa con el monitor apagado.', cab: ['Cómo se queda', 'Un día entero', 'Un mes', 'Un año'], filas: [['Encendido sin hacer nada, 60 W', 60], ['Descargando o de servidor, 80 W', 80], ['Suspendido, 3 W', 3], ['Apagado pero enchufado, 1 W', 1]].map(([t, w]) => [t, e(w * .024), e(w * .73), e(w * 8.76)]) },
   f: [['¿Cuánto cuesta dejarlo encendido 24 horas?', `Con 60 W, 1,44 kWh al día: ${e(1.44)}. Al año serían ${e(.06 * 8760)}, sin haberlo usado.`], ['¿Gasta apagado?', `Un poco: 1 W durante todo el año son ${e(8.76)}. Una regleta con interruptor lo deja en cero, junto con el monitor y los altavoces.`], ['¿Es mejor suspender o apagar?', 'Para unas horas, suspender: gasta casi nada y vuelve al momento. Para varios días, apagar.']] },
+'aire-acondicionado': {
+  x: { h: 'Cuánto consume al día y al mes', p: 'Uno de 3.000 frigorías con etiqueta A++, trabajando al 60 %.', cab: ['Encendido', 'kWh al día', 'Al día', 'Al mes'], filas: [['2 horas', 2], ['4 horas', 4], ['8 horas', 8], ['Las 24 horas', 24]].map(([t, h]) => [t, num(3000 / FG * .6 / 6.1 * h), e(3000 / FG * .6 / 6.1 * h), e(3000 / FG * .6 / 6.1 * h * 30)]) },
+  f: [['¿Cuánto consume toda la noche?', `Ocho horas al 40 % de carga: ${num(3000 / FG * .4 / 6.1 * 8)} kWh, unos ${e(3000 / FG * .4 / 6.1 * 8)}.`], ['¿Cuántos vatios consume?', `Dando sus 3.000 frigorías, unos ${Math.round(3000 / FG / 6.1 * 1000)} W de media. Al arrancar con la casa caliente pide más; cuando ya está fresca, bastante menos.`]] },
 television: {
   x: { h: 'Encendida todo el día o en espera', p: 'La espera cuesta céntimos al año. Tenerla puesta de fondo, no.', cab: ['Tele', 'Todo el día, 24 h', 'De fondo 10 h, al mes', 'Solo en espera, al año'], filas: [['32 pulgadas, 35 W', 35], ['43 pulgadas, 60 W', 60], ['55 pulgadas, 100 W', 100], ['65 pulgadas, 140 W', 140]].map(([t, w]) => [t, e(w * .024), e(w * .3), e(4.38)]), nota: 'En espera contamos 0,5 W. Si queda conectada a la red para encenderla con la voz o el móvil, puede ser cuatro veces más.' },
   f: [['¿Cuánto gasta una tele por hora?', `Una de 32 pulgadas, ${e(.035)}; una de 55, ${e(.1)}. Las grandes con mucho brillo pueden doblarlo.`], ['¿Gasta más una OLED o una LED?', 'Depende de la imagen: la OLED gasta poco en escenas oscuras y más en blancos. Compara los kWh por 1.000 horas de las dos etiquetas.'], ['¿Merece la pena desenchufarla cada noche?', `Por la tele sola, no: ${e(4.38)} al año. Si en la misma regleta van decodificador, consola y barra de sonido, ya se nota.`]] },

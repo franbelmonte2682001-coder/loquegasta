@@ -12,6 +12,7 @@ if (SITIO && (!TIT || !MAIL)) throw Error('Para publicar hacen falta TITULAR y C
 const OUT = path.resolve(__dirname, process.env.SALIDA || 'dist'), FECHA = '24 de diciembre de 2026', ISO = '2026-12-24', MARCA = 'Lo que gasta';
 // Páginas revisadas después de FECHA: ruta → [fecha escrita, fecha ISO].
 const REVISADAS = Object.fromEntries(['aparatos/calefaccion-de-gas/', 'aparatos/calefaccion-de-gasoil/', 'calefaccion-mas-barata/', 'metodo/', 'aparatos/', ...require('./data/nuevos.js').map(a => `aparatos/${a.s}/`)].map(r => [r, ['25 de diciembre de 2026', '2026-12-25']]));
+for (const r of ['', 'comparar/', 'aparatos/aire-acondicionado/', ...['aerotermia-o-caldera-de-gas', 'lavadora-o-secadora', 'termo-electrico-o-calentador-de-gas', 'deshumidificador-o-secadora'].map(g => `comparar/${g}/`)]) REVISADAS[r] = ['26 de diciembre de 2026', '2026-12-26'];
 fs.rmSync(OUT, { recursive: true, force: true }); fs.cpSync('static', OUT, { recursive: true });
 // Huella de los archivos: si cambian, el navegador no usa la copia vieja.
 const VER = require('crypto').createHash('sha1').update(['calc.js', 'app.js', 'estilo.css'].map(f => fs.readFileSync('static/' + f)).join('')).digest('hex').slice(0, 8);
@@ -129,7 +130,7 @@ const enlazada = {}, PAREJAS = Object.fromEntries(guias.map(g => {
   o.forEach(x => enlazada[x.s] = (enlazada[x.s] || 0) + 1); return [g.s, o];
 }));
 // Las barras de una comparación se rehacen con el precio de luz de cada uno. Las filas de otra energía llevan su coste fijo; el coche ya trae el precio en cada fila.
-const FIJA = /^(pellet|estufa de butano|butano|gas,)/i;
+const FIJA = /^(pellet|estufa de butano|butano|gas,|gasoil,)/i;
 const conPrecio = g => {
   const b = barras(g.filas.map(x => [x[0], x[1]]));
   if (g.s === 'coche-electrico-o-gasolina') return b;
@@ -178,8 +179,9 @@ pagina({ ruta: '', arriba: 18, titulo: 'Lo que gasta: cuánto cuesta encender ca
   cuerpo: `<div class="w cab"><h1>¿Cuánto gasta cada aparato al mes?</h1><p class="sub">Marca lo que usas en casa. Con la luz a <label class="enfrase"><span class="oculto">Precio de la luz, €/kWh</span><input type="number" inputmode="decimal" id="n-precio" min=".01" max="2" step="any" value="0.2"></label> € el kWh.</p>
 <ul class="folleto marcar" id="cuadro">${PORT.map(([s, on]) => { const a = A[s]; return `<li class="cir${on ? ' on' : ''}" data-s="${s}" data-kwh="${a.o.q.toFixed(3)}"><label>${foto(s) || `<span class="f sin">${a.n}</span>`}<span class="pr"><input class="pal" type="checkbox" id="k-${s}" aria-label="${a.n}" ${on ? 'checked' : ''}><output>${pre(a.o.mes)}</output></span></label><a class="nom" href="@${a.ruta}">${a.n}</a></li>` }).join('')}</ul></div>
 <div class="caja"><div class="w"><span>En total</span><span class="tambor" aria-hidden="true">${eur(tot)}</span><span>al mes</span><span id="leido" class="oculto" role="status">${eur(tot)} al mes</span><button type="button" id="apaga">Quitar todos</button></div></div>
-<section class="w"><p class="mas"><a href="@aparatos/">Ver los ${aparatos.length} aparatos</a></p><h2>Calefacción</h2><ul class="enlaces">${[['calefaccion-mas-barata/', '¿Cuál es la más barata?'], ['aparatos/calefaccion-de-gas/', 'Lo que gasta la de gas'], ['aparatos/calefaccion-de-gasoil/', 'Lo que gasta la de gasoil'], ['radiador-1000-1500-2000-w/', 'Radiadores de 1.000 a 2.500 W'], ['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco de pellets'], ['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona']].map(([r, t]) => `<li><a href="@${r}">${t}</a></li>`).join('')}</ul></section>
-<section class="w"><h2>¿Este o el otro?</h2>${duelos(['freidora-de-aire-u-horno', 'radiador-electrico-o-bomba-de-calor', 'bano-o-ducha', 'induccion-o-vitroceramica', 'coche-electrico-o-gasolina', 'ordenador-de-sobremesa-o-portatil'].map(s => guias.find(g => g.s === s)))}<p class="mas"><a href="@comparar/">Todas las comparaciones</a></p></section>` });
+<section class="w"><p class="mas"><a href="@aparatos/">Ver los ${aparatos.length} aparatos</a></p><h2>Calefacción</h2><ul class="enlaces">${[['calefaccion-mas-barata/', '¿Cuál es la más barata?'], ['aparatos/calefaccion-de-gas/', 'Lo que gasta la de gas'], ['aparatos/calefaccion-de-gasoil/', 'Lo que gasta la de gasoil'], ['aparatos/aerotermia/', 'Lo que gasta la aerotermia'], ['radiador-1000-1500-2000-w/', 'Radiadores de 1.000 a 2.500 W'], ['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco de pellets'], ['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona']].map(([r, t]) => `<li><a href="@${r}">${t}</a></li>`).join('')}</ul></section>
+<section class="w"><h2>Aire y frío</h2><ul class="enlaces">${[['aparatos/aire-acondicionado/', 'Lo que consume el aire acondicionado'], ['aparatos/ventilador/', 'Lo que gasta un ventilador'], ['aparatos/aire-acondicionado-portatil/', 'Aire portátil'], ['frigorias/', '¿Cuántas frigorías necesito?']].map(([r, t]) => `<li><a href="@${r}">${t}</a></li>`).join('')}</ul></section>
+<section class="w"><h2>¿Este o el otro?</h2>${duelos(['freidora-de-aire-u-horno', 'radiador-electrico-o-bomba-de-calor', 'bano-o-ducha', 'induccion-o-vitroceramica', 'lavadora-o-secadora', 'aerotermia-o-caldera-de-gas'].map(s => guias.find(g => g.s === s)))}<p class="mas"><a href="@comparar/">Todas las comparaciones</a></p></section>` });
 
 // ---------- información ----------
 const texto = (ruta, titulo, desc, h1, html, oculta) => pagina({ ruta, titulo, desc, oculta, js: false, cuerpo: `<div class="w cab"><div>${migas([h1])}<h1>${h1}</h1></div></div><section class="w">${html}</section>` });
