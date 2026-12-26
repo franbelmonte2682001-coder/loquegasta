@@ -1,0 +1,12 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: microphone=(self), camera=(), geolocation=()
+  Content-Security-Policy: script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'
+  Cache-Control: public, max-age=0, must-revalidate
+/letra/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/sonido/*
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
