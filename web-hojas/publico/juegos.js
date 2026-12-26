@@ -159,8 +159,9 @@ function soluciones(rs,o,num){var P=PAPEL[o.papel],pw=P[0],ph=P[1],pp=rs.length=
 /* de lo elegido en la página a lo que entiende cada creador */
 function lee(t){var v={};return(t||'').split(/[\n,;]+/).map(function(s){var i=s.indexOf(':');return(i<0?[s]:[s.slice(0,i),s.slice(i+1).trim()]).map(function(x){return x.trim().slice(0,90)})}).filter(function(e){var k=e[0].toLowerCase();if(!e[0]||v[k])return false;return v[k]=1}).slice(0,60)}
 function prepara(T,o,PAL){o=Object.assign({},o);
-  if(T=='sopa'){if(o.crea){o.lista=lee(o.palabras).filter(function(e){return limpia(e[0]).length>2});o.propias=1;o.cuantas=60;var le=0,ma=0;o.lista.forEach(function(e){var k=limpia(e[0]).length;le+=k;ma=Math.max(ma,k)});o.lado=Math.min(30,Math.max(9,ma+1,Math.ceil(Math.sqrt(le*2))));if(o.modo=='pistas'&&!o.lista.some(function(e){return e[1]}))o.modo='palabras'}
-    else if(o.tema=='todo'){o.lista=[];'animales frutas cuerpo naturaleza cocina casa deportes musica viajes oficios'.split(' ').forEach(function(k){o.lista=o.lista.concat(PAL[k].l)});if(!o.titulo)o.titulo='100 palabras'}
+  if(T=='sopa'){if(o.tema=='mias')o.crea=1;if(o.tam){o.lado={p:9,m:12,g:15}[o.tam];o.cuantas={p:8,m:12,g:18}[o.tam]}
+    if(o.crea){o.lista=lee(o.palabras).filter(function(e){return limpia(e[0]).length>2});o.propias=1;o.cuantas=60;var le=0,ma=0;o.lista.forEach(function(e){var k=limpia(e[0]).length;le+=k;ma=Math.max(ma,k)});o.lado=Math.min(30,Math.max(9,ma+1,Math.ceil(Math.sqrt(le*2))));if(o.modo=='pistas'&&!o.lista.some(function(e){return e[1]}))o.modo='palabras'}
+    else if(o.tema=='todo'){o.lista=[];'animales frutas cuerpo naturaleza cocina casa deportes musica viajes oficios'.split(' ').forEach(function(k){o.lista=o.lista.concat(PAL[k].l)});if(!o.titulo)o.titulo=o.tam?'Sopa de letras':'100 palabras'}
     else{o.lista=PAL[o.tema].l;if(!o.titulo)o.titulo=PAL[o.tema].n}
     if(o.corta)o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=o.corta});
     if(o.letra=='grande'&&!o.crea){o.lado=Math.min(o.lado,12);o.cuantas=Math.min(o.cuantas,12);o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=10})}}

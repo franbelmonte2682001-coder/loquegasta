@@ -9,6 +9,8 @@
 /imagen/*
   ! Cache-Control
   Cache-Control: public, max-age=86400, no-transform
+/pdf/sopas-de-letras-jugar*
+  Link: <https://hojasparaimprimir.com/sopas-de-letras/jugar/>; rel="canonical"
 /pdf/sopas-de-letras-crear*
   Link: <https://hojasparaimprimir.com/sopas-de-letras/crear/>; rel="canonical"
 /pdf/sopas-de-letras-adultos*

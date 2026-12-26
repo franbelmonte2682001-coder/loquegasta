@@ -44,6 +44,26 @@ form fieldset{border:0;padding:0;margin:0}
 select,textarea,input[type=text],input[type=number]{display:block;width:100%;margin-top:4px;font:inherit;color:var(--tinta);background-color:#fff;border:0;border-radius:3px;padding:10px 12px;min-height:46px}
 textarea{min-height:190px;resize:vertical}
 .multi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}.multi label{display:flex;gap:6px;align-items:center;min-height:32px}
+/* jugar */
+.mesa>#ver{justify-content:center;margin:0 auto 14px}
+#ver button[value=jugar]:not([aria-pressed=true]){background:var(--lapiz);color:#231b00;font-weight:700}
+.jugando .bajo{display:none}
+#juego{background:#fff;color:var(--tinta);max-width:640px;margin:0 auto;padding:14px 16px 18px;box-shadow:0 1px 2px rgba(0,0,0,.35),0 14px 30px -8px rgba(0,0,0,.45)}
+.marcha{display:flex;justify-content:space-between;font-size:18px;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.reja{border:2px solid var(--tinta)}
+.reja svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair;fill:var(--tinta)}
+.reja text{pointer-events:none}
+.reja.grande{overflow-x:auto}.reja.grande svg{min-width:calc(var(--n)*21px);touch-action:pan-x pan-y}
+.reja path{fill:none;stroke-width:7.6;stroke-linecap:round}#trazo{stroke:#cbd5ce}
+.reja circle{fill:none;stroke:#c8321f;stroke-width:1}#cursor{fill:none;stroke:#c8321f;stroke-width:.9}
+#dice{min-height:3em;margin:10px 0 6px;font-size:16px}.fin #dice{font-size:21px;font-weight:700}
+#busca{list-style:none;margin:0;padding:0;columns:3 120px;column-gap:18px}#busca li{padding:3px 0;break-inside:avoid}#busca.pis{columns:2 240px}
+#busca .ya{color:#5b6a63;text-decoration:line-through}#busca .ya b{display:inline-block;color:var(--tinta);margin-left:4px}
+.ayuda{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.ayuda button{min-height:46px;padding:8px 16px;border:2px solid var(--tinta);border-radius:4px;background:#fff;color:var(--tinta);font-weight:700}
+.ayuda button:hover,.fin #pista{background:var(--tinta);color:#fff}
+#juego :focus-visible{outline-color:var(--tapete)}
+.primero form{order:1}.primero .escribe{order:2}.primero .mesa{order:3}
+.ju{margin-left:18px}
 /* zona clara */
 .claro{padding:44px 0 56px}
 .nota{max-width:40em;font-size:19px}
@@ -64,7 +84,7 @@ textarea{min-height:190px;resize:vertical}
 .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-top:20px;padding-bottom:0;overflow:hidden}
 .hero h1{font-size:clamp(38px,6vw,68px)}
 .hero p{font-size:20px;margin:16px 0 24px;max-width:26em}
-.hero .b{display:inline-block;text-decoration:none}
+.hero .b{display:inline-block;margin:0 8px 10px 0;text-decoration:none}
 .abanico{position:relative;height:430px;margin-bottom:-70px}
 .abanico a{position:absolute;width:48%;top:26px;left:26%;transform-origin:50% 120%}
 .abanico img{display:block;width:100%;height:auto;background:#fff;box-shadow:0 12px 26px -8px rgba(0,0,0,.5)}
@@ -84,6 +104,7 @@ footer .an{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
  body:has(.taller){padding-bottom:68px;background:var(--mesa)}
  textarea{min-height:0;height:132px}
  .taller form{grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:8px}.ancho{grid-column:1/-1}
+ .primero .mesa{order:0}.primero form label:last-child{grid-column:1/-1}
  .hero{grid-template-columns:1fr;gap:8px}.abanico{height:310px;max-width:400px;width:100%;margin:0 auto -50px}
  .hojas{grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:24px 18px}
  .claro{padding:32px 0 40px}.nota{font-size:18px}
