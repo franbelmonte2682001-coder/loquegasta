@@ -17,7 +17,13 @@ module.exports = {
   },
   // aparato → [ruta, texto]
   ENLACES: {
-    aerotermia: [['calefaccion-mas-barata/', 'La calefacción más barata'], ['aparatos/suelo-radiante-electrico/', 'Suelo radiante eléctrico'], ['aparatos/termo-electrico/', 'Lo que gasta un termo']],
+    lavadora: [['aparatos/lavavajillas/', 'Lo que gasta un lavavajillas']],
+    'termo-electrico': [['cuanto-dura-una-bombona-de-butano/', 'Duchas que da una bombona']],
+    'bano-o-ducha': [['comparar/termo-electrico-o-calentador-de-gas/', 'Termo o calentador de gas']],
+    'termo-electrico-o-calentador-de-gas': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['aparatos/calefaccion-de-gas/', 'Lo que gasta una caldera de gas']],
+    'cocina-de-gas-o-induccion': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona']],
+    'caldera-de-gasoil-o-pellets': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    aerotermia: [['calefaccion-mas-barata/', 'La calefacción más barata'], ['aparatos/suelo-radiante-electrico/', 'Suelo radiante eléctrico'], ['aparatos/termo-electrico/', 'Lo que gasta un termo'], ['comparar/termo-electrico-o-calentador-de-gas/', 'Termo o calentador de gas']],
     'suelo-radiante-electrico': [['aparatos/aerotermia/', 'Lo que gasta la aerotermia'], ['radiador-1000-1500-2000-w/', 'Radiadores por vatios']],
     'chimenea-electrica': [['aparatos/calefactor/', 'Lo que gasta un calefactor'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     ventilador: [['aparatos/ventilador-de-techo/', 'Ventilador de techo']],
@@ -32,7 +38,7 @@ module.exports = {
     'emisor-termico': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['potencia/', '¿Saltará la luz?']],
     'estufa-de-pellets': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'estufa-de-butano': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
-    'calefaccion-de-gas': [['aparatos/calefaccion-de-gasoil/', 'Lo que gasta la de gasoil'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'calefaccion-de-gas': [['comparar/termo-electrico-o-calentador-de-gas/', 'Termo o calentador de gas'], ['aparatos/calefaccion-de-gasoil/', 'Lo que gasta la de gasoil'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'calefaccion-de-gasoil': [['aparatos/calefaccion-de-gas/', 'Lo que gasta la de gas'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'bomba-de-calor': [['aparatos/aerotermia/', 'Lo que gasta la aerotermia'], ['frigorias/', '¿Cuántas frigorías necesito?'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'aire-acondicionado': [['frigorias/', '¿Cuántas frigorías necesito?'], ['aparatos/aire-acondicionado-portatil/', 'Aire portátil']],
