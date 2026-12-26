@@ -30,7 +30,7 @@ const todo=()=>ve(m.w/2,m.h/2,e0);
 function enfoca(r){if(r.punto)return e>e0*1.02?todo():0;const l=Math.sqrt(r.a);if(l*e0>=26)return e>e0*1.02?todo():0;ve(r.x,r.y,Math.min(e0*5,Math.max(e0*1.6,34/l)))}
 /* en el mapa de relieve: triángulo, montañas; cuadrado, llanuras; punto, cabos */
 const MARCA={sierra:'M0 -9L10 7H-10Z',pico:'M0 -9L10 7H-10Z',llano:'M-7 -7H7V7H-7Z',cabo:'M0 -6A6 6 0 1 1 0 6A6 6 0 1 1 0 -6'};
-function monta(d){m=d;R=m.regiones.filter(r=>r.n);svg=s('svg',{role:'group','aria-label':'Mapa mudo'});lapices();
+function monta(d){/* los botones de acercar, en la esquina de abajo que no tape nada */{const a=.17*d.w,h=100*d.w/355;const t=f=>d.regiones.filter(r=>r.n&&r.y>d.h-h&&f(r)).length;$('cerca').parentNode.classList.toggle('izq',t(r=>r.x>d.w-a)>t(r=>r.x<a))}m=d;R=m.regiones.filter(r=>r.n);svg=s('svg',{role:'group','aria-label':'Mapa mudo'});lapices();
   if(m.contexto)svg.append(s('path',{d:m.contexto,class:'cx'}));for(const b of m.marcos||[])svg.append(s('rect',{x:b[0],y:b[1],width:b[2],height:b[3],class:'mc'}));
   const a=s('g',{class:C.capas?'fi':''}),b=s('g',{class:C.capas?'pt':''}),c=s('g',{class:'nm'}),l=s('g',{class:'li'}),an=s('g',{class:'an2'}),re=s('g',{class:'re'});
   (m.relieve||[]).forEach(q=>re.append(s('path',{d:q})));for(const q of m.rios||[])if(typeof q=='string')l.append(s('path',{d:q,class:'pas'}));

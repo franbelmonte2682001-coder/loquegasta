@@ -98,7 +98,7 @@ footer{margin-top:56px;background:linear-gradient(#0000001f 0 1px,transparent 0 
 .tru{margin:0;padding-left:20px;max-width:760px}.tru li{margin:0 0 8px}
 .enl{display:flex;flex-wrap:wrap;gap:6px 20px}.enl a{padding:6px 0}
 .nm .az{fill:#12557f}.nm{pointer-events:none;font:700 12px Andika,sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:.28em;stroke-linejoin:round}
-.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border:1.5px solid var(--t);background:#fff;border-radius:4px;font-size:25px;line-height:1;padding:0;cursor:pointer}.zoom button:disabled{opacity:.35;cursor:default}
+.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border:1.5px solid var(--t);background:#fff;border-radius:4px;font-size:25px;line-height:1;padding:0;cursor:pointer}.zoom.izq{right:auto;left:10px}.zoom button:disabled{opacity:.35;cursor:default}
 #lado{min-height:230px}#lado p{margin:0 0 12px}.cta{font-weight:700}#lado .nota{font-size:16px;line-height:1.45}.sale{font-size:29px;font-weight:700;line-height:1.2}
 /* un gomet por pregunta */
 .gom{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}.gom i{width:20px;height:20px;border-radius:50%;border:1.5px dashed #a9b1ad}.gom .b{border:0;background:#4c9f38;box-shadow:inset -2px -2px 0 #0002}.gom .f{border:0;background:#dd3b35;box-shadow:inset -2px -2px 0 #0002}.gom .y{border:2px solid var(--t)}
@@ -121,3 +121,5 @@ footer{margin-top:56px;background:linear-gradient(#0000001f 0 1px,transparent 0 
 .jue .mod{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 0 10px}.jue .mod.seis{grid-template-columns:repeat(3,1fr)}.jue .mod span{padding:7px 2px;text-align:center;font-size:14.5px;border-radius:6px;margin:0}.jue .mod input:checked+span{padding-block:7px;box-shadow:inset 0 0 0 2.5px var(--t)}#orden{font-size:19px;padding:9px 14px;min-height:46px}.ops{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}#lado .op{font-size:16.5px;gap:4px;padding:5px 0}.op::before{width:32px}.fich{font-size:15px;padding:7px 10px}.ban{gap:7px}.gom i{width:17px;height:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body:not(:has(#impreso)){padding:12mm}@page{margin:0}body{background:none}body:has(#impreso)>*:not(#impreso),.cab,footer,.barra{display:none!important}#impreso{display:block}#impreso svg,#impreso img{display:block;width:100vw;height:auto;max-height:100vh;break-after:page}#impreso svg:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.chu{list-style:none;padding:0;margin:0;columns:3 270px;column-gap:40px}.chu li{break-inside:avoid;padding:5px 0;border-bottom:1px solid #cfe3ee}.chu b{display:block}.mas{margin:22px 0 0}
+.bot .aj{grid-column:1/-1;text-align:center;font-weight:700;color:var(--t);padding:9px 4px 3px}
