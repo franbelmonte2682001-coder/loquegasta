@@ -92,9 +92,10 @@ footer{margin-top:56px;background:linear-gradient(#0000001f 0 1px,transparent 0 
 #lienzo>svg,#lienzo>img{display:block;width:100%;height:100%;object-fit:contain}#lienzo>svg path,#lienzo>svg circle,.mc{vector-effect:non-scaling-stroke}#lienzo pattern path{vector-effect:none}
 .cx{fill:#f4f4f1;stroke:#c3c3bd;stroke-width:.7}.cx.b{fill:#e3e3de;stroke:#777}.mc{fill:none;stroke:#8aa;stroke-width:1}
 .z{fill:#fff;stroke:#333;stroke-width:1;cursor:pointer;outline:0}.z:hover{fill:#f3ecd6}.z.so{fill:#dccfa0}.z.foco{stroke-width:2.2}path.z:focus-visible{stroke:var(--r);stroke-width:4}
-.fi .cx.b{fill:#e4eecb;stroke:#55554c}.fi .cx.ve{fill:#ebebe4;stroke:#aaa}.re{pointer-events:none}.re path:nth-child(1){fill:#f1ecb8}.re path:nth-child(2){fill:#f5d897}.re path:nth-child(3){fill:#e3b177}.re path:nth-child(4){fill:#bd8656}
+.fi .cx.b{fill:#e4eecb;stroke:#55554c}.fi .cx.fino{stroke:#8d8d80;stroke-width:.6}.fi .cx.ve{fill:#ebebe4;stroke:#aaa}.re{pointer-events:none}.re path:nth-child(1){fill:#f1ecb8}.re path:nth-child(2){fill:#f5d897}.re path:nth-child(3){fill:#e3b177}.re path:nth-child(4){fill:#bd8656}
 .li path{fill:none!important;stroke:#2478ad;stroke-width:3.2;stroke-linejoin:round;stroke-linecap:round}.li .pas{stroke:#7fb3d1;stroke-width:1.6;pointer-events:none}.li .z:hover{stroke:#0d4a75}.li .z.so,.li .z.foco,.li .z.ok,.li .z.mal,.li .z.casi,.li .z.no{stroke-width:6.5}.an2 path{fill:none;stroke:transparent;stroke-width:20;cursor:pointer}
 .pt .z{fill:#fff;stroke:#3a2a1c;stroke-width:1.6}.pt [data-t=sierra],.pt [data-t=pico]{fill:#8a4f24}.pt [data-t=llano]{fill:#fff6c9}.pt [data-t=cabo]{fill:#22262b}.pt .z:hover{stroke-width:3.2}.pt .z.foco{stroke:#22262b;stroke-width:3.4}.pt .z.so{fill:#ffc94d}
+.tru{margin:0;padding-left:20px;max-width:760px}.tru li{margin:0 0 8px}
 .enl{display:flex;flex-wrap:wrap;gap:6px 20px}.enl a{padding:6px 0}
 .nm .az{fill:#12557f}.nm{pointer-events:none;font:700 12px Andika,sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:.28em;stroke-linejoin:round}
 .zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border:1.5px solid var(--t);background:#fff;border-radius:4px;font-size:25px;line-height:1;padding:0;cursor:pointer}.zoom button:disabled{opacity:.35;cursor:default}
