@@ -54,6 +54,9 @@
   // € por cada kWh de calor que llega a la habitación. r: 1 = 100 %; en la bomba de calor, el SCOP
   const calor = { bomba: (p, r) => p / r, radiador: p => p, gas: (p, r) => p / r, gasoil: (p, r) => p / (9.9 * r), pellet: (p, r) => p / (15 * 4.8 * r), butano: (p, r) => p / (12.5 * GLP * r) };
   const UNI = { pellet: 'kg de pellet', butano: 'kg de butano', gas: 'kWh de gas', gasoil: 'litros de gasoil' };
-  const api = { calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
+  // Estación de energía: horas = Wh x 0,9 (lo que deja sacar) x 0,85 (lo que se pierde) / (vatios de los aparatos + 15 W de la propia estación)
+  const horas = (wh, w) => wh * .9 * .85 / (w + 15);
+  const dura = h => { const m = Math.round(h * 6) * 10; return h >= 48 ? n0.format(Math.round(h / 24)) + ' días' : m >= 300 ? n0.format(Math.round(h)) + ' h' : m < 60 ? Math.max(5, Math.round(h * 12) * 5) + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') };
+  const api = { horas, dura, calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
   if (typeof module !== 'undefined') module.exports = api; else g.LQG = api;
 })(this);

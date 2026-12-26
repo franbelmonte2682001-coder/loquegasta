@@ -16,6 +16,7 @@ r=calcula('butano',{kw:12.778/10,h:1,d:30,bot:20},.2);ok(r.q,3,'butano kg');ok(r
 r=calcula('gas',{kw:9,ren:90,pg:.064,h:2,d:30},.2);ok(r.q,600,'gas kWh');ok(r.mes,38.4,'gas €');r=calcula('gasoil',{kw:9.9,ren:100,po:1.1,h:3,d:10},.2);ok(r.q,30,'gasoil l');ok(r.uni,1.1,'gasoil hora');
 r=calcula('aero',{kw:4,r:4,h:10,d:30},.2);ok(r.q,300,'aerotermia kWh');ok(r.mes,60,'aerotermia €');ok(r.uni,2,'aerotermia día');
 const {calor}=require('./static/calc.js');ok(calor.bomba(.2,4),.05,'bomba');ok(calor.pellet(6,.88),.0947,'pellet kWh');ok(calor.butano(19.55,1),.1224,'butano kWh');ok(calor.gas(.063,.9),.07,'gas');
+const {horas,dura}=require('./static/calc.js');ok(horas(1152,100),7.66,'ejemplo de Bluetti');ok(horas(1000,0),51,'solo la estación');as.equal(dura(9.9),'10 h');as.equal(dura(1.34),'1 h 20 min');as.equal(dura(.45),'25 min');as.equal(dura(60),'3 días');as.equal(dura(4.98),'5 h');as.equal(dura(.99),'1 h');
 as.equal(eur(.4),'40 céntimos');as.equal(eur(9.5),'9,50 €');as.equal(eur(.01),'1 céntimo');as.equal(eur(1234),'1.234 €');
 // páginas
 const D=path.resolve(__dirname,process.env.SALIDA||'dist'),P=[];(function w(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?w(p):f.endsWith('.html')&&P.push(p)}})(D);
