@@ -36,6 +36,21 @@
       $('#o-q').textContent = L.num(o.q) + ' ' + (L.UNI[mod] || 'kWh') + ' al mes';
     }
     pinta();
+    const pon = (i, x) => { nums[i].value = x; nums[i].dispatchEvent(new Event('input')); nums[i].dispatchEvent(new Event('change')) };
+    const el = $('#elige');
+    if (el) el.addEventListener('change', () => {
+      const o = el.selectedOptions[0]; if (!o.dataset.d) return;
+      const d = JSON.parse(o.dataset.d); for (const k in d) if (nums[k]) pon(k, d[k]);
+      const a = document.createElement('a'); a.href = '../' + o.value; a.textContent = 'Ver su página';
+      $('#elige-ver').replaceChildren('Son valores de ejemplo: cámbialos por los tuyos. ', a, '.');
+    });
+    const cv = $('#conv');
+    if (cv) {
+      const [V, I, W] = ['v', 'a', 'w'].map(k => $('#c-' + k)), n = x => Math.max(0, parseFloat(x.value) || 0), r = x => +x.toFixed(2);
+      [V, I].forEach(x => x.addEventListener('input', () => W.value = r(n(V) * n(I))));
+      W.addEventListener('input', () => { if (n(V)) I.value = r(n(W) / n(V)) });
+      $('#c-usa').addEventListener('click', () => { if (el && el.value) { el.value = ''; $('#elige-ver').textContent = ''; ['f', 'h', 'd', 'm'].forEach(k => pon(k, nums[k].defaultValue)) } pon('w', n(W)); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) });
+    }
     $('#copia').addEventListener('click', async e => {
       const u = new URL(location.href); u.search = ''; ids.forEach(i => u.searchParams.set(i === 'precio' ? 'p' : i, nums[i].value));
       try { await navigator.clipboard.writeText(u.href); e.target.textContent = 'Enlace copiado' } catch { e.target.textContent = 'No se ha podido copiar' }

@@ -73,6 +73,7 @@ input[type=checkbox]{accent-color:var(--tinta)}
 .contador .rot{display:block}
 .contador .tambor{font:800 clamp(52px,7vw,78px)/1.05 var(--t);color:var(--rojo);letter-spacing:-.02em}
 .sigue{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(28,28,28,.25);font-weight:700}.sigue a{display:block;color:var(--tinta);padding:4px 0}
+#elige{width:100%;max-width:320px;margin:6px 0 4px;min-height:44px}.conv{display:flex;flex-wrap:wrap;gap:14px 12px;align-items:end;margin:14px 0 8px}.conv label{font-weight:700;flex:0 0 104px}.conv input{display:block;margin-top:4px}
 .contador small{font-size:15px;display:block}
 .otros{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;font-size:15px}.otros b{display:block;font:800 25px/1.2 var(--t)}
 /* tablas y barras */
