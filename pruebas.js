@@ -29,4 +29,6 @@ for(const p of P){const h=fs.readFileSync(p,'utf8'),n=path.relative(D,p);
  for(const [,u] of h.matchAll(/(?:href|src)="([^"]+)"/g)){if(/^(https?:|mailto:|#)/.test(u))continue;let q=path.resolve(path.dirname(p),u.split(/[#?]/)[0]);if(fs.existsSync(q)&&fs.statSync(q).isDirectory())q+='/index.html';if(!fs.existsSync(q))mal.push(n+' enlace roto '+u);else entran[path.relative(D,q)]=1}
  for(const s of h.matchAll(/ld\+json">(.*?)<\/script>/g))JSON.parse(s[1])}
 for(const p of P){const n=path.relative(D,p);if(!entran[n]&&n!='404.html')mal.push('nadie enlaza '+n)}
+// En la versión publicada no pueden faltar la verificación de AdSense ni ads.txt
+if(fs.existsSync(path.join(D,'CNAME'))){if(!fs.existsSync(path.join(D,'ads.txt'))||!fs.readFileSync(path.join(D,'ads.txt'),'utf8').includes('pub-3888206236683945'))mal.push('falta ads.txt');for(const p of P){const n=path.relative(D,p);if(!n.startsWith('insertar')&&!fs.readFileSync(p,'utf8').includes('name="google-adsense-account" content="ca-pub-3888206236683945"'))mal.push('sin verificación de AdSense '+n)}}
 if(mal.length){console.log(mal.join('\n'));process.exit(1)}console.log('Bien:',P.length,'páginas');
