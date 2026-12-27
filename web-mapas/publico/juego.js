@@ -11,7 +11,7 @@ const baraja=(l,r=Math.random)=>{l=[...l];for(let i=l.length-1;i>0;i--){const k=
 const trae=id=>datos[id]?Promise.resolve(datos[id]):fetch(C.base+id+'.json').then(r=>{if(!r.ok)throw r;return r.json()}).then(d=>datos[id]=d);
 const val=n=>document.querySelector('input[name='+n+']:checked')?.value;
 /* la capital, si se puede preguntar: ni discutida ni con el mismo nombre */
-const cap=r=>{const c=(r.capital||'').replace(lugar=='espana-comunidades'?' (sede)':'\0','');return c&&!c.includes('(')&&c!=r.nombre?c:''};
+const cap=r=>{const c=(r.capital||'').replace(lugar=='espana-comunidades'?' (sede)':'\0','');return c&&!c.includes('(')&&c!=r.nombre&&!r.nombre.endsWith(' de '+c)&&!r.nombre.startsWith(c+' ')?c:''};
 
 /* ---- el mapa: se acerca, se aleja y se arrastra ---- */
 let W,H,e0,e,cx,cy;
@@ -86,7 +86,7 @@ function sigue(){J.r=J.cola.shift();J.fallo=0;turno++;if(!J.r)return fin();const
     pon(cuenta(),gomets(),h('form',{class:'esc',onsubmit:v=>{v.preventDefault();if(i.value.trim())escrito(i.value)}},i,h('button',{class:'si'},'Comprobar')),boton('No lo sé',()=>responde(false,'Es ',r),'txt'),reta());if(J.total-J.cola.length>1||matchMedia('(pointer:fine)').matches)i.focus({preventScroll:true});return}
   const deCap=modo=='capitales',txt=q=>deCap?cap(q):q.nombre;di(deCap?['Capital de ',b(r.nombre)]:pregunta(r));if(deCap)rotula(r,1);
   /* las opciones falsas salen primero de los vecinos */
-  const ve=baraja(C.capas?R.filter(q=>q!=r&&q.tipo==r.tipo):(r.v||[]).map(n=>R.find(q=>q.n==n)).filter(q=>q&&txt(q))).slice(0,C.capas?3:2),ot=baraja(sirve().filter(q=>q!=r&&!ve.includes(q))),op=baraja([r,...ve,...ot].slice(0,4));
+  const ve=baraja(C.capas?R.filter(q=>q!=r&&q.tipo==r.tipo):(r.v||[]).map(n=>R.find(q=>q.n==n)).filter(q=>q&&txt(q))).slice(0,C.capas?3:2),ot=baraja(sirve().filter(q=>q!=r&&!ve.includes(q))),op=baraja([r,...ve,...ot].filter((q,i,l)=>l.findIndex(z=>txt(z)==txt(q))==i).slice(0,4));
   const g=h('div',{class:'ops'},op.map(q=>{const x=boton(txt(q),()=>{for(const y of g.children){y.disabled=true;if(y.q==r)y.classList.add('bien')}if(q!=r)x.classList.add('mal');responde(q==r,deCap?'Es '+cap(r)+', capital de ':'Es ',r)},'op');x.q=q;return x}));
   pon(cuenta(),gomets(),g,reta())}
 function reta(){return reto?h('p',{class:'nota'},'Te han retado: '+reto.b+' de '+J.total+'. A ver si lo superas.'):null}
