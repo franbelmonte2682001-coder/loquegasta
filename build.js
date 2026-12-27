@@ -15,7 +15,7 @@ const OUT = path.resolve(__dirname, process.env.SALIDA || 'dist'), FECHA = '24 d
 // Páginas revisadas después de FECHA: ruta → [fecha escrita, fecha ISO].
 const REVISADAS = Object.fromEntries(['aparatos/calefaccion-de-gas/', 'aparatos/calefaccion-de-gasoil/', 'calefaccion-mas-barata/', 'metodo/', 'aparatos/', ...require('./data/nuevos.js').map(a => `aparatos/${a.s}/`)].map(r => [r, ['25 de diciembre de 2026', '2026-12-25']]));
 const HOY27 = [];
-for (const r of ['comparar/', 'aparatos/emisor-termico/', ...['lavavajillas-o-lavar-a-mano', 'horno-o-microondas', 'acumuladores-o-emisores-termicos', 'nevera-o-congelador', 'coche-electrico-o-hibrido'].map(g => `comparar/${g}/`)]) HOY27.push(r);
+for (const r of ['comparar/', 'calefaccion-mas-barata/', 'aparatos/emisor-termico/', ...['lavavajillas-o-lavar-a-mano', 'horno-o-microondas', 'acumuladores-o-emisores-termicos', 'nevera-o-congelador', 'coche-electrico-o-hibrido'].map(g => `comparar/${g}/`)]) HOY27.push(r);
 REVISADAS['privacidad/'] = ['27 de diciembre de 2026', '2026-12-27'];
 for (const r of ['', 'estaciones-de-energia/', 'comparar/', 'calefaccion-mas-barata/', 'aparatos/lavadora/', 'aparatos/aire-acondicionado/', ...['aerotermia-o-caldera-de-gas', 'lavadora-o-secadora', 'termo-electrico-o-calentador-de-gas', 'deshumidificador-o-secadora', 'caldera-de-gasoil-o-pellets', 'aerotermia-o-aire-acondicionado', 'television-u-ordenador', 'aire-acondicionado-portatil-o-de-pared', 'cocina-de-gas-o-induccion'].map(g => `comparar/${g}/`)]) REVISADAS[r] = ['26 de diciembre de 2026', '2026-12-26'];
 for (const r of HOY27) REVISADAS[r] = ['27 de diciembre de 2026', '2026-12-27'];
