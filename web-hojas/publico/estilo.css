@@ -86,6 +86,17 @@ textarea{min-height:190px;resize:vertical}
 .otras{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.mandos #dice{margin:0 0 14px;font-size:18px}
 .truco{margin-top:32px;max-width:40em}.truco h2{margin-bottom:12px}
 .fig{border-collapse:collapse;margin:0 0 12px;border:3px solid var(--tinta);width:100%;max-width:450px;table-layout:fixed}.fig td{border:1px solid #8b9690;height:44px;padding:0;text-align:center;font-size:21px}.fig td:nth-child(3n){border-right:3px solid var(--tinta)}.fig i{font-style:normal;font-size:14px;color:#46534d}.fig .si{background:var(--lapiz);font-weight:700}.fig .pa{background:#cfeaf9}
+/* página de un tema */
+.junta{padding-top:26px;padding-bottom:36px}.intro{font-size:20px;margin:10px 0 20px;max-width:34em}
+.junta form{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;margin-bottom:18px}.junta select{min-width:150px}.junta .c{min-height:46px}
+.junta .botones{align-items:center}#cuantas{margin-left:6px}.junta #aviso{margin:14px 0 0;display:inline-block}
+.grupos+.grupos{margin-top:44px}.grupos h2{margin-bottom:18px}
+.eli label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:4px;cursor:pointer}.eli input{width:24px;height:24px;margin:0;accent-color:var(--tapete)}
+.eli li:has(:checked) img{box-shadow:0 0 0 4px var(--lapiz),0 8px 16px -8px rgba(23,33,29,.4)}
+.ov{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.eli li{position:relative}
+.cual{margin-top:48px}.cual h2{margin-bottom:10px}.rueda{overflow-x:auto;margin-top:20px}.cual table{border-collapse:collapse;width:100%;max-width:820px;font-size:17px}
+.cual th,.cual td{text-align:left;padding:10px 18px 10px 0;border-bottom:1px solid #c3cbc4;vertical-align:top}.cual thead th{border-bottom:2px solid var(--tinta);font-weight:400;color:#46534d}.pie{margin-top:10px;font-size:15px;color:#46534d}
+.grupo h2 a{text-decoration-thickness:2px}
 /* zona clara */
 .claro{padding:44px 0 56px}
 .nota{max-width:40em;font-size:19px}
@@ -126,6 +137,7 @@ footer .an{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
  body:has(.taller){padding-bottom:68px;background:var(--mesa)}
  textarea{min-height:0;height:132px}
  .taller form{grid-template-columns:1fr 1fr;gap:12px 14px;margin-top:8px}.ancho{grid-column:1/-1}
+ .junta{padding-top:12px;padding-bottom:22px}.intro{font-size:18px;margin:8px 0 14px}.junta form{display:grid;grid-template-columns:1fr 1fr;align-items:end;margin:0}.junta select{min-width:0}.junta .botones{position:fixed;z-index:5;left:0;right:0;bottom:0;gap:6px 8px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));background:var(--tapete);box-shadow:0 -4px 14px rgba(0,0,0,.35)}.junta .b{flex:1;padding:8px}#cuantas{order:-1;flex:0 0 100%;margin:0;font-size:15px}body:has(.junta){padding-bottom:104px;background:var(--mesa)}.cual table{font-size:16px}.cual th,.cual td{padding-right:14px}
  .sudo{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:12px;padding-bottom:28px}.nivs{margin:0 -20px;padding:0 12px}.nivs a{padding:9px 11px}
  .dias{order:9;margin-top:10px}.tablero{margin:0 -10px;padding:6px 8px 8px}#pad{grid-template-columns:repeat(9,1fr);gap:4px;max-width:none;margin:0 -10px}#pad button{min-height:52px;font-size:25px}
  .utiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px -10px}.utiles button{padding:8px 2px}.mandos #dice{margin-bottom:8px;min-height:1.5em;font-size:16px}.otras{margin-top:12px;display:grid;grid-template-columns:1fr 1fr}

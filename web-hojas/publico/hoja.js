@@ -37,6 +37,14 @@ function aPDF(hojas,op){op=op||{};var K=72/254,ob=['',''],pag=[];function mete(s
   ob.forEach(function(b,i){pos.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});var x=s.length;
   return s+'xref\n0 '+(ob.length+1)+'\n0000000000 65535 f \n'+pos.map(function(p){return('000000000'+p).slice(-10)+' 00000 n \n'}).join('')+'trailer\n<</Size '+(ob.length+1)+'/Root 1 0 R/Info '+inf+' 0 R>>\nstartxref\n'+x+'\n%%EOF'}
 function aBytes(s){var b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i)&255;return b}
-var API={aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,renglones:renglones,encaja:encaja};
+/* solo en el navegador: PDF comprimido, descarga e impresora */
+function comprime(s){return new Response(new Blob([aBytes(s)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer().then(function(a){a=new Uint8Array(a);var o='';for(var i=0;i<a.length;i+=8192)o+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return o})}
+function aBlob(h,titulo){var fin=function(s){return new Blob([aBytes(s)],{type:'application/pdf'})};if(typeof CompressionStream=='undefined')return Promise.resolve(fin(aPDF(h,{titulo:titulo})));
+  var t=[];aPDF(h,{comprime:function(s){t.push(s);return''}});return Promise.all(t.map(comprime)).then(function(c){var i=0;return fin(aPDF(h,{titulo:titulo,comprime:function(){return c[i++]}}))})}
+function guarda(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
+function imprime(h){document.getElementById('impreso').innerHTML=h.map(function(x){return aSVG(x)}).join('');var P=h[0],s=document.getElementById('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+P.w/10+'mm '+P.h/10+'mm;margin:0}#impreso svg{width:'+P.w/10+'mm;height:'+(P.h/10-.2)+'mm}';print()}
+/* en casi toda América se imprime en carta */
+function carta(){return'MX CO CL VE US PR GT CR PA DO SV HN NI PH CA'.split(' ').indexOf(((navigator.language||'').split('-')[1]||'').toUpperCase())>=0}
+var API={aBlob:aBlob,guarda:guarda,imprime:imprime,carta:carta,aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,renglones:renglones,encaja:encaja};
 if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Hoja=API;
 })(this);

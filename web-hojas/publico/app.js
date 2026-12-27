@@ -29,16 +29,14 @@ function recibe(t){try{var v=JSON.parse(decodeURIComponent(escape(atob(t.replace
 /* todas las hojas, a trozos para que el móvil no se pare */
 function todas(){var o=op(),n=Juegos.total(C.tipo,o),rs=[],mem={},yo=++tarea,i=0;return new Promise(function(ok,no){(function sigue(){if(yo!=tarea)return no('otra');try{var t=Date.now();while(i<n&&Date.now()-t<60)rs.push(Juegos.una(C.tipo,o,num,i++,mem));if(i<n){avisa('Preparando la hoja '+i+' de '+n+'…');setTimeout(sigue,0);return}
   avisa(falta(o));var h=rs.slice();if(o.sol&&rs[0].sol)h=h.concat(Juegos.soluciones(rs,o,num));if(C.tipo=='bingo'&&o.fichas&&(o.clase!='lista'||o.lista.length))h=h.concat(Juegos.bombo(o));ok({h:h,o:o})}catch(x){no(x)}})()})}
-function comprime(s){return new Response(new Blob([Hoja.aBytes(s)]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer().then(function(a){a=new Uint8Array(a);var o='';for(var i=0;i<a.length;i+=8192)o+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return o})}
-function hazPDF(){return todas().then(function(r){var o={titulo:C.h1};if(typeof CompressionStream=='undefined')return Hoja.aPDF(r.h,o);
-  var t=[];Hoja.aPDF(r.h,{comprime:function(s){t.push(s);return''}});return Promise.all(t.map(comprime)).then(function(c){var i=0;return Hoja.aPDF(r.h,{titulo:C.h1,comprime:function(){return c[i++]}})})}).then(function(s){return new Blob([Hoja.aBytes(s)],{type:'application/pdf'})})}
+function hazPDF(){return todas().then(function(r){return Hoja.aBlob(r.h,C.h1)})}
 function falla(x){if(x!='otra')avisa('No se ha podido preparar. Vuelve a intentarlo.')}
 function guarda(b,n){if(C.vista){var no=function(){avisa('En esta vista de prueba no se puede bajar desde aquí. En la web sí.')};
     if(!window.claude||!claude.use)return no();return claude.use('downloads').then(function(d){if(!d)return no();return d.save({filename:n,data:b}).catch(function(){avisa('No se ha guardado el PDF.')})},no)}
-  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
+  Hoja.guarda(b,n)}
 $('baja').onclick=function(){hazPDF().then(function(b){return guarda(b,C.base+(C.tipo=='papel'?'':'-'+num)+'.pdf')}).catch(falla)};
 $('imprime').onclick=function(){if(C.vista){avisa('En esta vista de prueba no se puede imprimir. Baja el PDF. En la web sí se podrá.');return}
-  todas().then(function(r){$('impreso').innerHTML=r.h.map(function(h){return Hoja.aSVG(h)}).join('');var P=r.h[0],s=$('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+P.w/10+'mm '+P.h/10+'mm;margin:0}#impreso svg{width:'+P.w/10+'mm;height:'+(P.h/10-.2)+'mm}';print()}).catch(falla)};
+  todas().then(function(r){Hoja.imprime(r.h)}).catch(falla)};
 if($('otra'))$('otra').onclick=function(){num=azar();dibuja()};
 [].forEach.call(document.querySelectorAll('#ver button'),function(b){b.onclick=function(){pon(b.value);dibuja()}});
 var reloj;document.addEventListener('input',function(e){clearTimeout(reloj);if(e.target.form!=F||e.target.name=='num')return;reloj=setTimeout(dibuja,e.target.tagName=='SELECT'||e.target.type=='checkbox'?0:350)});
