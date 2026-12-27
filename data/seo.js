@@ -15,6 +15,25 @@ module.exports = {
     congelador: 'Cuánto gasta un congelador o un arcón al mes en euros',
     television: 'Cuánto gasta una tele por hora, de 32 a 75 pulgadas'
   },
+  // La duda siguiente, junto al resultado de la calculadora. Los demás aparatos usan su primera comparación.
+  SIGUE: {
+    plancha: ['potencia/', '¿Saltará la luz si la enchufo con el horno?'],
+    'secador-de-pelo': ['potencia/', '¿Saltará la luz si lo enciendo con el calefactor?'],
+    'bombilla-led': ['precio-de-la-luz/', '¿A cuánto pagas tú el kWh?'],
+    'luces-de-navidad': ['aparatos/bombilla-led/', '¿Y las bombillas de casa?'],
+    'toallero-electrico': ['aparatos/calefactor/', '¿Y un calefactor diez minutos?'],
+    'chimenea-electrica': ['comparar/calefactor-o-radiador-de-aceite/', '¿Calienta más barato un calefactor o un radiador?'],
+    'cargador-del-movil': ['aparatos/router/', '¿Y el router, que no se apaga nunca?'],
+    cafetera: ['comparar/hervidor-microondas-o-placa/', '¿Y calentar el agua en el hervidor o el micro?'],
+    aspiradora: ['potencia/', '¿Saltará la luz si la enchufo con la lavadora?'],
+    'cinta-de-correr': ['aparatos/television/', '¿Y la tele que ves mientras corres?'],
+    router: ['precio-de-la-luz/', '¿A cuánto pagas tú el kWh?'],
+    lavavajillas: ['comparar/lavavajillas-o-lavar-a-mano/', '¿Y lavar a mano?'],
+    microondas: ['comparar/horno-o-microondas/', '¿Y calentarlo en el horno?'],
+    'termo-electrico': ['comparar/termo-electrico-o-calentador-de-gas/', '¿Y un calentador de gas?'],
+    'emisor-termico': ['comparar/acumuladores-o-emisores-termicos/', '¿Emisores o acumuladores?'],
+    'suelo-radiante-electrico': ['aparatos/aerotermia/', '¿Y con aerotermia, el de agua?']
+  },
   // aparato → [ruta, texto]
   ENLACES: {
     lavadora: [['aparatos/lavavajillas/', 'Lo que gasta un lavavajillas']],
