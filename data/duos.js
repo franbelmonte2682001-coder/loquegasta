@@ -1,12 +1,18 @@
 // «Con tus datos»: calculadora de cada comparación, con las fórmulas de calc.js.
 // c: datos comunes. a y b: [nombre, con artículo, modelo, casillas que se ven, valores fijos, etiquetas propias]. n: aclaración corta.
+// e: etiquetas propias de los datos comunes.
 // Los valores de partida son los mismos ejemplos que se usan arriba en la página.
 const { GAS, BOT, OIL } = require('./precios.js');
 const CALOR = 'Una habitación pide 1 o 2 kW; un piso entero, unos 4 o 6.';
 const luz = (r = 1) => ['Radiador eléctrico', 'el radiador', 'aero', {}, { r }];
 const bomba = (r = 4) => ['Aire acondicionado', 'el aire acondicionado', 'aero', { r }];
 const gas = { ren: 90, pg: GAS };
+const fuego = { w: 'Vatios del fuego', f: 'Fuerza a la que va', h: 'Horas de fuego al día' };
 module.exports = {
+  'induccion-o-vitroceramica': { c: { w: 1700, f: 50, h: 1, d: 30 }, e: fuego, a: ['Inducción', 'la inducción', 'horas', {}], b: ['Vitrocerámica', 'la vitro', 'vitro', {}], n: 'Si usas dos fuegos una hora, cuenta dos horas.' },
+  'cocina-de-gas-o-induccion': { c: { w: 1700, f: 50, h: 1, d: 30 }, e: fuego, a: ['Gas natural', 'el gas', 'cocinagas', { pg: GAS }], b: ['Inducción', 'la inducción', 'horas', {}], n: 'Lo mismo cocinado en las dos. Si usas dos fuegos una hora, cuenta dos horas.' },
+  'bano-o-ducha': { c: { dt: 25 }, a: ['Una ducha al día', 'la ducha', 'ducha', { min: 5, lm: 8 }, {}, { min: 'Minutos de ducha' }], b: ['Un baño al día', 'el baño', 'agua', { l: 150 }, { p: 0 }, { l: 'Litros de la bañera' }], n: 'Agua calentada con luz. Para saber los litros por minuto, llena un cubo 30 segundos y multiplica por dos.' },
+  'horno-o-vitroceramica': { c: { n: 3 }, a: ['Horno', 'el horno', 'usos', { w: 2200, min: 60, f: 55 }], b: ['Vitrocerámica', 'la vitro', 'usos', { w: 1800, min: 60, f: 65 }], n: 'Los dos paran a ratos aunque los dejes puestos: por eso no calientan el 100 % del tiempo.' },
   'brasero-o-radiador-de-aceite': { c: { h: 5, d: 30 }, a: ['Brasero', 'el brasero', 'horas', { w: 400 }], b: ['Radiador de aceite', 'el radiador', 'horas', { w: 2000, f: 60 }] },
   'aire-acondicionado-frio-o-calor': { c: { fg: 3000, car: 60, d: 30 }, a: ['En frío, verano', 'el frío', 'clima', { r: 6.1, h: 6 }, {}, { r: 'SEER de la etiqueta' }], b: ['En calor, invierno', 'el calor', 'clima', { r: 4, h: 6 }, {}, { r: 'SCOP de la etiqueta' }], v: ['Un mes de verano cuesta', 'Un mes de invierno cuesta'] },
   'calefaccion-de-gas-o-aire-acondicionado': { c: { kw: 4, h: 5, d: 30 }, a: ['Calefacción de gas', 'el gas', 'gas', gas], b: bomba(), n: CALOR },

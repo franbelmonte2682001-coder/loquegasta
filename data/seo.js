@@ -17,6 +17,7 @@ module.exports = {
   },
   // La duda siguiente, junto al resultado de la calculadora. Los demás aparatos usan su primera comparación.
   SIGUE: {
+    'bomba-de-calor': ['comparar/calefaccion-de-gas-o-aire-acondicionado/', '¿Gasta menos que la calefacción de gas?'],
     vitroceramica: ['comparar/horno-o-vitroceramica/', '¿Y el horno, gasta más?'],
     'placa-de-induccion': ['comparar/cocina-de-gas-o-induccion/', '¿Y una cocina de gas?'],
     calefactor: ['radiador-1000-1500-2000-w/', '¿Y según los vatios?'],

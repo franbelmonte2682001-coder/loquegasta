@@ -8,6 +8,9 @@ const horno = t => .0022 * (t - 20) + .0045 * (t - 20); // precalentar + una hor
 const lv45 = i => (.09 * 10 + .45) * i / 100; // Reglamento (UE) 2019/2017: consumo de referencia en modelos de hasta 50 cm
 const lit = kw => kw / 9.9 / .85; // litros de gasoil por hora de llama, rendimiento del 85 %
 module.exports = {
+'bomba-de-calor': {
+  x: { h: 'En euros al día y al mes, según las horas', p: 'Aparato de 3.000 frigorías con SCOP 4, trabajando al 60 %. La última columna es el mismo calor con un radiador eléctrico.', cab: ['Horas al día', 'Al día', 'Al mes', 'Con radiador'], filas: [2, 4, 6, 8, 12, 24].map(h => { const k = 3000 / FG * .6 * h; return [h + ' horas', e(k / 4), e(k / 4 * 30), e(k * 30)] }) },
+  f: [] },
 'calefaccion-de-gasoil': {
   x: { h: 'Litros según la potencia de la caldera', p: 'La llama no está encendida siempre: va a ratos.', cab: ['Caldera', 'Litros por hora de llama', 'Esa hora cuesta', 'Con 3 horas de llama al día'], filas: [20, 25, 30, 40].map(k => [k + ' kW', num(Math.round(lit(k) * 10) / 10), eur(lit(k) * OIL), num(Math.round(lit(k) * 30) / 10) + ' litros']) },
   f: [] },

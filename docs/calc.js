@@ -25,13 +25,17 @@
     // litros de gasolina
     carburante: v => v.lt * v.km / 100,
     // luz de noche a otro precio (los acumuladores guardan un 15 % más de lo que se aprovecha) y kWh de gas para calentar agua
+    // la vitro gasta más que la inducción con la misma olla (aprovecha el 65 %, no el 85 %); el gas, el 55 %; y una ducha
+    vitro: v => M.horas(v) * .85 / .65,
+    cocinagas: v => M.horas(v) * .85 / .55,
+    ducha: v => v.lm * v.min * v.dt * 1.163 / 1000 * DIAS,
     noche: v => v.kw * 1.15 * v.h * v.d,
     aguagas: v => v.l * v.dt * 1.163 / 1000 / (v.ren / 100) * DIAS
   };
   function calcula(modelo, v, precio) {
     if (v.d === 30.4) v = { ...v, d: DIAS };        // en pantalla 30,4; en la cuenta, 365 / 12
     const q = M[modelo](v);                       // kWh al mes (kg en pellet)
-    const mes = modelo === 'pellet' ? q / 15 * v.saco : modelo === 'butano' ? q / 12.5 * v.bot : modelo === 'noche' ? q * v.pn : modelo === 'gas' || modelo === 'aguagas' ? q * v.pg : modelo === 'gasoil' ? q * v.po : modelo === 'carburante' ? q * v.pl : q * precio;
+    const mes = modelo === 'pellet' ? q / 15 * v.saco : modelo === 'butano' ? q / 12.5 * v.bot : modelo === 'noche' ? q * v.pn : ['gas', 'aguagas', 'cocinagas'].includes(modelo) ? q * v.pg : modelo === 'gasoil' ? q * v.po : modelo === 'carburante' ? q * v.pl : q * precio;
     const meses = v.m == null ? 12 : v.m;
     let uni = null;
     if (modelo === 'horas' || modelo === 'clima' || modelo === 'pellet' || modelo === 'butano' || modelo === 'gas' || modelo === 'gasoil') uni = [mes / (v.h * v.d), 'por hora'];
@@ -71,7 +75,7 @@
     return q;
   }
   // Dos aparatos con los mismos datos: lo que ahorra al mes el más barato y el precio de la luz al que empatan (solo si uno no va a la luz)
-  const deLuz = m => !['pellet', 'butano', 'gas', 'gasoil', 'carburante', 'noche', 'aguagas'].includes(m);
+  const deLuz = m => !['pellet', 'butano', 'gas', 'gasoil', 'carburante', 'noche', 'aguagas', 'cocinagas'].includes(m);
   function frente(ma, va, mb, vb, precio) {
     const a = calcula(ma, va, precio), b = calcula(mb, vb, precio), dif = Math.abs(a.mes - b.mes);
     const empate = deLuz(ma) === deLuz(mb) ? null : deLuz(ma) ? b.mes / a.q : a.mes / b.q;
