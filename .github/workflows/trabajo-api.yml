@@ -1,0 +1,39 @@
+# Trabajos pagados con el crédito de API del plan. Solo corre en la rama de trabajo; no toca la web.
+name: trabajo-api
+on:
+  push:
+    branches: [claude/project-thread-stfv1u]
+    paths: [api/orden.json]
+permissions:
+  contents: write
+concurrency:
+  group: trabajo-api
+  cancel-in-progress: false
+jobs:
+  trabajo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install --quiet anthropic==2.25.0
+      - name: Preguntar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python api/trabajo.py
+      # Aparte y sin la clave: aquí se abren páginas ajenas.
+      - name: Comprobar las citas
+        if: always()
+        run: python api/comprobar.py
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "trabajo-api"
+          git config user.email "trabajo-api@users.noreply.github.com"
+          git add api
+          git diff --cached --quiet && exit 0
+          git commit -qm "Resultados del trabajo con la API"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
