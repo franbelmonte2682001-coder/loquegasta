@@ -182,6 +182,7 @@ function crucigrama(o,rnd){var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],y0
   var W=o.lista.map(function(e){return{v:e[0],p:e[1],w:limpia(e[0])}}).filter(function(e){if(e.w.length<2||e.w.length>20||vis[e.w])return false;return vis[e.w]=1});
   if(!W.length){pie(l,o,pw,ph,o.cod);return{l:l,sol:[],sw:an,sh:al,dato:{puestas:[],pedidas:0}}}
   var C=cruza(W,rnd,Math.min(o.cuantas,W.length),20,22,o.propias),G=o.letra=='grande',col=(an-70)/2,m;
+  if(o.banco){var bz=G?42:34;H.renglones(C.P.map(function(p){return p.e.v.trim()}).sort(function(a,b){return a.localeCompare(b,'es')}).join(' · '),bz,an).forEach(function(t){y0+=bz*1.3;l.push(X(pw/2,y0-bz*.3,t,bz,'c'))});y0+=35;al=ph-y0-140}
   /* reparte el sitio entre la cuadrícula y las pistas */
   var pist=[0,1].map(function(d){return C.P.filter(function(p){return p.d==d}).map(function(p){var t=p.e.p||'Palabra de '+p.e.w.length+' letras';return p.n+'. '+t+(/\S\s+\S/.test(p.e.v)?' ('+p.e.v.trim().split(/\s+/).length+' palabras)':'')})});
   for(var z=G?60:50;z>=20;z-=2){var ls=pist.map(function(a){var r=[];a.forEach(function(t){H.renglones(t,z,col).forEach(function(s,i){r.push([s,i])})});return r}),hp=Math.max(ls[0].length,ls[1].length)*z*1.22+pist.reduce(function(x,a){return Math.max(x,a.length)},0)*z*.22+z*2,c=Math.min(120,an/C.w,(al-hp-50)/C.h);m={z:z,ls:ls,c:c};if(c>=(G?84:62)||z<=26&&c>=46)break}
