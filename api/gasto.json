@@ -1,5 +1,5 @@
 {
- "total": 0.41,
+ "total": 5.1239,
  "pasadas": [
   {
    "cuando": "2026-12-28T19:56:22+00:00",
@@ -7,6 +7,20 @@
    "modo": "ensayo",
    "municipios": 1,
    "dolares": 0.41
+  },
+  {
+   "cuando": "2026-12-28T19:57:59+00:00",
+   "trabajo": "que se celebra",
+   "modo": "lote",
+   "municipios": 18,
+   "dolares": 4.7139,
+   "fichas": {
+    "input_tokens": 1799444,
+    "output_tokens": 47498,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "busquedas": 64
+   }
   }
  ]
 }
