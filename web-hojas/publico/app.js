@@ -15,7 +15,9 @@ function dibuja(){tarea++;var o=op();if(C.juega){document.querySelector('.escrib
   caja.innerHTML=Hoja.aSVG(h,' role="img" aria-label="'+(vista=='sol'?'Solución. ':'')+C.h1.replace(/"/g,'')+'"');
   var n=Juegos.total(C.tipo,o),s=o.sol&&primera.sol?Math.ceil(n/(n==1?1:4)):0,fi=C.tipo=='bingo'&&o.fichas&&(o.clase!='lista'||o.lista.length)?Juegos.bombo(o).length:0,t=n+s+fi;
   $('cuantas').textContent=t>1?'En total, '+t+' folios'+(s?s>1?', '+s+' de soluciones':', uno con la solución':fi?fi>1?', '+fi+' de fichas':', uno de fichas':''):'';
-  if($('num'))$('num').value=num;avisa(falta(o));juega(o)}
+  if($('num'))$('num').value=num;avisa(falta(o));juega(o);alBombo(o)}
+/* el bombo recibe este mismo bingo y su número de hoja, detrás de #, que no llega al servidor */
+function alBombo(o){if(C.tipo!='bingo')return;var v=[num,{clase:o.clase,base:o.base,lado:o.lado,libre:!!o.libre,letra:o.letra,palabras:o.base=='propias'?o.palabras:''}],t=btoa(unescape(encodeURIComponent(JSON.stringify(v)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');[].forEach.call(document.querySelectorAll('.abombo'),function(a){a.href=a.href.split('#')[0]+'#b='+t})}
 /* jugar en la pantalla */
 function juega(o){var j=$('juego');if(!j)return;var si=vista=='jugar'&&primera.dato.puestas.length>0;j.hidden=!si;caja.hidden=si;caja.parentNode.classList.toggle('jugando',si);if(si)Jugar.empieza(j,primera,o,{otra:function(){$('otra').click()},envia:envia});else Jugar.para()}
 function pon(v){vista=v;[].forEach.call($('ver').children,function(x){x.setAttribute('aria-pressed',x.value==v)})}
@@ -50,7 +52,7 @@ else if(!F.papel&&CARTA.indexOf(pais)>=0)C.o.papel='carta';
 var llega=$('juego')&&(/^#j=(.+)/.exec(location.hash)||[])[1]||$('juego')&&history.state&&history.state.j,suya=llega&&recibe(llega);
 if(suya||location.hash=='#jugar'&&$('juego')){history.replaceState(suya?{j:llega}:null,'',location.pathname);pon('jugar');dibuja()}
 else if(C.juega){num=azar();dibuja()}
-else if(JSON.stringify(op())!=JSON.stringify(Juegos.prepara(C.tipo,C.o,PAL)))dibuja();else primera=Juegos.una(C.tipo,op(),num,0,{});
+else if(JSON.stringify(op())!=JSON.stringify(Juegos.prepara(C.tipo,C.o,PAL)))dibuja();else {primera=Juegos.una(C.tipo,op(),num,0,{});alBombo(op())}
 /* se llega desde «Imprimir» en la portada */
 if(location.hash=='#imprime'){history.replaceState(null,'',location.pathname);$('imprime').click()}
 })();

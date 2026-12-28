@@ -22,6 +22,7 @@ var O={};Object.keys(T).forEach(function(k){O[k]={n:T[k][0],l:T[k][1].split('|')
 /* bingos: [lo que sale en la casilla, lo que se canta] */
 var N=function(a,b){var o=[];for(var i=a;i<=b;i++)o.push([i,i]);return o};
 O.n20={n:'Bingo del 1 al 20',l:N(1,20)};
+[30,50,100].forEach(function(n){O['n'+n]={n:'Bingo del 1 al '+n,l:N(1,n)}});
 O.sumas={n:'Bingo de sumas',l:N(2,20).map(function(e){var a=Math.max(1,Math.min(10,Math.floor(e[0]*(e[0]%3+3)/8)));if(e[0]-a>10)a=e[0]-10;return[e[0],a+' + '+(e[0]-a)]})};
 O.tablas={n:'Bingo de las tablas',l:'2×3 2×4 2×5 2×7 2×8 3×3 3×5 3×6 3×7 3×8 3×9 2×6 4×5 4×7 4×8 4×9 5×5 5×6 5×7 5×8 5×9 6×7 6×8 6×9 7×7 7×8 7×9 8×8 8×9 9×9'.split(' ').map(function(s){var v=s.split('×');return[v[0]*v[1],v.join(' × ')]})};
 O.abc={n:'Bingo del abecedario',l:'árbol barco casa dado elefante flor gato huevo isla jirafa kiwi luna mano nube ñandú oso pato queso ratón sol tomate uva vaca wifi xilófono yogur zapato'.split(' ').map(function(w){var L=w[0].toUpperCase().replace('Á','A');return[L,L+' de '+w]})};

@@ -65,15 +65,15 @@ function bingo(o,rnd,nh,mem){
   var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],G=o.letra=='grande',pp,cw,ch,cols;
   if(o.clase=='90'){pp=G?3:4;cols=1}else{pp=G?1:4;cols=G?1:2}
   var fil=pp/cols,y0=110,hueco=60;cw=(pw-220-(cols-1)*hueco)/cols;ch=(ph-y0-150-(fil-1)*hueco)/fil;
-  mem.usados=mem.usados||{};var de=nh*pp,hasta=Math.min(o.cartones,de+pp);
-  for(var k=de;k<hasta;k++){var g,cl,t=0;do{if(o.clase=='90')g=carton90(rnd);else if(o.clase=='75')g=carton75(rnd);else{var n=o.lado,b=rnd.baraja(o.lista),i=0;g=[];for(var r=0;r<n;r++){g[r]=[];for(var c=0;c<n;c++)g[r][c]=n%2&&o.libre&&r==(n-1)/2&&c==r?'*':b[i]?b[i++][0]:''}}cl=g.map(function(f){return f.join(',')}).join(';')}while(mem.usados[cl]&&++t<50);mem.usados[cl]=1;
+  var gs=[];mem.usados=mem.usados||{};var de=nh*pp,hasta=Math.min(o.cartones,de+pp);
+  for(var k=de;k<hasta;k++){var g,cl,t=0;do{if(o.clase=='90')g=carton90(rnd);else if(o.clase=='75')g=carton75(rnd);else{var n=o.lado,b=rnd.baraja(o.lista),i=0;g=[];for(var r=0;r<n;r++){g[r]=[];for(var c=0;c<n;c++)g[r][c]=n%2&&o.libre&&r==(n-1)/2&&c==r?'*':b[i]?b[i++][0]:''}}cl=g.map(function(f){return f.join(',')}).join(';')}while(mem.usados[cl]&&++t<50);mem.usados[cl]=1;gs.push(g);
     var x=110+((k-de)%cols)*(cw+hueco),y=y0+Math.floor((k-de)/cols)*(ch+hueco),fs=g.length,cs=g[0].length,cab=(o.titulo?cols==2?74:80:0),bing=o.clase=='75'?cols==2?90:150:0;
     var A=ch-34-cab-bing,ce=o.clase=='90'?[cw/9,A/3]:[Math.min(cw/cs,A/fs),0];if(!ce[1])ce[1]=ce[0];var gw=ce[0]*cs,gx=x+(cw-gw)/2,gy=y+cab+bing;
     if(o.titulo){var tz=cols==2?46:52;while(H.ancho(o.titulo,tz,1)>cw)tz-=2;l.push(X(x+cw/2,y+50,o.titulo,tz,'c',1))}
     if(bing)'BINGO'.split('').forEach(function(s,c){l.push({t:'r',x:gx+c*ce[0],y:gy-bing,w:ce[0],h:bing,re:TINTA,c:TINTA,g:3},X(gx+(c+.5)*ce[0],gy-bing*.27,s,bing*.7,'c',1,'#ffffff'))});
     g.forEach(function(f,r){for(var c=0;c<cs;c++){var v=f[c];if(v==null)l.push({t:'r',x:gx+c*ce[0],y:gy+r*ce[1],w:ce[0],h:ce[1],re:'#dedede',c:TINTA,g:3});else{l.push(R(gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],3));if(v=='*')encasilla(l,'LIBRE',gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],ce[0]*.24,1);else encasilla(l,v,gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],Math.min(ce[0],ce[1])*(typeof v=='number'||String(v).length<3?.56:.3),1)}}});
     l.push(R(gx,gy,gw,ce[1]*fs,8),X(gx,gy+ce[1]*fs+30,'Cartón '+(k+1),22,null,0,'#666'))}
-  pie(l,o,pw,ph,o.cod);return{l:l,cartones:mem.usados}}
+  pie(l,o,pw,ph,o.cod);return{l:l,cartones:mem.usados,dato:gs}}
 /* fichas para recortar y cantar */
 function bombo(o){var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],F=[],i;if(o.clase=='90')for(i=1;i<=90;i++)F.push(i);else if(o.clase=='75')for(i=1;i<=75;i++)F.push('BINGO'[Math.floor((i-1)/15)]+' '+i);else F=o.lista.map(function(e){return e[1]||e[0]});
   var por=o.clase=='90'?90:o.clase=='75'?75:60,out=[];for(var d=0;d<F.length;d+=por){var T=F.slice(d,d+por),nc=T.length>60?(o.clase=='75'?5:9):T.length>24?5:4,nf=Math.ceil(T.length/nc),l=[];l.push(X(pw/2,150,'Recorta las fichas, mézclalas y ve cantando',40,'c',1));var w=(pw-220)/nc,h=Math.min(260,(ph-360)/nf);T.forEach(function(s,k){var x=110+k%nc*w,y=200+Math.floor(k/nc)*h;l.push(R(x,y,w,h,2));encasilla(l,s,x,y,w,h,Math.min(w,h)*.5,1)});pie(l,o,pw,ph,'');out.push({w:pw,h:ph,l:l})}return out}
