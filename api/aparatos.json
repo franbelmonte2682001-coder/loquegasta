@@ -53,5 +53,299 @@
   "id": "television",
   "aparato": "Televisión",
   "detalle": "De 32 a 75 pulgadas, LED y OLED. Consumo de la etiqueta en kWh por 1.000 horas, en SDR."
+ },
+ {
+  "id": "lavadora-bosch",
+  "aparato": "Lavadora",
+  "marca": "Bosch",
+  "detalle": "Marca: Bosch. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en kg; busca kilos distintos."
+ },
+ {
+  "id": "lavadora-balay",
+  "aparato": "Lavadora",
+  "marca": "Balay",
+  "detalle": "Marca: Balay. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en kg; busca kilos distintos."
+ },
+ {
+  "id": "lavadora-lg",
+  "aparato": "Lavadora",
+  "marca": "LG",
+  "detalle": "Marca: LG. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en kg; busca kilos distintos."
+ },
+ {
+  "id": "lavadora-samsung",
+  "aparato": "Lavadora",
+  "marca": "Samsung",
+  "detalle": "Marca: Samsung. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en kg; busca kilos distintos."
+ },
+ {
+  "id": "lavadora-candy",
+  "aparato": "Lavadora",
+  "marca": "Candy",
+  "detalle": "Marca: Candy. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en kg; busca kilos distintos."
+ },
+ {
+  "id": "lavadora-haier",
+  "aparato": "Lavadora",
+  "marca": "Haier",
+  "detalle": "Marca: Haier. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en kg; busca kilos distintos."
+ },
+ {
+  "id": "lavavajillas-balay",
+  "aparato": "Lavavajillas",
+  "marca": "Balay",
+  "detalle": "Marca: Balay. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en cubiertos; si hay, uno de 45 cm y otro de 60 cm."
+ },
+ {
+  "id": "lavavajillas-bosch",
+  "aparato": "Lavavajillas",
+  "marca": "Bosch",
+  "detalle": "Marca: Bosch. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en cubiertos; si hay, uno de 45 cm y otro de 60 cm."
+ },
+ {
+  "id": "lavavajillas-lg",
+  "aparato": "Lavavajillas",
+  "marca": "LG",
+  "detalle": "Marca: LG. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en cubiertos; si hay, uno de 45 cm y otro de 60 cm."
+ },
+ {
+  "id": "lavavajillas-candy",
+  "aparato": "Lavavajillas",
+  "marca": "Candy",
+  "detalle": "Marca: Candy. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en cubiertos; si hay, uno de 45 cm y otro de 60 cm."
+ },
+ {
+  "id": "lavavajillas-beko",
+  "aparato": "Lavavajillas",
+  "marca": "Beko",
+  "detalle": "Marca: Beko. Quiero de 2 a 3 modelos de esta marca. Consumo del programa eco en kWh por 100 ciclos. Tamaño en cubiertos; si hay, uno de 45 cm y otro de 60 cm."
+ },
+ {
+  "id": "secadora-con-bomba-de-calor-balay",
+  "aparato": "Secadora con bomba de calor",
+  "marca": "Balay",
+  "detalle": "Marca: Balay. Quiero de 2 a 3 modelos de esta marca. Consumo como lo dé la ficha: por 100 ciclos, por ciclo o al año. Tamaño en kg."
+ },
+ {
+  "id": "secadora-con-bomba-de-calor-bosch",
+  "aparato": "Secadora con bomba de calor",
+  "marca": "Bosch",
+  "detalle": "Marca: Bosch. Quiero de 2 a 3 modelos de esta marca. Consumo como lo dé la ficha: por 100 ciclos, por ciclo o al año. Tamaño en kg."
+ },
+ {
+  "id": "secadora-con-bomba-de-calor-haier",
+  "aparato": "Secadora con bomba de calor",
+  "marca": "Haier",
+  "detalle": "Marca: Haier. Quiero de 2 a 3 modelos de esta marca. Consumo como lo dé la ficha: por 100 ciclos, por ciclo o al año. Tamaño en kg."
+ },
+ {
+  "id": "secadora-con-bomba-de-calor-candy",
+  "aparato": "Secadora con bomba de calor",
+  "marca": "Candy",
+  "detalle": "Marca: Candy. Quiero de 2 a 3 modelos de esta marca. Consumo como lo dé la ficha: por 100 ciclos, por ciclo o al año. Tamaño en kg."
+ },
+ {
+  "id": "secadora-con-bomba-de-calor-beko",
+  "aparato": "Secadora con bomba de calor",
+  "marca": "Beko",
+  "detalle": "Marca: Beko. Quiero de 2 a 3 modelos de esta marca. Consumo como lo dé la ficha: por 100 ciclos, por ciclo o al año. Tamaño en kg."
+ },
+ {
+  "id": "nevera-o-combi-balay",
+  "aparato": "Nevera o combi",
+  "marca": "Balay",
+  "detalle": "Marca: Balay. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; busca tamaños distintos."
+ },
+ {
+  "id": "nevera-o-combi-haier",
+  "aparato": "Nevera o combi",
+  "marca": "Haier",
+  "detalle": "Marca: Haier. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; busca tamaños distintos."
+ },
+ {
+  "id": "nevera-o-combi-candy",
+  "aparato": "Nevera o combi",
+  "marca": "Candy",
+  "detalle": "Marca: Candy. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; busca tamaños distintos."
+ },
+ {
+  "id": "nevera-o-combi-cecotec",
+  "aparato": "Nevera o combi",
+  "marca": "Cecotec",
+  "detalle": "Marca: Cecotec. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; busca tamaños distintos."
+ },
+ {
+  "id": "nevera-o-combi-lg",
+  "aparato": "Nevera o combi",
+  "marca": "LG",
+  "detalle": "Marca: LG. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; busca tamaños distintos."
+ },
+ {
+  "id": "congelador-bosch",
+  "aparato": "Congelador (vertical o arcón)",
+  "marca": "Bosch",
+  "detalle": "Marca: Bosch. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; si hay, un vertical y un arcón."
+ },
+ {
+  "id": "congelador-balay",
+  "aparato": "Congelador (vertical o arcón)",
+  "marca": "Balay",
+  "detalle": "Marca: Balay. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; si hay, un vertical y un arcón."
+ },
+ {
+  "id": "congelador-candy",
+  "aparato": "Congelador (vertical o arcón)",
+  "marca": "Candy",
+  "detalle": "Marca: Candy. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; si hay, un vertical y un arcón."
+ },
+ {
+  "id": "congelador-cecotec",
+  "aparato": "Congelador (vertical o arcón)",
+  "marca": "Cecotec",
+  "detalle": "Marca: Cecotec. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; si hay, un vertical y un arcón."
+ },
+ {
+  "id": "congelador-orbegozo",
+  "aparato": "Congelador (vertical o arcón)",
+  "marca": "Orbegozo",
+  "detalle": "Marca: Orbegozo. Quiero de 2 a 3 modelos de esta marca. Consumo en kWh al año. Tamaño en litros; si hay, un vertical y un arcón."
+ },
+ {
+  "id": "deshumidificador-domestico-cecotec",
+  "aparato": "Deshumidificador doméstico",
+  "marca": "Cecotec",
+  "detalle": "Marca: Cecotec. Quiero de 2 a 3 modelos de esta marca. Interesa la potencia en vatios. Tamaño en litros al día."
+ },
+ {
+  "id": "deshumidificador-domestico-de-longhi",
+  "aparato": "Deshumidificador doméstico",
+  "marca": "De'Longhi",
+  "detalle": "Marca: De'Longhi. Quiero de 2 a 3 modelos de esta marca. Interesa la potencia en vatios. Tamaño en litros al día."
+ },
+ {
+  "id": "deshumidificador-domestico-orbegozo",
+  "aparato": "Deshumidificador doméstico",
+  "marca": "Orbegozo",
+  "detalle": "Marca: Orbegozo. Quiero de 2 a 3 modelos de esta marca. Interesa la potencia en vatios. Tamaño en litros al día."
+ },
+ {
+  "id": "deshumidificador-domestico-olimpia-splendid",
+  "aparato": "Deshumidificador doméstico",
+  "marca": "Olimpia Splendid",
+  "detalle": "Marca: Olimpia Splendid. Quiero de 2 a 3 modelos de esta marca. Interesa la potencia en vatios. Tamaño en litros al día."
+ },
+ {
+  "id": "aire-acondicionado-portatil-cecotec",
+  "aparato": "Aire acondicionado portátil",
+  "marca": "Cecotec",
+  "detalle": "Marca: Cecotec. Quiero de 2 a 3 modelos de esta marca. Interesan la potencia en vatios en frío y los kWh por 60 minutos de la etiqueta. Tamaño en BTU o frigorías."
+ },
+ {
+  "id": "aire-acondicionado-portatil-de-longhi",
+  "aparato": "Aire acondicionado portátil",
+  "marca": "De'Longhi",
+  "detalle": "Marca: De'Longhi. Quiero de 2 a 3 modelos de esta marca. Interesan la potencia en vatios en frío y los kWh por 60 minutos de la etiqueta. Tamaño en BTU o frigorías."
+ },
+ {
+  "id": "aire-acondicionado-portatil-olimpia-splendid",
+  "aparato": "Aire acondicionado portátil",
+  "marca": "Olimpia Splendid",
+  "detalle": "Marca: Olimpia Splendid. Quiero de 2 a 3 modelos de esta marca. Interesan la potencia en vatios en frío y los kWh por 60 minutos de la etiqueta. Tamaño en BTU o frigorías."
+ },
+ {
+  "id": "aire-acondicionado-portatil-orbegozo",
+  "aparato": "Aire acondicionado portátil",
+  "marca": "Orbegozo",
+  "detalle": "Marca: Orbegozo. Quiero de 2 a 3 modelos de esta marca. Interesan la potencia en vatios en frío y los kWh por 60 minutos de la etiqueta. Tamaño en BTU o frigorías."
+ },
+ {
+  "id": "aire-acondicionado-de-pared-con-bomba-de-calor-lg",
+  "aparato": "Aire acondicionado de pared con bomba de calor (split 1x1)",
+  "marca": "LG",
+  "detalle": "Marca: LG. Quiero de 2 a 3 modelos de esta marca. Interesan SEER, SCOP de clima medio y los kWh al año en frío y en calor. De 2,5 a 5 kW."
+ },
+ {
+  "id": "aire-acondicionado-de-pared-con-bomba-de-calor-samsung",
+  "aparato": "Aire acondicionado de pared con bomba de calor (split 1x1)",
+  "marca": "Samsung",
+  "detalle": "Marca: Samsung. Quiero de 2 a 3 modelos de esta marca. Interesan SEER, SCOP de clima medio y los kWh al año en frío y en calor. De 2,5 a 5 kW."
+ },
+ {
+  "id": "aire-acondicionado-de-pared-con-bomba-de-calor-daikin",
+  "aparato": "Aire acondicionado de pared con bomba de calor (split 1x1)",
+  "marca": "Daikin",
+  "detalle": "Marca: Daikin. Quiero de 2 a 3 modelos de esta marca. Interesan SEER, SCOP de clima medio y los kWh al año en frío y en calor. De 2,5 a 5 kW."
+ },
+ {
+  "id": "aire-acondicionado-de-pared-con-bomba-de-calor-mitsubishi-electric",
+  "aparato": "Aire acondicionado de pared con bomba de calor (split 1x1)",
+  "marca": "Mitsubishi Electric",
+  "detalle": "Marca: Mitsubishi Electric. Quiero de 2 a 3 modelos de esta marca. Interesan SEER, SCOP de clima medio y los kWh al año en frío y en calor. De 2,5 a 5 kW."
+ },
+ {
+  "id": "aire-acondicionado-de-pared-con-bomba-de-calor-haier",
+  "aparato": "Aire acondicionado de pared con bomba de calor (split 1x1)",
+  "marca": "Haier",
+  "detalle": "Marca: Haier. Quiero de 2 a 3 modelos de esta marca. Interesan SEER, SCOP de clima medio y los kWh al año en frío y en calor. De 2,5 a 5 kW."
+ },
+ {
+  "id": "termo-electrico-ariston",
+  "aparato": "Termo eléctrico",
+  "marca": "Ariston",
+  "detalle": "Marca: Ariston. Quiero de 2 a 3 modelos de esta marca. Interesan el consumo anual de la etiqueta en kWh y la potencia en vatios. Tamaño en litros, de 30 a 150. En la clase pon también el perfil de carga (S, M, L) si lo da."
+ },
+ {
+  "id": "termo-electrico-cointra",
+  "aparato": "Termo eléctrico",
+  "marca": "Cointra",
+  "detalle": "Marca: Cointra. Quiero de 2 a 3 modelos de esta marca. Interesan el consumo anual de la etiqueta en kWh y la potencia en vatios. Tamaño en litros, de 30 a 150. En la clase pon también el perfil de carga (S, M, L) si lo da."
+ },
+ {
+  "id": "termo-electrico-fagor",
+  "aparato": "Termo eléctrico",
+  "marca": "Fagor",
+  "detalle": "Marca: Fagor. Quiero de 2 a 3 modelos de esta marca. Interesan el consumo anual de la etiqueta en kWh y la potencia en vatios. Tamaño en litros, de 30 a 150. En la clase pon también el perfil de carga (S, M, L) si lo da."
+ },
+ {
+  "id": "termo-electrico-thermor",
+  "aparato": "Termo eléctrico",
+  "marca": "Thermor",
+  "detalle": "Marca: Thermor. Quiero de 2 a 3 modelos de esta marca. Interesan el consumo anual de la etiqueta en kWh y la potencia en vatios. Tamaño en litros, de 30 a 150. En la clase pon también el perfil de carga (S, M, L) si lo da."
+ },
+ {
+  "id": "termo-electrico-cecotec",
+  "aparato": "Termo eléctrico",
+  "marca": "Cecotec",
+  "detalle": "Marca: Cecotec. Quiero de 2 a 3 modelos de esta marca. Interesan el consumo anual de la etiqueta en kWh y la potencia en vatios. Tamaño en litros, de 30 a 150. En la clase pon también el perfil de carga (S, M, L) si lo da."
+ },
+ {
+  "id": "television-lg",
+  "aparato": "Televisión",
+  "marca": "LG",
+  "detalle": "Marca: LG. Quiero de 2 a 3 modelos de esta marca. Consumo de la etiqueta en kWh por 1.000 horas, en SDR. Busca pulgadas distintas."
+ },
+ {
+  "id": "television-samsung",
+  "aparato": "Televisión",
+  "marca": "Samsung",
+  "detalle": "Marca: Samsung. Quiero de 2 a 3 modelos de esta marca. Consumo de la etiqueta en kWh por 1.000 horas, en SDR. Busca pulgadas distintas."
+ },
+ {
+  "id": "television-philips",
+  "aparato": "Televisión",
+  "marca": "Philips",
+  "detalle": "Marca: Philips. Quiero de 2 a 3 modelos de esta marca. Consumo de la etiqueta en kWh por 1.000 horas, en SDR. Busca pulgadas distintas."
+ },
+ {
+  "id": "television-tcl",
+  "aparato": "Televisión",
+  "marca": "TCL",
+  "detalle": "Marca: TCL. Quiero de 2 a 3 modelos de esta marca. Consumo de la etiqueta en kWh por 1.000 horas, en SDR. Busca pulgadas distintas."
+ },
+ {
+  "id": "television-toshiba",
+  "aparato": "Televisión",
+  "marca": "Toshiba",
+  "detalle": "Marca: Toshiba. Quiero de 2 a 3 modelos de esta marca. Consumo de la etiqueta en kWh por 1.000 horas, en SDR. Busca pulgadas distintas."
  }
 ]

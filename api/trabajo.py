@@ -91,7 +91,7 @@ SISTEMA_MODELOS = """Buscas el consumo publicado de aparatos concretos a la vent
 
 Fuentes que valen: la página del producto en la web del fabricante (mejor la española) y la ficha de producto o la etiqueta energética que publica el fabricante. No valen tiendas, comparadores, blogs, prensa ni foros, ni las webs idae.es, ree.es y eprel.ec.europa.eu. Tienes que haber abierto la página que enlazas.
 
-Quiero de 5 a 8 modelos de marcas distintas y de tamaños distintos, de los que se venden hoy en España. Es mejor dar 4 seguros que 8 dudosos.
+Quiero modelos que se vendan hoy en España, de tamaños distintos. Si la pregunta da una marca, solo de esa marca. Es mejor dar uno seguro que tres dudosos. Muchas marcas tienen la ficha de producto en PDF: si la página no enseña el consumo, prueba con ella.
 
 Para cada modelo:
 - marca y modelo: el código exacto, como lo escribe la fuente.
@@ -114,10 +114,9 @@ def pregunta_aparato(a):
 def parametros(mensajes, contenedor=None, trabajo="fiestas"):
     if trabajo == "modelos":
         p = parametros(mensajes, contenedor)
-        p["max_tokens"] = 32000
         p["system"] = SISTEMA_MODELOS
         p["output_config"] = {"effort": "medium", "format": {"type": "json_schema", "schema": ESQUEMA_MODELOS}}
-        p["tools"][0]["max_uses"], p["tools"][1]["max_uses"] = 10, 14
+        p["tools"][0]["max_uses"], p["tools"][1]["max_uses"] = 5, 8
         return p
     p = {
         "model": MODELO,
