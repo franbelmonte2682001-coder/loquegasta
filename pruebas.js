@@ -18,6 +18,11 @@ r=calcula('aero',{kw:4,r:4,h:10,d:30},.2);ok(r.q,300,'aerotermia kWh');ok(r.mes,
 const {calor}=require('./static/calc.js');ok(calor.bomba(.2,4),.05,'bomba');ok(calor.pellet(6,.88),.0947,'pellet kWh');ok(calor.butano(19.55,1),.1224,'butano kWh');ok(calor.gas(.063,.9),.07,'gas');
 const {horas,dura}=require('./static/calc.js');ok(horas(1152,100),7.66,'ejemplo de Bluetti');ok(horas(1000,0),51,'solo la estación');as.equal(dura(9.9),'10 h');as.equal(dura(1.34),'1 h 20 min');as.equal(dura(.45),'25 min');as.equal(dura(60),'3 días');as.equal(dura(4.98),'5 h');as.equal(dura(.99),'1 h');
 as.equal(eur(.4),'40 céntimos');as.equal(eur(9.5),'9,50 €');as.equal(eur(.01),'1 céntimo');as.equal(eur(1234),'1.234 €');
+// Al cambiar un precio en data/precios.js puede cambiar el que gana, y hay textos que lo dicen: esto avisa.
+{const {GAS,BOT,OIL}=require('./data/precios.js'),k={gas:GAS/.9,aire:.05,aero:.2/3.2,suelo:.2/3.8,pellet:6/(15*4.8*.88),but:BOT/12.5/12.778,oil:OIL/9.9/.85,rad:.2},
+ orden=['aire','suelo','aero','gas','pellet','but','oil','rad'].sort((a,b)=>k[a]-k[b]).join(' ');
+ as.equal(orden,'aire suelo aero gas pellet but oil rad','Con los precios nuevos cambia el orden de las calefacciones: repasar los textos de guias.js, textos.js e invierno.js y poner aquí el orden nuevo')}
+{const {frente}=require('./static/calc.js'),o=frente('gas',{kw:4,h:5,d:30,ren:90,pg:.064},'aero',{kw:4,h:5,d:30,r:4},.2);ok(o.a,42.667,'duo gas');ok(o.b,30,'duo aire');ok(o.empate,.2844,'duo empate');as.equal(o.gana,'b')}
 // páginas
 const D=path.resolve(__dirname,process.env.SALIDA||'dist'),P=[];(function w(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?w(p):f.endsWith('.html')&&P.push(p)}})(D);
 const T=new Map,De=new Map,mal=[],entran={};

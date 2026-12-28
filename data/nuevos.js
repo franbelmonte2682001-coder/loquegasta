@@ -1,6 +1,7 @@
 // Aparatos añadidos con la tarea diaria: ficha, textos y tabla propia juntos. Mismos campos que aparatos.js, textos.js y refuerzos.js.
 // tit: título (62 letras como máximo). tt: título de la segunda tabla. fu: fuente [nombre, enlace].
 const { eur, num, FG } = require('../static/calc.js');
+const { GAS, T } = require('./precios.js');
 const P = .2, e = k => eur(k * P), SEM = 52 / 12, DIAS = 365 / 12;
 const scop = ns => 2.5 * (ns + .03);              // de la eficiencia de la etiqueta (Reglamento 811/2013) a kWh de calor por kWh de luz
 const bateria = (mah, v = 3.85) => mah * v / 1e6 / .8; // kWh de enchufe para una carga entera, con un 20 % de pérdidas
@@ -12,14 +13,14 @@ module.exports = [
   x: { h: 'Con suelo radiante o con radiadores', p: 'Un mes con 48 kWh de calor al día, con lo mínimo que exige cada letra de la etiqueta europea. Cuenta aproximada.', cab: ['Etiqueta', 'Suelo radiante', 'Radiadores'], filas: [['A+', 1.23, .98], ['A++', 1.5, 1.25], ['A+++', 1.75, 1.5]].map(([t, a, b]) => [t, e(1440 / scop(a)), e(1440 / scop(b))]) },
   t: [['Agua menos caliente, menos gasto', 'El suelo radiante trabaja con el agua a unos 35 °C. Muchos radiadores la piden a 55 °C, y a la máquina le cuesta más. Si tienes radiadores, prueba a bajar la temperatura del agua hasta donde sigas a gusto.'],
       ['¿Y el agua de la ducha?', `Calentar 150 litros de 15 a 50 °C pide ${num(150 * 35 * 1.163 / 1000)} kWh de calor. Si la máquina da 2,5 kWh por cada uno de luz, son ${e(150 * 35 * 1.163 / 1000 / 2.5)} al día.`]],
-  f: [['¿Una aerotermia de 16 kW gasta 16 kW?', `No. Los 16 kW son el calor que puede dar. Con un rendimiento de 3,5 gasta ${num(16 / 3.5)} kW de luz a tope, ${e(16 / 3.5)} por hora, y casi nunca va a tope.`], ['¿Gasta menos que el gas?', `Con la luz a 0,20 €, cada kWh de calor sale a ${e(1 / 3.5)}. Con gas a 0,064 €, a ${eur(.064 / .9)}. Gana la aerotermia, pero instalarla cuesta más, y con radiadores muy calientes la ventaja se borra.`]],
+  f: [['¿Una aerotermia de 16 kW gasta 16 kW?', `No. Los 16 kW son el calor que puede dar. Con un rendimiento de 3,5 gasta ${num(16 / 3.5)} kW de luz a tope, ${e(16 / 3.5)} por hora, y casi nunca va a tope.`], ['¿Gasta menos que el gas?', `Con la luz a 0,20 €, cada kWh de calor sale a ${e(1 / 3.5)}. Con gas a ${T.gas} €, a ${eur(GAS / .9)}. Gana la aerotermia, pero instalarla cuesta más, y con radiadores muy calientes la ventaja se borra.`]],
   fu: ['Reglamento (UE) 811/2013, etiqueta de la calefacción', 'https://www.boe.es/doue/2013/239/L00001-00082.pdf'], ay: { r: 'kWh de calor por cada kWh de luz. Es el SCOP de la ficha.', kw: 'De media. No es la potencia del catálogo.' } },
 
 { s: 'suelo-radiante-electrico', n: 'Suelo radiante eléctrico', a: 'el suelo radiante eléctrico', el: 'el suelo radiante eléctrico', g: 'calor', mod: 'horas', b: 'folio radiante cable calefactor baño', d: { w: 600, f: 60, h: 4, d: 30, m: 5 },
   tit: 'Cuánto gasta el suelo radiante eléctrico por metro y al mes',
   clave: `En un baño de 4 metros, ${e(.36)} por hora y ${e(43.2)} al mes si lo pones cuatro horas al día.`,
   tabla: [[3, 'Baño pequeño'], [4, 'Baño'], [8, 'Cocina'], [12, 'Dormitorio'], [20, 'Salón']].map(([m, t]) => [`${t}, ${m} m²`, { w: m * 150 }]), tt: 'según los metros',
-  x: { h: 'Eléctrico o de agua', p: 'Lo que cuesta dar el mismo calor, 10 kWh, según lo que haya debajo.', cab: ['Debajo del suelo', '10 kWh de calor', 'Todos los días, un mes'], filas: [['Cable eléctrico', 2], ['Agua con aerotermia (3,8)', 2 / 3.8], ['Agua con caldera de gas', 10 * .064 / .9]].map(([t, x]) => [t, eur(x), eur(x * 30)]) },
+  x: { h: 'Eléctrico o de agua', p: 'Lo que cuesta dar el mismo calor, 10 kWh, según lo que haya debajo.', cab: ['Debajo del suelo', '10 kWh de calor', 'Todos los días, un mes'], filas: [['Cable eléctrico', 2], ['Agua con aerotermia (3,8)', 2 / 3.8], ['Agua con caldera de gas', 10 * GAS / .9]].map(([t, x]) => [t, eur(x), eur(x * 30)]) },
   t: [['Bien para el baño, caro para toda la casa', 'Por dentro es un cable que se calienta: da el mismo calor que un radiador con los mismos vatios. En un baño son pocos metros y pocas horas. En una casa entera, la factura es la de tener radiadores eléctricos por todas partes.'],
       ['Tarda en arrancar', 'Primero se calientan las baldosas y luego los pies. Ponle un programador para que empiece un rato antes de levantarte, y no lo dejes todo el día por pereza.']],
   f: [['¿Cuántos vatios lleva por metro?', `Mira los de tu instalación. Aquí contamos 150 W por metro cuadrado: a tope, ${e(.15)} por hora cada metro.`], ['¿Y encendido todo el día?', `Un baño de 4 metros, 24 horas y calentando el 60 % del tiempo, son ${e(.36 * 24)} al día.`]] },

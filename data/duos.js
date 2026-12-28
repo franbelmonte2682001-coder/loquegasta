@@ -1,0 +1,33 @@
+// «Con tus datos»: calculadora de cada comparación, con las fórmulas de calc.js.
+// c: datos comunes. a y b: [nombre, con artículo, modelo, casillas que se ven, valores fijos, etiquetas propias]. n: aclaración corta.
+// Los valores de partida son los mismos ejemplos que se usan arriba en la página.
+const { GAS, BOT, OIL } = require('./precios.js');
+const CALOR = 'Una habitación pide 1 o 2 kW; un piso entero, unos 4 o 6.';
+const luz = (r = 1) => ['Radiador eléctrico', 'el radiador', 'aero', {}, { r }];
+const bomba = (r = 4) => ['Aire acondicionado', 'el aire acondicionado', 'aero', { r }];
+const gas = { ren: 90, pg: GAS };
+module.exports = {
+  'brasero-o-radiador-de-aceite': { c: { h: 5, d: 30 }, a: ['Brasero', 'el brasero', 'horas', { w: 400 }], b: ['Radiador de aceite', 'el radiador', 'horas', { w: 2000, f: 60 }] },
+  'aire-acondicionado-frio-o-calor': { c: { fg: 3000, car: 60, d: 30 }, a: ['En frío, verano', 'el frío', 'clima', { r: 6.1, h: 6 }, {}, { r: 'SEER de la etiqueta' }], b: ['En calor, invierno', 'el calor', 'clima', { r: 4, h: 6 }, {}, { r: 'SCOP de la etiqueta' }], v: ['Un mes de verano cuesta', 'Un mes de invierno cuesta'] },
+  'calefaccion-de-gas-o-aire-acondicionado': { c: { kw: 4, h: 5, d: 30 }, a: ['Calefacción de gas', 'el gas', 'gas', gas], b: bomba(), n: CALOR },
+  'calefactor-o-radiador-de-aceite': { c: { h: 5, d: 30 }, a: ['Calefactor', 'el calefactor', 'horas', { w: 2000, f: 60 }], b: ['Radiador de aceite', 'el radiador', 'horas', { w: 2000, f: 60 }], n: 'Si tu calefactor no tiene termostato, pon 100 % en el tiempo calentando.' },
+  'radiador-electrico-o-bomba-de-calor': { c: { kw: 1, h: 5, d: 30 }, a: luz(), b: bomba(), n: CALOR },
+  'pellets-o-aire-acondicionado': { c: { kw: 4, h: 5, d: 30 }, a: ['Estufa de pellets', 'los pellets', 'pellet', { ren: 88, saco: 6 }], b: bomba(), n: CALOR },
+  'aerotermia-o-caldera-de-gas': { c: { kw: 4, h: 12, d: 30 }, a: ['Aerotermia', 'la aerotermia', 'aero', { r: 3.2 }], b: ['Caldera de gas', 'el gas', 'gas', gas], n: CALOR },
+  'aerotermia-o-aire-acondicionado': { c: { d: 30 }, a: ['Aerotermia, toda la casa', 'la aerotermia', 'aero', { kw: 4, h: 12, r: 3.2 }], b: ['Aire, solo el salón', 'el aire acondicionado', 'aero', { kw: 2, h: 6, r: 4 }], n: CALOR },
+  'caldera-de-gasoil-o-pellets': { c: { kw: 5, h: 10, d: 30 }, a: ['Caldera de gasoil', 'el gasoil', 'gasoil', { ren: 85, po: OIL }], b: ['Caldera de pellets', 'los pellets', 'pellet', { ren: 90, saco: 6 }], n: CALOR },
+  'estufa-de-butano-o-radiador-electrico': { c: { kw: 2, h: 5, d: 30 }, a: ['Estufa de butano', 'el butano', 'butano', { bot: BOT }], b: luz(), n: 'Una estufa de butano da entre 1,4 y 4 kW: lo pone en la placa.' },
+  'suelo-radiante-o-radiadores': { c: { kw: 4, h: 12, d: 30 }, a: ['Suelo radiante', 'el suelo radiante', 'aero', { r: 3.8 }], b: ['Radiadores', 'los radiadores', 'aero', { r: 3.2 }], n: 'Los dos, con aerotermia. ' + CALOR },
+  'ventilador-o-aire-acondicionado': { c: { h: 8, d: 30 }, a: ['Ventilador', 'el ventilador', 'horas', { w: 50 }], b: ['Aire acondicionado', 'el aire acondicionado', 'clima', { fg: 3000, r: 6.1, car: 40 }, {}, { r: 'SEER de la etiqueta' }] },
+  'aire-acondicionado-portatil-o-de-pared': { c: { fg: 2500, car: 60, h: 5, d: 30 }, a: ['Portátil', 'el portátil', 'clima', { r: 2.6 }, {}, { r: 'EER de la etiqueta' }], b: ['De pared', 'el de pared', 'clima', { r: 6.1 }, {}, { r: 'SEER de la etiqueta' }] },
+  'freidora-de-aire-u-horno': { c: { n: 4 }, a: ['Freidora de aire', 'la freidora', 'usos', { w: 1500, min: 20, f: 80 }], b: ['Horno', 'el horno', 'usos', { w: 2200, min: 45, f: 70 }] },
+  'hervidor-microondas-o-placa': { c: { n: 7 }, a: ['Hervidor', 'el hervidor', 'usos', { w: 2200, min: 3 }], b: ['Microondas', 'el microondas', 'usos', { w: 1400, min: 7 }], n: 'Para un litro. En el microondas, los vatios que gasta, no los que calientan: vienen detrás.' },
+  'secadora-bomba-de-calor-o-resistencia': { c: { n: 3 }, a: ['Con bomba de calor', 'la de bomba de calor', 'ciclos', { c: 1.5 }], b: ['Con resistencia', 'la de resistencia', 'ciclos', { c: 4 }] },
+  'lavadora-o-secadora': { c: {}, a: ['Lavadora', 'la lavadora', 'ciclos', { c: .55, n: 4 }], b: ['Secadora', 'la secadora', 'ciclos', { c: 1.5, n: 3 }], v: ['La lavadora te cuesta', 'La secadora te cuesta'], n: 'La etiqueta da los kWh de 100 usos: divídelos entre 100.' },
+  'nevera-o-congelador': { c: {}, a: ['Nevera', 'la nevera', 'anual', { a: 240 }], b: ['Congelador', 'el congelador', 'anual', { a: 220 }], v: ['La nevera te cuesta', 'El congelador te cuesta'] },
+  'ordenador-de-sobremesa-o-portatil': { c: { h: 6, d: 25 }, a: ['Portátil', 'el portátil', 'horas', { w: 40 }], b: ['Sobremesa con monitor', 'el sobremesa', 'horas', { w: 150 }] },
+  'television-u-ordenador': { c: { h: 4, d: 30 }, a: ['Televisión', 'la tele', 'horas', { w: 100 }], b: ['Ordenador', 'el ordenador', 'horas', { w: 150 }] },
+  'bombilla-led-o-halogena': { c: { h: 5, d: 30 }, a: ['LED', 'la LED', 'horas', { w: 9 }], b: ['Halógena', 'la halógena', 'horas', { w: 42 }], n: 'Si cambias varias iguales, suma los vatios de todas.' },
+  'coche-electrico-o-gasolina': { c: { km: 1000 }, a: ['Eléctrico', 'el eléctrico', 'coche', { c: 17 }, {}, { c: 'Consumo cada 100 km' }], b: ['Gasolina', 'el de gasolina', 'carburante', { l: 6, pl: 1.5 }], n: 'En el precio de la luz pon lo que pagas al cargar, en casa o en la calle.' },
+  'coche-electrico-o-hibrido': { c: { km: 1000 }, a: ['Eléctrico', 'el eléctrico', 'coche', { c: 17 }, {}, { c: 'Consumo cada 100 km' }], b: ['Híbrido normal', 'el híbrido', 'carburante', { l: 4.8, pl: 1.5 }], n: 'En el precio de la luz pon lo que pagas al cargar, en casa o en la calle.' }
+};

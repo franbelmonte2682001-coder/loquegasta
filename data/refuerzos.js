@@ -1,5 +1,6 @@
 // Una sección propia por aparato, con lo que la gente pregunta en Google. x: { h, p, cab, filas, nota }; tit: título propio; f: dudas que se añaden; tabla: filas que se añaden.
 const { eur, num, FG } = require('../static/calc.js');
+const { GAS, OIL } = require('./precios.js');
 const P = .2, e = k => eur(k * P), kwh = k => num(k) + ' kWh', MES = 365 / 12;
 const dur = h => { const m = Math.round(h * 60 / 5) * 5; return (m >= 60 ? Math.floor(m / 60) + ' h ' : '') + (m % 60 ? m % 60 + ' min' : '') };
 const lleno = l => l * 45 * 1.163 / 1000; // de 15 a 60 °C
@@ -8,10 +9,10 @@ const lv45 = i => (.09 * 10 + .45) * i / 100; // Reglamento (UE) 2019/2017: cons
 const lit = kw => kw / 9.9 / .85; // litros de gasoil por hora de llama, rendimiento del 85 %
 module.exports = {
 'calefaccion-de-gasoil': {
-  x: { h: 'Litros según la potencia de la caldera', p: 'La llama no está encendida siempre: va a ratos.', cab: ['Caldera', 'Litros por hora de llama', 'Esa hora cuesta', 'Con 3 horas de llama al día'], filas: [20, 25, 30, 40].map(k => [k + ' kW', num(Math.round(lit(k) * 10) / 10), eur(lit(k) * 1.19), num(Math.round(lit(k) * 30) / 10) + ' litros']) },
+  x: { h: 'Litros según la potencia de la caldera', p: 'La llama no está encendida siempre: va a ratos.', cab: ['Caldera', 'Litros por hora de llama', 'Esa hora cuesta', 'Con 3 horas de llama al día'], filas: [20, 25, 30, 40].map(k => [k + ' kW', num(Math.round(lit(k) * 10) / 10), eur(lit(k) * OIL), num(Math.round(lit(k) * 30) / 10) + ' litros']) },
   f: [] },
 'calefaccion-de-gas': {
-  x: { h: 'Al día y al mes, según las horas', p: 'Un piso medio, con la caldera dando 6 kW de media.', cab: ['Horas al día', 'Gas al día', 'Al día', 'Al mes'], filas: [3, 6, 10, 14].map(h => [h + ' horas', num(Math.round(h * 6 / .9)) + ' kWh', eur(h * 6 / .9 * .064), eur(h * 180 / .9 * .064)]) },
+  x: { h: 'Al día y al mes, según las horas', p: 'Un piso medio, con la caldera dando 6 kW de media.', cab: ['Horas al día', 'Gas al día', 'Al día', 'Al mes'], filas: [3, 6, 10, 14].map(h => [h + ' horas', num(Math.round(h * 6 / .9)) + ' kWh', eur(h * 6 / .9 * GAS), eur(h * 180 / .9 * GAS)]) },
   f: [] },
 calefactor: {
   tabla: [['De 500 W', { w: 500 }], ['De 800 W', { w: 800 }], ['De 3.000 W', { w: 3000 }]],

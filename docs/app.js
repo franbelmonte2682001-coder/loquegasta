@@ -78,16 +78,35 @@
     $('#apaga').addEventListener('click', () => { filas.forEach(r => $('.pal', r).checked = false); guarda('cuadro', suma()) });
   }
 
+  // El precio de la luz se escribe una vez: la calculadora de dos y las barras se avisan.
+  const alCambiar = [], ponPrecio = (x, yo) => { precio = x; guarda('precio', x); alCambiar.forEach(f => f(yo)) };
+  const du = $('#duo');
+  if (du) {
+    const [na, nb, v] = JSON.parse(du.dataset.n), com = $$('.comun input', du), lados = $$('fieldset', du), pr = $('#d-precio');
+    const lee1 = (l, i) => { l[i.dataset.k] = lim(i.value, +i.min, +i.max, +i.defaultValue); return l };
+    const p = yo => {
+      if (pr && yo !== pr) pr.value = precio;
+      const c = com.reduce(lee1, {}), [a, b] = lados.map(f => ({ ...c, ...JSON.parse(f.dataset.x), ...$$('input', f).reduce(lee1, {}) }));
+      const o = L.frente(lados[0].dataset.m, a, lados[1].dataset.m, b, precio);
+      lados.forEach(f => { const s = $('output', f), l = f.dataset.l; s.textContent = L.eur(o[l]); s.className = o.gana && o.gana !== l ? 'b' : '' });
+      $('#d-gana').textContent = L.veredicto(o, na, nb, v); $('#d-emp').textContent = L.empatan(o);
+    };
+    du.addEventListener('input', e => { const x = parseFloat(e.target.value); if (e.target === pr) { if (x >= .01 && x <= 2) ponPrecio(x, pr) } else p() });
+    du.addEventListener('change', e => { const i = e.target; if (i === pr) i.value = precio; else { i.value = lim(i.value, +i.min, +i.max, +i.defaultValue); p() } });
+    alCambiar.push(p); p();
+  }
+
   const ba = $('#barras');
   if (ba) {
     const v = JSON.parse(ba.dataset.v), pr = $('#b-precio'), filas = $$('.barra', ba);
-    const p = () => {
+    const p = yo => {
+      if (yo !== pr) pr.value = precio;
       const c = v.map(([k, fijo]) => k * precio + fijo), m = Math.max(...c);
       filas.forEach((r, i) => { const t = L.num(c[i] * 100); $('i', r).style.width = (c[i] / m * 100).toFixed(1) + '%'; $('b', r).textContent = c[i] < 1 ? t + (t === '1' ? ' ct.' : ' cts.') : L.eur(c[i]) });
       $('#b-nota').textContent = precio === .2 ? '' : 'Lo de arriba está calculado a 0,20 €.';
     };
-    pr.value = precio; p();
-    pr.addEventListener('input', () => { const x = parseFloat(pr.value); if (x >= .01 && x <= 2) { precio = x; guarda('precio', x); p() } });
+    alCambiar.push(p); p();
+    pr.addEventListener('input', () => { const x = parseFloat(pr.value); if (x >= .01 && x <= 2) ponPrecio(x, pr) });
     pr.addEventListener('change', () => pr.value = precio);
   }
 
