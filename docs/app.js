@@ -88,6 +88,19 @@
       k.href = ($('#lista') ? '' : '../../calculadora/' + (location.protocol === 'file:' ? 'index.html' : '')) + '#lista'; k.textContent = 'Ver mi lista';
       s.replaceChildren(l.length > 1 ? `Llevas ${l.length} aparatos: ${L.eur(t)} al mes. ` : 'Apuntado. Ve a otro aparato y súmalo también. ', k); s.hidden = false;
     });
+    // De los precios de la factura, sin impuestos, a uno solo con impuesto eléctrico e IVA.
+    const fa = $('#fac');
+    if (fa) {
+      const ps = $$('[data-p]', fa), ks = $$('[data-k]', fa), bo = $('#fac-u'); let x = 0;
+      const saca = () => {
+        const f = ps.map((p, i) => [parseFloat(p.value) || 0, parseFloat(ks[i].value) || 0]).filter(r => r[0] > 0), k = f.reduce((t, r) => t + r[1], 0);
+        const falta = f.length > 1 && f.some(r => !r[1]);
+        x = !f.length || falta ? 0 : (f.length > 1 ? f.reduce((t, r) => t + r[0] * r[1], 0) / k : f[0][0]) * 1.0511269632 * 1.21;
+        $('#fac-r').textContent = x ? x.toFixed(3).replace('.', ',') + ' €' : falta ? '… pon los kWh de cada precio' : '…'; bo.disabled = !x; bo.textContent = 'Usar este precio en toda la web';
+      };
+      fa.addEventListener('input', saca); saca();
+      bo.addEventListener('click', () => { pon('precio', +x.toFixed(4)); bo.textContent = 'Hecho: ya lo usan todas las cuentas' });
+    }
     $('#copia').addEventListener('click', async e => {
       const u = new URL(location.href); u.search = ''; ids.forEach(i => u.searchParams.set(i === 'precio' ? 'p' : i, nums[i].value));
       try { await navigator.clipboard.writeText(u.href); e.target.textContent = 'Enlace copiado' } catch { e.target.textContent = 'No se ha podido copiar' }
