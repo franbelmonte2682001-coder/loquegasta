@@ -132,6 +132,7 @@
     const p = () => {
       const v = i => lim($('#' + i).value, 0, 500, 0), m3 = v('f-m2') * v('f-alto');
       const fg = m3 * 40 * (1 + ($('#f-sol').checked ? .1 : 0) + ($('#f-atico').checked ? .15 : 0) + ($('#f-cocina').checked ? .1 : 0));
+      $('#f-gasta').search = '?fg=' + Math.min(9000, Math.max(1000, Math.round(fg / 250) * 250));
       $('#o-fg').textContent = L.num(Math.round(fg / 50) * 50); $('#o-kw').textContent = L.num(fg / L.FG); $('#o-btu').textContent = L.num(Math.round(fg / L.FG * 3412.14 / 100) * 100);
     };
     fr.addEventListener('input', p); p();
