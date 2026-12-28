@@ -126,7 +126,7 @@ function trazo(H,m){var s='1 j 1 J\n';H.l.forEach(function(e){var X=e.dx||0,Y=e.
 /* paginas: [{hoja, papel:'A4'|'A3'|'mural4'|'mural9'}]; comprime(bytesComoTexto) opcional */
 function aPDF(hojas,m,op){op=op||{};var K=72/254,ob=[],pag=[];function mete(s){ob.push(s);return ob.length}
   mete('');mete('');['Helvetica','Helvetica-Bold','Times-Italic'].forEach(function(f){mete('<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>')});
-  hojas.forEach(function(H,ih){var c=trazo(H,m),flt='';if(op.comprime){c=op.comprime(c);flt='/Filter/FlateDecode'}
+  hojas.forEach(function(H,ih){var c=trazo(H,H.m||m),flt='';if(op.comprime){c=op.comprime(c);flt='/Filter/FlateDecode'}
     var fx=mete('<</Type/XObject/Subtype/Form/BBox[0 0 '+H.w+' '+H.h+']/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>>>'+flt+'/Length '+c.length+'>>\nstream\n'+c+'\nendstream');
     var n=ih==0&&/^mural/.test(op.papel||'')?Math.sqrt(+op.papel.slice(5)):1,esc_=op.papel=='A3'?Math.SQRT2:1,pw=H.w*K*esc_,ph=H.h*K*esc_;
     for(var f=0;f<n;f++)for(var k=0;k<n;k++){var s;if(n==1)s='q '+(K*esc_)+' 0 0 '+(-K*esc_)+' 0 '+ph+' cm /M Do Q';
