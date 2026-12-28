@@ -23,21 +23,24 @@
     gas: v => v.kw / (v.ren / 100) * v.h * v.d,
     gasoil: v => v.kw / (9.9 * v.ren / 100) * v.h * v.d,
     // litros de gasolina
-    carburante: v => v.l * v.km / 100
+    carburante: v => v.lt * v.km / 100,
+    // luz de noche a otro precio (los acumuladores guardan un 15 % más de lo que se aprovecha) y kWh de gas para calentar agua
+    noche: v => v.kw * 1.15 * v.h * v.d,
+    aguagas: v => v.l * v.dt * 1.163 / 1000 / (v.ren / 100) * DIAS
   };
   function calcula(modelo, v, precio) {
     if (v.d === 30.4) v = { ...v, d: DIAS };        // en pantalla 30,4; en la cuenta, 365 / 12
     const q = M[modelo](v);                       // kWh al mes (kg en pellet)
-    const mes = modelo === 'pellet' ? q / 15 * v.saco : modelo === 'butano' ? q / 12.5 * v.bot : modelo === 'gas' ? q * v.pg : modelo === 'gasoil' ? q * v.po : modelo === 'carburante' ? q * v.pl : q * precio;
+    const mes = modelo === 'pellet' ? q / 15 * v.saco : modelo === 'butano' ? q / 12.5 * v.bot : modelo === 'noche' ? q * v.pn : modelo === 'gas' || modelo === 'aguagas' ? q * v.pg : modelo === 'gasoil' ? q * v.po : modelo === 'carburante' ? q * v.pl : q * precio;
     const meses = v.m == null ? 12 : v.m;
     let uni = null;
     if (modelo === 'horas' || modelo === 'clima' || modelo === 'pellet' || modelo === 'butano' || modelo === 'gas' || modelo === 'gasoil') uni = [mes / (v.h * v.d), 'por hora'];
     if (modelo === 'usos') uni = [mes / (v.n * SEM), 'cada vez'];
     if (modelo === 'ciclos') uni = [v.c * precio, 'cada vez'];
     if (modelo === 'coche') uni = [v.c * precio, 'cada 100 km'];
-    if (modelo === 'carburante') uni = [v.l * v.pl, 'cada 100 km'];
+    if (modelo === 'carburante') uni = [v.lt * v.pl, 'cada 100 km'];
     if (modelo === 'aero') uni = [mes / v.d, 'al día'];
-    if (modelo === 'agua' || modelo === 'anual') uni = [mes / DIAS, 'al día'];
+    if (!uni) uni = [mes / DIAS, 'al día'];
     return { q, mes, ano: mes * meses, uni: uni[0], por: uni[1], meses };
   }
   const nf = (d) => new Intl.NumberFormat('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
@@ -60,8 +63,15 @@
   // Estación de energía: horas = Wh x 0,9 (lo que deja sacar) x 0,85 (lo que se pierde) / (vatios de los aparatos + 15 W de la propia estación)
   const horas = (wh, w) => wh * .9 * .85 / (w + 15);
   const dura = h => { const m = Math.round(h * 6) * 10; return h >= 48 ? n0.format(Math.round(h / 24)) + ' días' : m >= 300 ? n0.format(Math.round(h)) + ' h' : m < 60 ? Math.max(5, Math.round(h * 12) * 5) + ' min' : Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + m % 60 + ' min' : '') };
+  // Casa de ejemplo: kWh de calor al día si la calefacción se apaga h horas (o se baja a min grados).
+  // Fuera hace ext °C; pierde g kW por grado, guarda 3 kWh por grado y la calefacción da 5 kW como máximo.
+  function casa(h, min, { t = 20, ext = 8, g = .1 } = {}) {
+    let T = t, q = 0; const dt = 1 / 60;
+    for (let d = 0; d < 20; d++) { q = 0; for (let k = 0; k < 1440; k++) { const meta = k * dt < h ? min : t, pierde = g * (T - ext), pide = Math.max(0, Math.min(5, (meta - T) * 3 / dt + pierde)); T += (pide - pierde) * dt / 3; q += pide * dt } }
+    return q;
+  }
   // Dos aparatos con los mismos datos: lo que ahorra al mes el más barato y el precio de la luz al que empatan (solo si uno no va a la luz)
-  const deLuz = m => !['pellet', 'butano', 'gas', 'gasoil', 'carburante'].includes(m);
+  const deLuz = m => !['pellet', 'butano', 'gas', 'gasoil', 'carburante', 'noche', 'aguagas'].includes(m);
   function frente(ma, va, mb, vb, precio) {
     const a = calcula(ma, va, precio), b = calcula(mb, vb, precio), dif = Math.abs(a.mes - b.mes);
     const empate = deLuz(ma) === deLuz(mb) ? null : deLuz(ma) ? b.mes / a.q : a.mes / b.q;
@@ -69,6 +79,6 @@
   }
   const veredicto = (o, na, nb, v) => !o.gana ? 'Gastan lo mismo.' : v ? `${o.gana === 'a' ? v[1] : v[0]} ${eur(o.dif)} más.` : `Con ${o.gana === 'a' ? na : nb} ahorras ${eur(o.dif)} al mes.`;
   const empatan = o => o.empate && o.empate < 5 ? `Empatan con la luz a ${n2.format(o.empate)} € por kWh.` : '';
-  const api = { frente, veredicto, empatan, deLuz, horas, dura, calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
+  const api = { casa, frente, veredicto, empatan, deLuz, horas, dura, calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
   if (typeof module !== 'undefined') module.exports = api; else g.LQG = api;
 })(this);

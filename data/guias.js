@@ -1,14 +1,8 @@
 // Comparativas: filas [nombre, €, nota]. Todo se calcula aquí con el mismo precio de referencia.
-const { eur, num, FG, GLP } = require('../static/calc.js');
+const { eur, num, FG, GLP, casa } = require('../static/calc.js');
 const { GAS, BOT, OIL, T } = require('./precios.js');
 const P = .2, e = k => eur(k * P), c1 = 4.8 * .88, pel = 6 / (15 * c1);
 const but = BOT / 12.5 / GLP;
-// Casa de ejemplo: kWh al día si se apaga `h` horas (o se baja a `min` grados). Fuera 8 °C, pierde 100 W por grado, guarda 3 kWh por grado, 5 kW como máximo.
-function casa(h, min) {
-  let T = 20, q = 0; const dt = 1 / 60;
-  for (let d = 0; d < 20; d++) { q = 0; for (let k = 0; k < 1440; k++) { const meta = k * dt < h ? min : 20, pierde = .1 * (T - 8), pide = Math.max(0, Math.min(5, (meta - T) * 3 / dt + pierde)); T += (pide - pierde) * dt / 3; q += pide * dt } }
-  return q;
-}
 // Agua a 2,50 € el metro cúbico, luz de calentar un litro de 15 a 40 °C, y horno: precalentar más los minutos encendido (mismo modelo que en refuerzos.js).
 const AG = .0025, Q = 25 * 1.163 / 1000 * P, hor = (t, m) => (t - 20) * (.0022 + .0045 * m / 60);
 module.exports = [
@@ -88,7 +82,7 @@ module.exports = [
 { s: 'termo-electrico-o-calentador-de-gas', duelo: [['termo-electrico', 3, 'Termo eléctrico'], ['calefaccion-de-gas', 0, 'Calentador de gas']], t: '¿Qué gasta menos, un termo eléctrico o un calentador de gas?', corto: 'Termo o calentador de gas', d: `El agua caliente de dos personas cuesta al día ${e(80 * 25 * 1.163 / 1000 + 1)} con termo y ${eur(80 * 25 * 1.163 / 1000 / .85 * GAS)} con gas natural. Con butano, a medio camino.`,
   r: `El calentador de gas. Para las duchas de dos personas, el gas natural sale a ${eur(80 * 25 * 1.163 / 1000 / .85 * GAS)} al día; el termo eléctrico, a ${e(80 * 25 * 1.163 / 1000 + 1)}.`, u: 'Un día: 80 litros, 25 grados más calientes', pie: `El gas, a ${T.gas} € por kWh. La bombona, a ${T.bot} €.`,
   filas: [['Gas, calentador', 80 * 25 * 1.163 / 1000 / .85 * GAS], ['Termo con bomba de calor (2,5)', (80 * 25 * 1.163 / 1000 + 1) / 2.5 * P], ['Butano, calentador', 80 * 25 * 1.163 / 1000 / .85 * but], ['Termo eléctrico', (80 * 25 * 1.163 / 1000 + 1) * P]],
-  x: [['Ojo con la parte fija del gas', `El gas ahorra unos ${eur(30 * ((80 * 25 * 1.163 / 1000 + 1) * P - 80 * 25 * 1.163 / 1000 / .85 * GAS))} al mes. Si solo lo tienes para la ducha, mira cuánto pagas de fijo en la factura: puede comerse ese ahorro.`], ['Por qué pierde el termo', 'Guarda agua caliente todo el día, y el depósito se enfría aunque no la uses. Contamos 1 kWh diario por eso. El calentador solo trabaja cuando abres el grifo; hemos supuesto que aprovecha el 85 % del gas.']], ver: ['termo-electrico'] },
+  x: [['Ojo con la parte fija del gas', `El gas ahorra unos ${eur(365 / 12 * ((80 * 25 * 1.163 / 1000 + 1) * P - 80 * 25 * 1.163 / 1000 / .85 * GAS))} al mes. Si solo lo tienes para la ducha, mira cuánto pagas de fijo en la factura: puede comerse ese ahorro.`], ['Por qué pierde el termo', 'Guarda agua caliente todo el día, y el depósito se enfría aunque no la uses. Contamos 1 kWh diario por eso. El calentador solo trabaja cuando abres el grifo; hemos supuesto que aprovecha el 85 % del gas.']], ver: ['termo-electrico'] },
 { s: 'deshumidificador-o-secadora', duelo: [['deshumidificador', 2, 'Deshumidificador'], ['secadora', 0, 'Secadora']], t: '¿Qué gasta más, la secadora o el deshumidificador?', corto: 'Deshumidificador o secadora', d: `Secar una colada: ${e(1.5)} en secadora con bomba de calor, ${e(2.4)} con un deshumidificador ocho horas, ${e(4)} en una secadora de resistencia.`,
   r: `Depende de la secadora. Si es de bomba de calor, gasta menos ella: ${e(1.5)} por colada frente a ${e(2.4)} del deshumidificador. Si es de resistencia, gana el deshumidificador.`, u: 'Secar una colada',
   filas: [['Secadora, bomba de calor', 1.5 * P], ['Deshumidificador de 200 W, 8 horas', 1.6 * P], ['Deshumidificador de 300 W, 8 horas', 2.4 * P], ['Secadora, resistencia', 4 * P]],

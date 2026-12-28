@@ -5,7 +5,7 @@ const GAS = .064, BOT = 19.55, OIL = 1.19; // € por kWh de gas, por bombona de
 module.exports = {
   GAS, BOT, OIL,
   T: { gas: String(GAS).replace('.', ','), bot: eur(BOT).replace(' €', ''), oil: eur(OIL).replace(' €', '') },
-  // Gas: BOE, tarifa TUR 2. Cambia el 1 de enero, abril, julio y octubre.
+  // Gas: BOE, tarifa TUR 2 (término variable + 0,00234 € de impuesto) x 1,21 de IVA; comprobar que el IVA no haya cambiado. Cambia el 1 de enero, abril, julio y octubre.
   FGAS: { per: 'octubre a diciembre de 2026', boe: 'BOE-A-2026-20389' },
   // Butano: BOE, precio máximo. Cambia el tercer martes de enero, marzo, mayo, julio, septiembre y noviembre.
   FBOT: { dia: '16 de noviembre de 2026', boe: 'BOE-A-2026-23896' },

@@ -22,7 +22,7 @@ as.equal(eur(.4),'40 céntimos');as.equal(eur(9.5),'9,50 €');as.equal(eur(.01)
 {const {GAS,BOT,OIL}=require('./data/precios.js'),k={gas:GAS/.9,aire:.05,aero:.2/3.2,suelo:.2/3.8,pellet:6/(15*4.8*.88),but:BOT/12.5/12.778,oil:OIL/9.9/.85,rad:.2},
  orden=['aire','suelo','aero','gas','pellet','but','oil','rad'].sort((a,b)=>k[a]-k[b]).join(' ');
  as.equal(orden,'aire suelo aero gas pellet but oil rad','Con los precios nuevos cambia el orden de las calefacciones: repasar los textos de guias.js, textos.js e invierno.js y poner aquí el orden nuevo')}
-{const {frente}=require('./static/calc.js'),o=frente('gas',{kw:4,h:5,d:30,ren:90,pg:.064},'aero',{kw:4,h:5,d:30,r:4},.2);ok(o.a,42.667,'duo gas');ok(o.b,30,'duo aire');ok(o.empate,.2844,'duo empate');as.equal(o.gana,'b')}
+{const {frente}=require('./static/calc.js'),o=frente('gas',{kw:4,h:5,d:30,ren:90,pg:.064},'aero',{kw:4,h:5,d:30,r:4},.2);ok(o.a,42.667,'duo gas');ok(o.b,30,'duo aire');ok(o.empate,.2844,'duo empate');as.equal(o.gana,'b');ok(calcula('noche',{kw:2,h:5,d:30,pn:.1},.2).mes,34.5,'acumulador');ok(calcula('aguagas',{l:80,dt:25,ren:85,pg:.064},.2).mes,80*25*1.163/1000/.85*.064*365/12,'calentador');ok(calcula('carburante',{lt:6,pl:1.5,km:1000},.2).mes,90,'gasolina')}
 // páginas
 const D=path.resolve(__dirname,process.env.SALIDA||'dist'),P=[];(function w(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);fs.statSync(p).isDirectory()?w(p):f.endsWith('.html')&&P.push(p)}})(D);
 const T=new Map,De=new Map,mal=[],entran={};

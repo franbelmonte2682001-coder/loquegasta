@@ -96,6 +96,23 @@
     alCambiar.push(p); p();
   }
 
+  const ap = $('#apagar');
+  if (ap) {
+    const v = k => { const i = $('#e-' + k); return lim(i.value, +i.min, +i.max, +i.defaultValue) }, pr = $('#e-p'), PC = JSON.parse(ap.dataset.p);
+    const p = yo => {
+      if (yo !== pr) pr.value = precio;
+      const t = v('t'), o = { t, ext: v('x'), g: +$('#e-g').value }, c = $('#e-c').value, h = v('h');
+      const kwh = c === 'gas' ? L.calor.gas(PC.gas, .9) : c === 'gasoil' ? L.calor.gasoil(PC.gasoil, .85) : precio;
+      const m = [L.casa(0, 0, o), L.casa(h, Math.min(t, v('b')), o), L.casa(h, 0, o)].map(x => x * 30 * kwh), min = Math.min(...m);
+      $$('output', ap).forEach((e, i) => { e.textContent = L.eur(m[i]); e.className = m[i] > min + .005 ? 'b' : '' });
+      $('#e-gana').textContent = `Si la apagas, ahorras ${L.eur(m[0] - m[2])} al mes.`;
+      pr.closest('.cd').hidden = c !== 'radiador';
+    };
+    ap.addEventListener('input', e => { const x = parseFloat(pr.value); if (e.target === pr) { if (x >= .01 && x <= 2) ponPrecio(x, pr) } else p() });
+    ap.addEventListener('change', e => { const i = e.target; if (i === pr) i.value = precio; else if (i.min) { i.value = lim(i.value, +i.min, +i.max, +i.defaultValue); p() } });
+    alCambiar.push(p); p();
+  }
+
   const ba = $('#barras');
   if (ba) {
     const v = JSON.parse(ba.dataset.v), pr = $('#b-precio'), filas = $$('.barra', ba);
