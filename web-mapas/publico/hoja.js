@@ -54,7 +54,7 @@ function filtra(m,o){if(!m.sitios||!/^(rios|tierra)$/.test(o.sale||''))return m;
 
 /* Hoja completa. Devuelve {w,h,l:[…]} */
 function hoja(m,o){
-  o=Object.assign({},o);m=filtra(m,o);o.ver=o.ver||'mudo';var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],ox=100,oy=ap?250:260,g=(o.grosor||1)*(m.linea||1);
+  o=Object.assign({},o);m=filtra(m,o);if(o.islas&&m.islas){o.contorno=1;o.ver='mudo'}o.ver=o.ver||'mudo';var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],ox=100,oy=ap?250:260,g=(o.grosor||1)*(m.linea||1);
   function mueve(l){l.forEach(function(e){e.dx=ox;e.dy=oy;e.k=m.id});return l}
   var A=[];
   if(o.mar)A.push({t:'r',x:0,y:0,w:m.w,h:m.h,re:MAR});
@@ -81,6 +81,7 @@ function hoja(m,o){
   if(o.ficha!==false){var x0=ap?1870:1100;if(o.titulo&&ancho(o.titulo,58)>x0-160&&!ap){L.push({t:'x',x:100,y:235,s:'Nombre',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:225,y1:240,x2:1450,y2:240,w:2,c:'#777'},{t:'x',x:1490,y:235,s:'Fecha',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:1595,y1:240,x2:w-100,y2:240,w:2,c:'#777'})}
     else L.push({t:'x',x:x0,y:165,s:'Nombre',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:x0+125,y1:170,x2:w-420,y2:170,w:2,c:'#777'},{t:'x',x:w-390,y:165,s:'Fecha',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:w-290,y1:170,x2:w-100,y2:170,w:2,c:'#777'})}
   if(T){var lx=w/2-330;['0','200','500','1.000','2.000 m'].forEach(function(t,i){L.push({t:'r',x:lx+i*150,y:h-88,w:44,h:30,re:T[i],c:'#777',w2:1.5},{t:'x',x:lx+i*150+52,y:h-64,s:t,z:24,al:'i',c:'#333',f:'n'})})}
+  if(o.islas&&m.islas)m.islas.forEach(function(i){L.push({t:'x',x:ox+i[1],y:oy+i[2],s:i[0],z:i[3],al:'c',c:'#111',f:'n',halo:1})});
   L.push({t:'x',x:100,y:h-62,s:o.credito||'',z:20,al:'i',c:'#777',f:'n'},{t:'x',x:w-100,y:h-62,s:o.marca||'',z:24,al:'d',c:'#444',f:'b'});
   return{w:w,h:h,l:L,fuera:fuera}}
 
