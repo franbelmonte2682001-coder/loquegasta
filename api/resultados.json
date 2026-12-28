@@ -12485,5 +12485,1312 @@
     "cita_fecha": ""
    }
   ]
+ },
+ "andalucia-huercal-overa": {
+  "municipio": "Huércal-Overa",
+  "fiestas": [
+   {
+    "fecha": "10-15",
+    "encontrada": true,
+    "texto": "Cae en la Feria de Huércal-Overa, que nació en 1818 como feria de ganado. Se recuperó en 1882 para conmemorar la llegada del agua potable al pueblo.",
+    "url": "https://www.huercal-overa.es/Servicios/cmsdipro/index.nsf/informacion.xsp?p=huercal-overa-turismo&documentId=04A9CB76F206018BC1257C6E003526A4",
+    "cita": "Desde entonces Huércal-Overa celebra su Feria, en la segunda quincena de Octubre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/eboja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "HUÉRCAL-OVERA 15 DE OCTUBRE 19 DE OCTUBRE",
+    "cita_vista": "no aparece",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "10-19",
+    "encontrada": true,
+    "texto": "Cae en la Feria de Huércal-Overa, de origen ganadero. Hay atracciones en el recinto ferial, animación en la calle y casetas donde se come y se baila.",
+    "url": "https://www.huercal-overa.es/Servicios/cmsdipro/index.nsf/informacion.xsp?p=huercal-overa-turismo&documentId=04A9CB76F206018BC1257C6E003526A4",
+    "cita": "Desde entonces Huércal-Overa celebra su Feria, en la segunda quincena de Octubre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/eboja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "HUÉRCAL-OVERA 15 DE OCTUBRE 19 DE OCTUBRE",
+    "cita_vista": "no aparece",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-cartaya": {
+  "municipio": "Cartaya",
+  "fiestas": [
+   {
+    "fecha": "09-30",
+    "encontrada": true,
+    "texto": "Cae en la Feria de Octubre y Fiestas Patronales, en honor a la Virgen del Rosario. Se abren con una ofrenda a la patrona y un paseíllo con gigantes y cabezudos.",
+    "url": "https://cartaya.es/es/noticias/cartaya-inaugura-su-feria-de-octubre-y-fiestas-patronales-en-honor-ntra-sra-del-rosario",
+    "cita": "El Recinto Ferial de la localidad acoge hasta el domingo una intensa programación festiva",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "10-01",
+    "encontrada": true,
+    "texto": "Cae en la Feria de Octubre y Fiestas Patronales de la Virgen del Rosario. La feria, de origen agrícola y ganadero, reúne ganado de toda la provincia y un salón de la automoción.",
+    "url": "https://cartaya.es/es/noticias/cartaya-inaugura-su-feria-de-octubre-y-fiestas-patronales-en-honor-ntra-sra-del-rosario",
+    "cita": "El Recinto Ferial de la localidad acoge hasta el domingo una intensa programación festiva",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "aragon-calatayud": {
+  "municipio": "Calatayud",
+  "fiestas": [
+   {
+    "fecha": "09-07",
+    "encontrada": true,
+    "texto": "Cae en la víspera de la Virgen de la Peña. Por la tarde se le lleva una ofrenda de frutos y flores desde la plaza de España y se cantan la Salve y el Himno.",
+    "url": "https://www.calatayud.es/ferias2024.pdf",
+    "cita": "Ofrenda de frutos y flores desde la Plaza de España, Salve e Himno",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no aparece"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día grande de las fiestas de la Virgen de la Peña, patrona de Calatayud. Por la tarde, el Rosario de Cristal sale en procesión por las calles.",
+    "url": "https://www.calatayud.es/noticia/la-virgen-de-la-pena-ya-esta-en-la-colegiata-de-santa-maria-con-motivo-de-sus-fiestas",
+    "cita": "procesiona por las calles de Calatayud en la tarde del 8 de septiembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-banyoles": {
+  "municipio": "Banyoles",
+  "fiestas": [
+   {
+    "fecha": "08-16",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://seu.banyoles.cat/Informaci%C3%B3-de-la-seu-electronica/Calendari-de-dies-inh%C3%A0bils",
+    "cita_fecha": "16 d'agost (Festes d'Agost) 25 d'octubre (Festa Major)",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "10-25",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major de Sant Martirià. El tercer día de la fiesta se celebra un concierto de música para cobla, sin interrupción desde 1972.",
+    "url": "https://www.cultura.banyoles.cat/ca/programacio/c/34189-festa-major-sant-martiria.html",
+    "cita": "que se celebra el tercer dia de la Festa de Sant Martirià",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://seu.banyoles.cat/Informaci%C3%B3-de-la-seu-electronica/Calendari-de-dies-inh%C3%A0bils",
+    "cita_fecha": "16 d'agost (Festes d'Agost) 25 d'octubre (Festa Major)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "castilla-y-leon-medina-del-campo": {
+  "municipio": "Medina del Campo",
+  "fiestas": [
+   {
+    "fecha": "06-14",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-02",
+    "encontrada": true,
+    "texto": "Es San Antolín, patrón de Medina del Campo. Se celebra con el Voto de Villa en la Colegiata, procesión y encierros, que los archivos municipales documentan hacia 1418.",
+    "url": "https://www.turismocastillayleon.com/es/patrimonio-cultura/encierros-tradicionales-medina-campo.ficheros/391201-Ferias%20y%20Fiestas%20San%20Antol%C3%ADn%20-%20Programa%202024.pdf",
+    "cita": "solemne Voto de Villa en honor a nuestro Patrón",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "murcia-la-union": {
+  "municipio": "La Unión",
+  "fiestas": [
+   {
+    "fecha": "07-26",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.borm.es/services/anuncio/844400/pdf",
+    "cita_fecha": "UNION, LA Lunes 26 Julio Jueves 7 Octubre",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "10-07",
+    "encontrada": true,
+    "texto": "Es el día de la Virgen del Rosario, patrona de La Unión. Su procesión recorre las calles con bandas de música, y en las fiestas hay comidas populares y concurso de paellas.",
+    "url": "https://www.ayto-launion.org/turismo/fiestas-patronales/",
+    "cita": "la Virgen del Rosario, que tiene lugar el día 7 de Octubre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.borm.es/services/anuncio/844400/pdf",
+    "cita_fecha": "UNION, LA Lunes 26 Julio Jueves 7 Octubre",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "pais-vasco-tolosa": {
+  "municipio": "Tolosa",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es San Juan, la fiesta principal de Tolosa. Se baila la Bordon-dantza, con origen en la batalla de Beotibar, y las cuadrillas de escopeteros disparan salvas en el alarde.",
+    "url": "https://turismoa.tolosa.eus/es/eventos/fiestas-san-juan",
+    "cita": "las fiestas principales de Tolosa y se celebran el 24 de junio",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.euskadi.eus/contenidos/informacion/5907/es_2296/BOG-187.pdf",
+    "cita_fecha": "TOLOSA 24 de junio Sn. Juan",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "07-31",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.euskadi.eus/contenidos/informacion/5907/es_2296/BOG-187.pdf",
+    "cita_fecha": "31 de julio, San Ignacio de Loyola, en todo el Territorio",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "galicia-o-porrino": {
+  "municipio": "O Porriño",
+  "fiestas": [
+   {
+    "fecha": "07-12",
+    "encontrada": true,
+    "texto": "Cae en el lunes siguiente a San Benito, que es el 11 de julio. Ese día, tras la misa y la procesión, se subastan uvas maduras. Al santo se le atribuyen curas de verrugas.",
+    "url": "https://oporrino.org/as-festas-de-san-bieito-chegan-cargadas-de-tradicion-e-musica/",
+    "cita": "É outro dos milagres do 11 de xullo, ter un acio de uvas maduras",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://oporrino.org/o-pleno-aproba-os-festivos-locais-do-porrino-para-o-ano-2027/",
+    "cita_fecha": "o luns 12 de xullo, con motivo da festividade de San Bieito",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-27",
+    "encontrada": true,
+    "texto": "Es el lunes de las Festas do Cristo, en honor al Cristo da Agonía. A mediodía hay misa de campaña en el Parque do Cristo; la víspera, la procesión va hasta su capilla.",
+    "url": "https://oporrino.org/as-campioas-berran-e-o-porrino-responde-comezan-as-festas/",
+    "cita": "O luns, festividade local, oficiarase a xa tradicional a misa solemne de campaña",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://oporrino.org/o-pleno-aproba-os-festivos-locais-do-porrino-para-o-ano-2027/",
+    "cita_fecha": "o luns 27 de setembro, coincidindo coa celebración das Festas do Cristo",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "galicia-lalin": {
+  "municipio": "Lalín",
+  "fiestas": [
+   {
+    "fecha": "09-20",
+    "encontrada": true,
+    "texto": "Es el lunes siguiente al domingo grande de las fiestas patronales das Dores, que es el primero después del 18 de septiembre. Las fiestas incluyen misa, procesión y música.",
+    "url": "https://turismo.lalin.gal/en/fairs-and-festivals/-/asset_publisher/FLcGhfDFunz3/content/id/98258",
+    "cita": "On the first sunday after 18th September",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_gl.html",
+    "cita_fecha": "Lalín: 20 de setembro, festas patronais da Virxe das Dores",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-21",
+    "encontrada": true,
+    "texto": "Es el martes siguiente al domingo grande de las fiestas patronales das Dores. Además de la misa y la procesión, las fiestas tienen música, actividades de ocio y atracciones de feria.",
+    "url": "https://turismo.lalin.gal/en/fairs-and-festivals/-/asset_publisher/FLcGhfDFunz3/content/id/98258",
+    "cita": "Mass and procession, leisure activities, music, fairground attractions",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_gl.html",
+    "cita_fecha": "21 de setembro, festas patronais da Virxe das Dores",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "canarias-mogan": {
+  "municipio": "Mogán",
+  "fiestas": [
+   {
+    "fecha": "06-14",
+    "encontrada": true,
+    "texto": "Es la fiesta de San Antonio de Padua, el patrón, cuyo día es el 13 de junio. Tras la misa, el santo sale en procesión y se canta la canción de los pajaritos.",
+    "url": "https://turismo.mogan.es/es/8-festejos-mogan",
+    "cita": "Pero la principal fiesta del pueblo es el 13 de junio en Mogán",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "07-16",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Virgen del Carmen, patrona de los marineros. En Arguineguín, marineros vestidos de blanco llevan la imagen hasta la playa de las Marañuelas, donde se canta un rosario.",
+    "url": "https://turismo.mogan.es/es/8-festejos-mogan",
+    "cita": "A mediados de julio se celebra la ceremonia religiosa y la procesión terrestre",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "canarias-guimar": {
+  "municipio": "Güímar",
+  "fiestas": [
+   {
+    "fecha": "06-29",
+    "encontrada": true,
+    "texto": "Es el día grande de San Pedro Apóstol, patrón de Güímar, con eucaristía y procesión. San Pedro Arriba organiza las fiestas los años pares y San Pedro Abajo, los impares.",
+    "url": "https://turismo.guimar.es/agenda-ocio-y-cultura/San-Pedro-Apostol",
+    "cita": "El día grande se celebra el 29 de junio, festividad de San Pedro",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no aparece"
+   },
+   {
+    "fecha": "09-07",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "andalucia-nerja": {
+  "municipio": "Nerja",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es San Juan. La víspera, la noche del 23, hay verbena en la playa de Burriana y a medianoche se hace la tradicional quema del júa.",
+    "url": "https://www.nerja.es/wp-content/uploads/2023/06/san-juan-programa-y-normas.pdf",
+    "cita": "23 y 24 de junio, la Noche y fiesta de San Juan",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.nerja.es/san-juan-y-la-virgen-del-carmen-seran-fiestas-locales-en-2027/",
+    "cita_fecha": "el jueves, 24 de junio, con motivo de la festividad de San Juan",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "07-16",
+    "encontrada": true,
+    "texto": "Es la Virgen del Carmen, patrona de los marineros. Los actos culminan ese día con una procesión por tierra y por mar.",
+    "url": "https://www.nerja.es/la-festividad-de-la-virgen-del-carmen-declarada-fiesta-de-singularidad-turistica-provincial-de-malaga/",
+    "cita": "culminan con la tradicional procesión marítimo-terrestre, cada 16 de julio",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.nerja.es/san-juan-y-la-virgen-del-carmen-seran-fiestas-locales-en-2027/",
+    "cita_fecha": "el viernes, 16 de julio, festividad de la Virgen del Carmen",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-atarfe": {
+  "municipio": "Atarfe",
+  "fiestas": [
+   {
+    "fecha": "07-23",
+    "encontrada": true,
+    "texto": "Cae en las fiestas patronales de Atarfe, dedicadas a Santa Ana, que llegan hasta el 26 de julio. Hay actividades populares, deportivas y culturales para todas las edades.",
+    "url": "https://www.atarfe.es/contenido-migrado-2506",
+    "cita": "Del 22 al 26 de Julio se celebran las Fiestas de Atarfe",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-26",
+    "encontrada": true,
+    "texto": "Es el último día de las fiestas patronales de Atarfe, dedicadas a Santa Ana, patrona del pueblo, con actividades populares, deportivas y culturales.",
+    "url": "https://www.atarfe.es/contenido-migrado-2506",
+    "cita": "las Fiestas de Atarfe dedicadas a la patrona Santa Ana",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "canarias-pajara": {
+  "municipio": "Pájara",
+  "fiestas": [
+   {
+    "fecha": "07-02",
+    "encontrada": true,
+    "texto": "Es el día de Nuestra Señora de Regla en el pueblo de Pájara, con función religiosa y procesión por las calles. En las fiestas hay también romería y ofrenda, con vecinos en traje típico y carrozas.",
+    "url": "https://www.pajara.es/arrancan-las-fiestas-en-honor-a-nuestra-senora-de-regla-de-pajara/",
+    "cita": "2 de julio, día en el que se desarrollará la tradicional procesión",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-16",
+    "encontrada": true,
+    "texto": "Es el día de Nuestra Señora del Carmen, que cierra sus fiestas en Morro Jable con función religiosa y procesión. En los días previos hay procesión nocturna, romería y ofrenda a la Virgen.",
+    "url": "https://www.pajara.es/el-ayuntamiento-de-pajara-organiza-las-fiestas-de-nuestra-senora-del-carmen-2024-con-un-amplio-programa-de-actividades/",
+    "cita": "16 de julio con la solemne función religiosa en honor a Nuestra Señora del Carmen",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-pucol": {
+  "municipio": "Puçol",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es el día de San Juan, patrón de Puçol. Se celebra con el toro de San Juan, que abre la temporada taurina del pueblo.",
+    "url": "https://www.pucol.es/va/noticia/comenca-la-temporada-taurina-pucol-amb-moltes-novetats",
+    "cita": "la del dia del patró de Puçol, Sant Joan",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Virgen al Pie de la Cruz, patrona de Puçol. Pere Muñoz encontró su retablo en 1570 en la montaña del Cabeçol.",
+    "url": "https://www.pucol.es/sites/www.pucol.es/files/Im%C3%A1genes/PDF%20PLENOS/10.(28-08-2025)%20biling%C3%BCe%20disociada.pdf",
+    "cita": "se celebra su festividad el día 8 de septiembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-moncada": {
+  "municipio": "Moncada",
+  "fiestas": [
+   {
+    "fecha": "09-10",
+    "encontrada": true,
+    "texto": "Es la festividad de San Jaime, patrón de Moncada, que cierra las Fiestas Patronales. Hay misa y procesión, mascletà a mediodía y un castillo de fuegos artificiales.",
+    "url": "https://www.moncada.es/es/pagina/fiestas-tradicionales-religiosas",
+    "cita": "el día 10 de septiembre se celebran los actos religiosos que ponen fin",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://manceltejo.divaladl.es/es/noticia/ver/diputacion-valencia-correccion-errores-aprobacion-calendario-fiestas-locales-retribuidas-y-no-recuperables-ambito-provincia-valencia-ano-2027/42463",
+    "cita_fecha": "MONTCADA/MONCADA: 10 de septiembre, San Jaime Apóstol; 4 de diciembre, Santa Bárbara",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "12-04",
+    "encontrada": true,
+    "texto": "Es la fiesta de Santa Bárbara, patrona de Moncada. Se sube en procesión a la ermita para besar su reliquia y se pone la fira del porrat, con nueces y turrones.",
+    "url": "https://www.moncada.es/es/pagina/fiestas-tradicionales-religiosas",
+    "cita": "La Festividad de Santa Bárbara, patrona de Moncada, se celebra el 4 de diciembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://manceltejo.divaladl.es/es/noticia/ver/diputacion-valencia-correccion-errores-aprobacion-calendario-fiestas-locales-retribuidas-y-no-recuperables-ambito-provincia-valencia-ano-2027/42463",
+    "cita_fecha": "MONTCADA/MONCADA: 10 de septiembre, San Jaime Apóstol; 4 de diciembre, Santa Bárbara",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-ayamonte": {
+  "municipio": "Ayamonte",
+  "fiestas": [
+   {
+    "fecha": "02-10",
+    "encontrada": true,
+    "texto": "Es Miércoles de Ceniza, broche del Carnaval de Ayamonte. Se celebra el entierro de la sardina, con sus viudas y fuegos artificiales.",
+    "url": "https://ayamonteturismo.com/cuando-venir/",
+    "cita": "el entierro de la sardina el miércoles de ceniza, con sus viudas",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día de la procesión de la Virgen de las Angustias, patrona de Ayamonte. En sus fiestas también hay una ofrenda de flores en la escalinata de su parroquia.",
+    "url": "https://ayamonteturismo.com/cuando-venir/",
+    "cita": "procesión de nuestra patrona el día 8",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-la-zubia": {
+  "municipio": "La Zubia",
+  "fiestas": [
+   {
+    "fecha": "05-17",
+    "encontrada": true,
+    "texto": "Es la fiesta de San Juan Nepomuceno, patrón de La Zubia, cuyo día es el 16 de mayo. Hay ofrenda de la Infantería de Marina, misa, procesión con la banda de música y fuegos artificiales.",
+    "url": "https://lazubia.es/wp-content/uploads/revista_fiestas_la_zubia_2026.pdf",
+    "cita": "Sábado, 16 de mayo 11:00 h.- OFRENDA EN HONOR A SAN JUAN NEPOMUCENO",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "05-27",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "murcia-archena": {
+  "municipio": "Archena",
+  "fiestas": [
+   {
+    "fecha": "05-27",
+    "encontrada": true,
+    "texto": "Es el Corpus Christi, patrón de Archena junto a la Virgen de la Salud. Para estas fiestas llevan a la Virgen al pueblo desde su ermita del Balneario.",
+    "url": "https://archena.es/turismo/fiestas-y-tradiciones",
+    "cita": "El Corpus Christi se celebra 60 días después del Domingo de Resurrección",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-01",
+    "encontrada": true,
+    "texto": "Es la fiesta del Polvorín. Celebra que nadie resultó herido cuando explotó, el 1 de septiembre de 1963, un almacén de pólvora sobrante de la Guerra Civil.",
+    "url": "https://archena.es/ayuntamiento/asociaciones/asociaciones-culturales/noticias/836-fiestas-del-polvorin-2007-en-archena",
+    "cita": "la explosión el 1 de septiembre de 1963 de un gigantesco almacén de pólvora",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "canarias-los-llanos-de-aridane": {
+  "municipio": "Los Llanos de Aridane",
+  "fiestas": [
+   {
+    "fecha": "02-09",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.gobiernodecanarias.org/boc/2026/168/3035.html",
+    "cita_fecha": "9 de febrero: Martes de Carnaval.",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "07-02",
+    "encontrada": true,
+    "texto": "Es el día de Nuestra Señora de Los Remedios, la Patrona. En sus fiestas son tradición las carreras de caballos, que reúnen a familias de toda la isla.",
+    "url": "https://www.aridane.org/city/2025/06/30/los-llanos-de-aridane-honra-a-la-patrona-con-carreras-de-caballos-y-el-estreno-del-campeonato-turf-2025/",
+    "cita": "organiza este miércoles, 2 de julio, las tradicionales carreras de caballo de las Fiestas",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.gobiernodecanarias.org/boc/2026/168/3035.html",
+    "cita_fecha": "2 de julio: Festividad de Nuestra Señora de los Remedios.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "canarias-tias": {
+  "municipio": "Tías",
+  "fiestas": [
+   {
+    "fecha": "02-02",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "02-09",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "andalucia-isla-cristina": {
+  "municipio": "Isla Cristina",
+  "fiestas": [
+   {
+    "fecha": "07-16",
+    "encontrada": true,
+    "texto": "Es el día grande de las Fiestas del Carmen, patrona de los marineros. La Virgen va en procesión de la iglesia de los Dolores al muelle y navega por la ría Carreras para bendecir a la flota.",
+    "url": "https://turismo.islacristina.org/conoce-isla-cristina/fiestas-y-costumbres/",
+    "cita": "día 16 de julio, cuando la Virgen del Carmen, patrona de los marineros",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "10-07",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Virgen del Rosario, patrona y alcaldesa perpetua de Isla Cristina. Cierra las fiestas patronales con la procesión de la Virgen por las calles del municipio.",
+    "url": "https://islacristinaweb.org/2026/09/28/jose-fernandez-gonzalez-exalta-a-la-virgen-del-rosario-patrona-de-isla-cristina/",
+    "cita": "culminarán el próximo 7 de octubre con la festividad de la Virgen",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-manlleu": {
+  "municipio": "Manlleu",
+  "fiestas": [
+   {
+    "fecha": "03-25",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.manlleu.cat/ope/actualitat/pln48/aprovat-el-calendari-de-festius-del-2027",
+    "cita_fecha": "25 de març (Festa local - Dijous Sant), dijous",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-loja": {
+  "municipio": "Loja",
+  "fiestas": [
+   {
+    "fecha": "04-26",
+    "encontrada": true,
+    "texto": "Es el lunes siguiente a San Marcos, el 25 de abril, que en 2027 cae en domingo. Familiares y amigos salen al campo y comen el típico hornazo.",
+    "url": "https://lojaturismo.com/de-interes/cultura-y-fiestas/fiestas/",
+    "cita": "Familiares y amigos salen al campo el 25 de abril para celebrar este día",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "LOJA 26 DE ABRIL 30 DE AGOSTO",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "08-30",
+    "encontrada": true,
+    "texto": "Cae en la Feria Grande, a finales de agosto, con día grande el 29, domingo en 2027. Hay casetas, corridas de toros y el Festival de la Volaera Flamenca.",
+    "url": "https://lojaturismo.com/de-interes/cultura-y-fiestas/fiestas/",
+    "cita": "se celebra a finales de agosto y que tiene su día grande el 29",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "LOJA 26 DE ABRIL 30 DE AGOSTO",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-palma-del-rio": {
+  "municipio": "Palma del Río",
+  "fiestas": [
+   {
+    "fecha": "05-17",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día grande de la Virgen de Belén, patrona de Palma del Río. Hay procesión, fuegos artificiales y toro de fuego, después de la romería y la velá.",
+    "url": "https://visitapalmadelrio.com/wp-content/uploads/2023/12/guia_palma_2013.pdf",
+    "cita": "solemne día 8 de septiembre con la procesión, fuegos",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-torrox": {
+  "municipio": "Torrox",
+  "fiestas": [
+   {
+    "fecha": "08-05",
+    "encontrada": true,
+    "texto": "Es la festividad de Nuestra Señora de las Nieves, patrona de Torrox, que se celebra el 5 de agosto.",
+    "url": "http://torrox.es/cnt_noticias/leer_noticia/175144361609406724/ayto",
+    "cita": "5 de agosto por la festividad de la patrona Nuestra Señora de Las Nieves",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "10-01",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "baleares-alcudia": {
+  "municipio": "Alcúdia",
+  "fiestas": [
+   {
+    "fecha": "06-29",
+    "encontrada": true,
+    "texto": "Es Sant Pere, patrón de los marineros. En el Port d'Alcúdia hay una procesión marítima: barcas engalanadas acompañan la imagen del santo por la bahía.",
+    "url": "https://www.illesbalears.travel/en/mallorca/sant-pere-an-ode-to-maritime-traditions",
+    "cita": "On 29 June a must-see maritime procession June takes place in honour",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.caib.es/sites/calendarilaboral/es/aao_2027/",
+    "cita_fecha": "29 de junio: San Pedro",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "07-02",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Mare de Déu de la Victòria, patrona de Alcúdia. La gente sube a la ermita, donde hay misa con ofrenda de ramitos de manzanilla, paella y baile.",
+    "url": "https://www.alcudia.net/opencms/ajuntament/ca/Municipi/festes-i-tradicions-ok/lavictoria.html",
+    "cita": "Dia 2 de juliol comença amb una cercavila de la Banda de Música",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.caib.es/sites/calendarilaboral/es/aao_2027/",
+    "cita_fecha": "2 de julio: Virgen de la Victoria",
+    "cita_vista": "no aparece",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-chipiona": {
+  "municipio": "Chipiona",
+  "fiestas": [
+   {
+    "fecha": "02-15",
+    "encontrada": true,
+    "texto": "Es el lunes siguiente a la cabalgata del Carnaval de Chipiona, que se celebra en domingo. En la fiesta se elige a la Piconera o Piconero Mayor y hay concurso de popurrí.",
+    "url": "https://cadizturismo.com/en/eventos/carnaval-de-chipiona",
+    "cita": "domingo 22 de febrero con la cabalgata. El lunes 23 de febrero será festivo",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día de la Virgen de Regla, en las fiestas patronales de Chipiona. La imagen sale en procesión, una costumbre que viene de 1608, y la velada está documentada desde 1611.",
+    "url": "https://www.turismodechipiona.com/velada/",
+    "cita": "se comenzó a sacar todos los años el 8 de septiembre",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-carcaixent": {
+  "municipio": "Carcaixent",
+  "fiestas": [
+   {
+    "fecha": "04-05",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://manceltejo.divaladl.es/es/noticia/ver/diputacion-valencia-correccion-errores-aprobacion-calendario-fiestas-locales-retribuidas-y-no-recuperables-ambito-provincia-valencia-ano-2027/42463",
+    "cita_fecha": "CARCAIXENT: 5 de abril, Sant Vicent Ferrer; 16 de octubre",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "10-16",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://manceltejo.divaladl.es/es/noticia/ver/diputacion-valencia-correccion-errores-aprobacion-calendario-fiestas-locales-retribuidas-y-no-recuperables-ambito-provincia-valencia-ano-2027/42463",
+    "cita_fecha": "CARCAIXENT: 5 de abril, Sant Vicent Ferrer; 16 de octubre, Mare de Déu",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "madrid-san-martin-de-la-vega": {
+  "municipio": "San Martín de la Vega",
+  "fiestas": [
+   {
+    "fecha": "04-26",
+    "encontrada": true,
+    "texto": "Es uno de los días de las fiestas de San Marcos, el patrón. Nacen de un voto que hicieron los vecinos en 1483 por librar al pueblo de una plaga de langosta.",
+    "url": "https://ayto-smv.es/el-municipio/fiestas-populares/",
+    "cita": "San Marcos se celebran entre los días 24 y 30 de abril",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "San Martín de la Vega: 26 y 27 de abril.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "04-27",
+    "encontrada": true,
+    "texto": "Cae en las fiestas patronales de San Marcos, del 24 al 30 de abril. Son típicos los encierros a mediodía y el concurso de guisos, con el conejo con patatas como plato principal.",
+    "url": "https://ayto-smv.es/el-municipio/fiestas-populares/",
+    "cita": "San Marcos se celebran entre los días 24 y 30 de abril",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "San Martín de la Vega: 26 y 27 de abril.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-l-alfas-del-pi": {
+  "municipio": "L'Alfàs del Pi",
+  "fiestas": [
+   {
+    "fecha": "11-09",
+    "encontrada": true,
+    "texto": "Es el último día del Jubileo, concedido por Pío IX en 1857 para el 7, 8 y 9 de noviembre. Se cierra con la procesión del Santísimo Sacramento.",
+    "url": "https://www.lalfas.es/concejalias/alcaldia/lalfas-culmina-el-trisagio-y-el-jubileo-con-la-mirada-puesta-en-el-dia-grande-del-santisimo-cristo/",
+    "cita": "que debía celebrarse los días 7, 8 y 9 de noviembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.lalfas.es/concejalias/alcaldia/el-pleno-de-lalfas-aprueba-la-nueva-tasa-para-pruebas-selectivas-y-propone-los-festivos-locales-de-2027/",
+    "cita_fecha": "la designación de los días 9 y 10 de noviembre, martes y miércoles respectivamente",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "11-10",
+    "encontrada": true,
+    "texto": "Es el día del Santísimo Cristo del Buen Acierto, el patrón, con procesión y Embajada. Su imagen llegó por mar desde Valencia en 1857.",
+    "url": "https://www.lalfas.es/concejalias/alcaldia/lalfas-culmina-el-trisagio-y-el-jubileo-con-la-mirada-puesta-en-el-dia-grande-del-santisimo-cristo/",
+    "cita": "este martes 10 de noviembre su jornada central ,con la procesión del Santísimo Cristo",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.lalfas.es/concejalias/alcaldia/el-pleno-de-lalfas-aprueba-la-nueva-tasa-para-pruebas-selectivas-y-propone-los-festivos-locales-de-2027/",
+    "cita_fecha": "la designación de los días 9 y 10 de noviembre, martes y miércoles respectivamente",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "madrid-algete": {
+  "municipio": "Algete",
+  "fiestas": [
+   {
+    "fecha": "09-10",
+    "encontrada": true,
+    "texto": "Es el viernes de las fiestas patronales del Santísimo Cristo de la Esperanza. Hay misa solemne a mediodía y, por la noche, la procesión sale de la iglesia parroquial.",
+    "url": "https://aytoalgete.es/index.php?option=com_k2&view=item&id=1427%3Aprogramacion-completa-fiestas-patronales-2024&Itemid=455",
+    "cita": "PROCESIÓN DEL SANTÍSIMO CRISTO DE LA ESPERANZA Inicio desde la Iglesia Parroquial",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Algete: 10 y 13 de septiembre.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-13",
+    "encontrada": true,
+    "texto": "Cae en el lunes de las fiestas patronales del Santísimo Cristo de la Esperanza. Por la tarde se corre el encierro con el toro de los mozos hasta la plaza de toros El Arenal.",
+    "url": "https://www.aytoalgete.es/images/Cultura/PROGRAMA_FIESTAS_PATRONALES_ALGETE_2025_MAXIMO_Comprimir_2.pdf",
+    "cita": "Lunes 15 de septiembre 18:00 h. ENCIERRO de novillos Y TORO DE LOS MOZOS",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Algete: 10 y 13 de septiembre.",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "andalucia-priego-de-cordoba": {
+  "municipio": "Priego de Córdoba",
+  "fiestas": [
+   {
+    "fecha": "05-27",
+    "encontrada": true,
+    "texto": "Es el Corpus Christi. En Priego debió de empezar a celebrarse a mediados del siglo XVI, seguramente promovido por San Juan de Ávila, que predicó por Andalucía.",
+    "url": "https://turismodelasubbetica.es/priego-de-cordoba/que-visitar/fiestas-y-tradiciones",
+    "cita": "La celebración del Corpus debió iniciarse en Priego a mediados del siglo XVI",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-06",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "pais-vasco-hernani": {
+  "municipio": "Hernani",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es San Juan, el patrón de Hernani. Las fiestas empiezan la víspera, el 23 de junio, y entre sus actos más conocidos están el Preludio, la Azeri Dantza y el Akelarre.",
+    "url": "https://turismoa.hernani.eus/en/san-juan-patron-saint-festivities",
+    "cita": "on the eve of San Juan, the patron saint of the town",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.hernani.eus/es/-/498424-216",
+    "cita_fecha": "2027 URTEAN EKAINAK 24 SAN JOAN HERNANIN JAI EGUNA IZENDATZEA",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "07-31",
+    "encontrada": true,
+    "texto": "Es San Ignacio. En la ermita de Santa Bárbara hay misa y una romería que dura hasta el anochecer, cuando la gente baja en comitiva al son de los txistus.",
+    "url": "https://ondarea.hernani.eus/liburua?h=es&l=sorondo&o=016",
+    "cita": "El 31 de julio, festividad de San Ignacio, se reza misa y se celebra",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-maracena": {
+  "municipio": "Maracena",
+  "fiestas": [
+   {
+    "fecha": "03-19",
+    "encontrada": true,
+    "texto": "Es el Viernes de Dolores, la fiesta en honor a la Virgen de los Dolores, patrona de Maracena. Se celebra el viernes previo a la Semana Santa.",
+    "url": "https://maracena.es/informacion-municipal/tu-municipio/",
+    "cita": "El Viernes de Dolores que se celebra en honor a la patrona de Maracena",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-13",
+    "encontrada": true,
+    "texto": "Cae en las fiestas de San Joaquín, patrón de Maracena. Ese día empieza el triduo al santo y es el tradicional Día del Niño, con precios populares en las atracciones.",
+    "url": "https://maracena.es/programa-fiestas-2026/",
+    "cita": "La jornada inaugural, el 13 de agosto, coincidirá con el tradicional Día del Niño",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-benicasim": {
+  "municipio": "Benicasim",
+  "fiestas": [
+   {
+    "fecha": "01-22",
+    "encontrada": true,
+    "texto": "Cae en las fiestas patronales de San Antonio Abad y Santa Águeda, que empiezan con hogueras la noche del 16 de enero y duran cerca de una semana. Incluyen el Día de las Paellas.",
+    "url": "https://ayto.benicassim.es/fiestas/",
+    "cita": "el inicio de las fiestas patronales que se prolongan aproximadamente una semana",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-22",
+    "encontrada": true,
+    "texto": "Es el día de Santo Tomás de Villanueva, patrón de la iglesia de Benicàssim. Ese día sale la procesión en su honor, y en las fiestas hay también comidas populares.",
+    "url": "https://ayto.benicassim.es/celebracion/santo-tomas/",
+    "cita": "La procesión en honor a Santo Tomás de Villanueva el día 22",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "galicia-a-estrada": {
+  "municipio": "A Estrada",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "06-25",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "comunidad-valenciana-silla": {
+  "municipio": "Silla",
+  "fiestas": [
+   {
+    "fecha": "04-05",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://carlet.divaladl.es/va/noticia/ver/festes-laborals-caracter-local-any-2027-corresponents-municipis-tres-provincies-comunitat-valenciana/42611",
+    "cita_fecha": "SILLA: 5 d'abril, Sant Vicent Ferrer; 6 d'agost, el Santíssim Crist de Silla.",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "08-06",
+    "encontrada": true,
+    "texto": "Es el día del Cristo de Silla, patrón del municipio. Ocho guerreros recorren las calles con la danza dels Porrots y un niño canta un motete dentro de la Carxofa.",
+    "url": "https://turisme.dival.es/ca/la-danza-dels-porrots-y-la-carxofa-en-las-fiestas-del-sant-crist-de-silla/",
+    "cita": "La danza se escenifica el 6 de agosto, día del patrón de Silla",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://carlet.divaladl.es/va/noticia/ver/festes-laborals-caracter-local-any-2027-corresponents-municipis-tres-provincies-comunitat-valenciana/42611",
+    "cita_fecha": "SILLA: 5 d'abril, Sant Vicent Ferrer; 6 d'agost, el Santíssim Crist de Silla.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-montilla": {
+  "municipio": "Montilla",
+  "fiestas": [
+   {
+    "fecha": "07-14",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-06",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "asturias-castrillon": {
+  "municipio": "Castrillón",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "07-05",
+    "encontrada": true,
+    "texto": "Es el Día de Castrillón, el primer lunes de julio. Junto con las Fiestas de Piedras Blancas, que son el primer domingo de julio, es el centro de los eventos del concejo.",
+    "url": "https://www.castrillonturismo.es/castrillon/que-hacer/",
+    "cita": "Día de Castrillón (primer lunes de Julio) y las Fiestas de Piedras Blancas",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-vera": {
+  "municipio": "Vera",
+  "fiestas": [
+   {
+    "fecha": "06-10",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Virgen de las Angustias, patrona de Vera. Hay desfile de Moros y Cristianos, ofrenda floral y verbena, y acaba con la procesión de la imagen por las calles.",
+    "url": "https://www.vera.es/turismo/index.php?page=ven_a_vera&subpage=fiestas",
+    "cita": "celebrándose entorno al 10 de junio diversos actos y festejos",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/eboja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "VERA 10 DE JUNIO 25 DE SEPTIEMBRE",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-25",
+    "encontrada": true,
+    "texto": "Es San Cleofás, patrón de Vera: recuerda el fin del asedio de las tropas moriscas de Aben Humeya, el 25 de septiembre de 1569. Hay corrida de cintas, desfile de carrozas y procesión.",
+    "url": "https://www.vera.es/turismo/index.php?page=ven_a_vera&subpage=fiestas",
+    "cita": "conmemoración del santo del día, el 25 se Septiembre de 1569, del levantamiento",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/eboja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "VERA 10 DE JUNIO 25 DE SEPTIEMBRE",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-vilassar-de-mar": {
+  "municipio": "Vilassar de Mar",
+  "fiestas": [
+   {
+    "fecha": "06-25",
+    "encontrada": true,
+    "texto": "Es el último día de la Festa Major de Sant Joan. Se cierra con habaneras y fuegos artificiales en la playa de l'Almadrava, donde se anuncia el sector ganador de la Rierada.",
+    "url": "https://www.vilassardemar.cat/actualitat/noticies/festa-major-sant-joan-2025",
+    "cita": "el 25 de juny, la tradicional cantada d’havaneres",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "11-22",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "andalucia-cabra": {
+  "municipio": "Cabra",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es San Juan, día central de la feria de Cabra. En el parque Alcántara Romero se entrega el premio literario Juan Valera y toca la Banda de Música.",
+    "url": "https://turismodelasubbetica.es/cabra/item/feria-de-san-juan",
+    "cita": "El acto que se celebra el día de San Juan en la glorieta",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día de la patrona, María Santísima de la Sierra. La banda toca diana por la mañana y la Virgen sale en procesión, con el canto de la Salve ante el Ayuntamiento.",
+    "url": "https://cabra.eu/2024/09/08/brillante-colofon-a-la-real-feria-y-fiestas-en-honor-a-la-virgen-de-la-sierra-con-la-procesion-solemne-de-la-patrona-de-cabra/",
+    "cita": "con motivo de la festividad de su Patrona, María Santísima de la Sierra",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-requena": {
+  "municipio": "Requena",
+  "fiestas": [
+   {
+    "fecha": "03-18",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "04-05",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "andalucia-alcala-la-real": {
+  "municipio": "Alcalá la Real",
+  "fiestas": [
+   {
+    "fecha": "09-17",
+    "encontrada": true,
+    "texto": "Es la Real Feria de San Mateo, una fiesta con arraigo en la ciudad de la Mota. Hay casetas, atracciones, puestos de alimentación y venta ambulante.",
+    "url": "https://turismo.alcalalareal.es/eventos/",
+    "cita": "La Real Feria de San Mateo es el momento para disfrutar de una",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://alcalalareal.es/2026/05/27/el-pleno-aprueba-el-17-de-septiembre-y-20-de-diciembre-como-festivos-locales-para-2027/",
+    "cita_fecha": "el viernes 17 de septiembre (Real Feria de San Mateo)",
+    "cita_vista": "no aparece",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "12-20",
+    "encontrada": true,
+    "texto": "Es el día de Santo Domingo de Silos, patrón de Alcalá la Real. Se le nombró patrón porque ese día de 1341 las tropas de Alfonso XI tomaron los arrabales de la ciudad.",
+    "url": "https://turismo.alcalalareal.es/fiestas-religiosas/",
+    "cita": "El 20 de diciembre de 1341, día de Santo Domingo de Silos",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://alcalalareal.es/2026/05/27/el-pleno-aprueba-el-17-de-septiembre-y-20-de-diciembre-como-festivos-locales-para-2027/",
+    "cita_fecha": "el lunes 20 de diciembre (Santo Domingo de Silos)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
  }
 }
