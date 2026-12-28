@@ -1,5 +1,5 @@
 {
- "total": 35.3422,
+ "total": 43.7272,
  "pasadas": [
   {
    "cuando": "2026-12-28T19:56:22+00:00",
@@ -62,6 +62,20 @@
     "cache_read_input_tokens": 3106507,
     "cache_creation_input_tokens": 416425,
     "busquedas": 110
+   }
+  },
+  {
+   "cuando": "2026-12-28T20:37:32+00:00",
+   "trabajo": "modelos",
+   "modo": "lote",
+   "municipios": 49,
+   "dolares": 8.385,
+   "fichas": {
+    "input_tokens": 956,
+    "output_tokens": 199420,
+    "cache_read_input_tokens": 6634423,
+    "cache_creation_input_tokens": 1334178,
+    "busquedas": 239
    }
   }
  ]
