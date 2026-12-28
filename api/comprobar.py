@@ -1,5 +1,6 @@
 """Abre cada página citada y mira si la cita está de verdad. Sin clave y sin IA."""
 import html
+import io
 import ipaddress
 import json
 import re
@@ -10,7 +11,9 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-RUTA = Path(__file__).parent / "resultados.json"
+from pypdf import PdfReader
+
+AQUI = Path(__file__).parent
 NO_VALEN = ("wikipedia.org", "facebook.com", "instagram.com", "calendarioslaborales.com", "festivospuentes.com")
 
 
@@ -44,7 +47,10 @@ def texto(url):
     try:
         url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%")
         r = ABRIR.open(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; comprobador de citas)"}), timeout=25)
-        if "html" not in r.headers.get("Content-Type", ""):
+        tipo = r.headers.get("Content-Type", "")
+        if "pdf" in tipo or urllib.parse.urlsplit(url).path.lower().endswith(".pdf"):
+            return llano(" ".join(p.extract_text() or "" for p in PdfReader(io.BytesIO(r.read(15_000_000))).pages[:60]))
+        if "html" not in tipo:
             return None
         cuerpo = r.read(4_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
     except Exception:
@@ -63,10 +69,20 @@ def mirar(url, cita):
     return "sí" if len(c.split()) >= 4 and c in pagina else "no aparece"
 
 
-def main():
-    if not RUTA.exists():
-        return
-    datos = json.loads(RUTA.read_text("utf-8"))
+def modelo_en(pagina, modelo):
+    junto = llano(modelo).replace(" ", "")
+    return bool(junto) and junto in pagina.replace(" ", "")
+
+
+def mirar_modelo(m):
+    pagina = texto(m["url"])
+    if pagina is None:
+        return "no se pudo abrir", "no se pudo abrir"
+    c = llano(m["cita"])
+    return "sí" if len(c.split()) >= 3 and c in pagina else "no aparece", "sí" if modelo_en(pagina, m["modelo"]) else "no aparece"
+
+
+def fiestas(datos):
     tareas = []
     for m in datos.values():
         for f in m["fiestas"]:
@@ -77,8 +93,24 @@ def main():
     with ThreadPoolExecutor(8) as grupo:
         for (f, campo, _, _), r in zip(tareas, grupo.map(lambda t: mirar(t[2], t[3]), tareas)):
             f[campo] = r
-    RUTA.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", "utf-8")
-    print("Citas miradas:", len(tareas))
+    return len(tareas)
+
+
+def modelos(datos):
+    tareas = [m for a in datos.values() for m in a["modelos"] if "cita_vista" not in m]
+    with ThreadPoolExecutor(8) as grupo:
+        for m, (cita, nombre) in zip(tareas, grupo.map(mirar_modelo, tareas)):
+            m["cita_vista"], m["modelo_visto"] = cita, nombre
+    return len(tareas)
+
+
+def main():
+    for nombre, repasar in (("resultados.json", fiestas), ("modelos.json", modelos)):
+        ruta = AQUI / nombre
+        if ruta.exists():
+            datos = json.loads(ruta.read_text("utf-8"))
+            print(nombre, "citas miradas:", repasar(datos))
+            ruta.write_text(json.dumps(datos, ensure_ascii=False, indent=1) + "\n", "utf-8")
 
 
 if __name__ == "__main__":

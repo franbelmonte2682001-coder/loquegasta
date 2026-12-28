@@ -1,0 +1,57 @@
+[
+ {
+  "id": "secadora-bomba",
+  "aparato": "Secadora con bomba de calor",
+  "detalle": "Capacidades de 7 a 10 kg. La etiqueta nueva da kWh por 100 ciclos y la antigua kWh al año."
+ },
+ {
+  "id": "secadora-sin-bomba",
+  "aparato": "Secadora sin bomba de calor (condensación o evacuación)",
+  "detalle": "Con 3 o 4 modelos basta: quedan pocos a la venta."
+ },
+ {
+  "id": "nevera",
+  "aparato": "Nevera (combi, dos puertas, americana y pequeña)",
+  "detalle": "Mezcla tamaños: de 85 cm, combi de 60 cm y americana. Tamaño en litros. Consumo en kWh al año."
+ },
+ {
+  "id": "congelador",
+  "aparato": "Congelador vertical y arcón",
+  "detalle": "Mezcla verticales y arcones, de 60 a 400 litros. Consumo en kWh al año."
+ },
+ {
+  "id": "lavadora",
+  "aparato": "Lavadora",
+  "detalle": "De 7 a 11 kg, con clases distintas. Consumo del programa eco en kWh por 100 ciclos."
+ },
+ {
+  "id": "lavavajillas",
+  "aparato": "Lavavajillas",
+  "detalle": "De 45 y de 60 cm, con clases distintas. Consumo del programa eco en kWh por 100 ciclos. Tamaño en cubiertos."
+ },
+ {
+  "id": "deshumidificador",
+  "aparato": "Deshumidificador doméstico",
+  "detalle": "De 10 a 25 litros al día. Interesa sobre todo la potencia en vatios. Tamaño en litros al día."
+ },
+ {
+  "id": "aire-portatil",
+  "aparato": "Aire acondicionado portátil",
+  "detalle": "De 7.000 a 12.000 BTU. Interesan la potencia en vatios en frío y el consumo por hora de la etiqueta (kWh por 60 minutos)."
+ },
+ {
+  "id": "aire-pared",
+  "aparato": "Aire acondicionado de pared con bomba de calor (split 1x1)",
+  "detalle": "De 2,5 a 5 kW. Interesan SEER, SCOP de clima medio y los kWh al año en frío y en calor."
+ },
+ {
+  "id": "termo",
+  "aparato": "Termo eléctrico",
+  "detalle": "De 30 a 150 litros. Consumo anual de la etiqueta en kWh y potencia en vatios. Pon también en la clase el perfil de carga (S, M, L...) si lo da."
+ },
+ {
+  "id": "television",
+  "aparato": "Televisión",
+  "detalle": "De 32 a 75 pulgadas, LED y OLED. Consumo de la etiqueta en kWh por 1.000 horas, en SDR."
+ }
+]
