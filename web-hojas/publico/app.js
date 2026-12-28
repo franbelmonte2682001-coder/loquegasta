@@ -34,10 +34,12 @@ function falla(x){if(x!='otra')avisa('No se ha podido preparar. Vuelve a intenta
 function guarda(b,n){if(C.vista){var no=function(){avisa('En esta vista de prueba no se puede bajar desde aquí. En la web sí.')};
     if(!window.claude||!claude.use)return no();return claude.use('downloads').then(function(d){if(!d)return no();return d.save({filename:n,data:b}).catch(function(){avisa('No se ha guardado el PDF.')})},no)}
   Hoja.guarda(b,n)}
-$('baja').onclick=function(){hazPDF().then(function(b){return guarda(b,C.base+(C.tipo=='papel'?'':'-'+num)+'.pdf')}).catch(falla)};
+$('baja').onclick=function(){hazPDF().then(function(b){return guarda(b,C.base+(C.tipo=='papel'?'':'-'+num)+'.pdf')}).then(ofrece).catch(falla)};
+/* al terminar se ofrece la siguiente hoja */
+function ofrece(){if($('sigue'))$('sigue').hidden=false}
 $('imprime').onclick=function(){if(C.vista){avisa('En esta vista de prueba no se puede imprimir. Baja el PDF. En la web sí se podrá.');return}
-  todas().then(function(r){Hoja.imprime(r.h)}).catch(falla)};
-if($('otra'))$('otra').onclick=function(){num=azar();dibuja()};
+  todas().then(function(r){Hoja.imprime(r.h);ofrece()}).catch(falla)};
+if($('otra'))$('otra').onclick=function(){if($('sigue'))$('sigue').hidden=true;num=azar();dibuja()};
 [].forEach.call(document.querySelectorAll('#ver button'),function(b){b.onclick=function(){pon(b.value);dibuja()}});
 var reloj;document.addEventListener('input',function(e){clearTimeout(reloj);if(e.target.form!=F||e.target.name=='num')return;reloj=setTimeout(dibuja,e.target.tagName=='SELECT'||e.target.type=='checkbox'?0:350)});
 F.addEventListener('change',function(e){if(e.target.name!='num')return;var v=parseInt(e.target.value,10);if(v>0&&v<1e6){num=v;dibuja()}else e.target.value=num});
