@@ -1,4 +1,4 @@
-"""Reparte los resultados en CSV. Uso: python api/entregar.py CARPETA
+"""Reparte los resultados en CSV. Uso: python api/entregar.py CARPETA_FIESTAS CARPETA_MODELOS
 
 No toca fiestas-comprobadas.csv, que ya se está publicando: lo nuevo va a fiestas-tanda-2.csv.
 """
@@ -55,5 +55,40 @@ def main(destino):
     print("nuevas:", len(nuevos), "comprobadas en total:", len(buenos), "en", len({f["id"] for f in buenos}), "municipios; por mirar:", len(mirar), "; huecos:", huecos)
 
 
+COLUMNAS_MODELOS = ["aparato", "marca", "modelo", "tamano", "clase", "consumo", "seer", "scop", "potencia_w", "url", "cita", "consultado", "nota", "motivo"]
+AVISO = re.compile(r"\s*[(\[]([^()\[\]]*(?:página|ficha no|dato literal|comprobada|texto leído)[^()\[\]]*)[)\]]")
+FAMILIA = [("Secadora con", "Secadora con bomba de calor"), ("Secadora sin", "Secadora sin bomba de calor"), ("Nevera", "Nevera"), ("Congelador", "Congelador"), ("Aire acondicionado de pared", "Aire acondicionado de pared"), ("Termo", "Termo eléctrico"), ("Deshumidificador", "Deshumidificador")]
+
+
+def modelos(destino):
+    destino = Path(destino)
+    destino.mkdir(parents=True, exist_ok=True)
+    buenos, mirar, vistos = [], [], set()
+    # Primero la segunda vuelta, marca por marca: los repetidos salen de ahí.
+    for a in reversed(json.loads((AQUI / "modelos.json").read_text("utf-8")).values()):
+        for m in a["modelos"]:
+            quien = (m["marca"].lower(), re.sub(r"\W", "", m["modelo"].lower()))
+            if quien in vistos:
+                continue
+            vistos.add(quien)
+            fila, notas = {**m, "consultado": a["consultado"]}, []
+            fila["aparato"] = next((n for p, n in FAMILIA if a["aparato"].startswith(p)), a["aparato"])
+            for c in ("modelo", "tamano", "clase", "consumo", "seer", "scop"):
+                notas += [f"{c}: {n}" for n in AVISO.findall(fila[c])]
+                fila[c] = AVISO.sub("", fila[c]).strip()
+            fila["nota"] = "; ".join(notas)
+            fila["motivo"] = "" if m["cita_vista"] == "sí" == m["modelo_visto"] else f'cita: {m["cita_vista"]}; modelo: {m["modelo_visto"]}'
+            if not fila["motivo"] and "no cuadra" in fila["nota"]:
+                fila["motivo"] = "un dato no cuadra con otro"
+            (mirar if fila["motivo"] else buenos).append(fila)
+    for nombre, filas in (("modelos-comprobados.csv", buenos), ("modelos-por-mirar.csv", mirar)):
+        with open(destino / nombre, "w", newline="", encoding="utf-8") as h:
+            w = csv.DictWriter(h, COLUMNAS_MODELOS, extrasaction="ignore")
+            w.writeheader()
+            w.writerows(sorted(filas, key=lambda f: (f["aparato"], f["marca"])))
+    print("modelos comprobados:", len(buenos), "; por mirar:", len(mirar))
+
+
 if __name__ == "__main__":
     main(sys.argv[1])
+    modelos(sys.argv[2])
