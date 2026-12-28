@@ -17,9 +17,12 @@ module.exports = {
   },
   // La duda siguiente, junto al resultado de la calculadora. Los demás aparatos usan su primera comparación.
   SIGUE: {
+    vitroceramica: ['comparar/horno-o-vitroceramica/', '¿Y el horno, gasta más?'],
+    'placa-de-induccion': ['comparar/cocina-de-gas-o-induccion/', '¿Y una cocina de gas?'],
+    calefactor: ['radiador-1000-1500-2000-w/', '¿Y según los vatios?'],
     plancha: ['potencia/', '¿Saltará la luz si la enchufo con el horno?'],
     'secador-de-pelo': ['potencia/', '¿Saltará la luz si lo enciendo con el calefactor?'],
-    'bombilla-led': ['precio-de-la-luz/', '¿A cuánto pagas tú el kWh?'],
+    'bombilla-led': ['comparar/bombilla-led-o-halogena/', '¿Y una halógena?'],
     'luces-de-navidad': ['aparatos/bombilla-led/', '¿Y las bombillas de casa?'],
     'toallero-electrico': ['aparatos/calefactor/', '¿Y un calefactor diez minutos?'],
     'chimenea-electrica': ['comparar/calefactor-o-radiador-de-aceite/', '¿Calienta más barato un calefactor o un radiador?'],
@@ -32,7 +35,7 @@ module.exports = {
     microondas: ['comparar/horno-o-microondas/', '¿Y calentarlo en el horno?'],
     'termo-electrico': ['comparar/termo-electrico-o-calentador-de-gas/', '¿Y un calentador de gas?'],
     'emisor-termico': ['comparar/acumuladores-o-emisores-termicos/', '¿Emisores o acumuladores?'],
-    'suelo-radiante-electrico': ['aparatos/aerotermia/', '¿Y con aerotermia, el de agua?']
+    'suelo-radiante-electrico': ['comparar/suelo-radiante-o-radiadores/', '¿Suelo de agua o radiadores?']
   },
   // aparato → [ruta, texto]
   ENLACES: {

@@ -19,6 +19,7 @@ for (const r of ['', 'calculadora/', 'comparar/', 'calefaccion-mas-barata/', 'ap
 REVISADAS['privacidad/'] = ['27 de diciembre de 2026', '2026-12-27'];
 for (const r of ['', 'estaciones-de-energia/', 'comparar/', 'calefaccion-mas-barata/', 'aparatos/lavadora/', 'aparatos/aire-acondicionado/', ...['aerotermia-o-caldera-de-gas', 'lavadora-o-secadora', 'termo-electrico-o-calentador-de-gas', 'deshumidificador-o-secadora', 'caldera-de-gasoil-o-pellets', 'aerotermia-o-aire-acondicionado', 'television-u-ordenador', 'aire-acondicionado-portatil-o-de-pared', 'cocina-de-gas-o-induccion'].map(g => `comparar/${g}/`)]) REVISADAS[r] = ['26 de diciembre de 2026', '2026-12-26'];
 for (const r of HOY27) REVISADAS[r] = ['27 de diciembre de 2026', '2026-12-27'];
+for (const r of ['comparar/', ...['bombilla-led-o-halogena', 'suelo-radiante-o-radiadores', 'horno-o-vitroceramica', 'ventilador-o-calefactor'].map(g => `comparar/${g}/`)]) REVISADAS[r] = ['28 de diciembre de 2026', '2026-12-28'];
 fs.rmSync(OUT, { recursive: true, force: true }); fs.cpSync('static', OUT, { recursive: true });
 // Huella de los archivos: si cambian, el navegador no usa la copia vieja.
 const VER = require('crypto').createHash('sha1').update(['calc.js', 'app.js', 'estilo.css'].map(f => fs.readFileSync('static/' + f)).join('')).digest('hex').slice(0, 8);
@@ -105,11 +106,11 @@ const misma = (a, b) => !!F[a] && !!F[b] && (a === b || fs.readFileSync(`static/
 const duelos = f => `<ul class="duelos">${f.map(g => `<li><a href="@comparar/${g.s}/"><span class="par">${(misma(g.duelo[0][0], g.duelo[1][0]) ? g.duelo.slice(0, 1) : g.duelo.slice(0, 2)).map(d => foto(d[0]) || `<span class="f sin">${d[2] || A[d[0]].n}</span>`).join('')}</span><span>${g.corto}</span></a></li>`).join('')}</ul>`;
 // Las comparaciones que ya salen cerca de la primera página de Google van delante en la portada, en la calefacción más barata y en cada aparato.
 const TEMAS = [
-  ['Calefacción', ['calefaccion-de-gas-o-aire-acondicionado', 'calefactor-o-radiador-de-aceite', 'radiador-electrico-o-bomba-de-calor', 'aerotermia-o-caldera-de-gas', 'aerotermia-o-aire-acondicionado', 'pellets-o-aire-acondicionado', 'caldera-de-gasoil-o-pellets', 'estufa-de-butano-o-radiador-electrico', 'brasero-o-radiador-de-aceite', 'acumuladores-o-emisores-termicos', 'calefaccion-encendida-o-apagada']],
+  ['Calefacción', ['calefaccion-de-gas-o-aire-acondicionado', 'calefactor-o-radiador-de-aceite', 'radiador-electrico-o-bomba-de-calor', 'aerotermia-o-caldera-de-gas', 'aerotermia-o-aire-acondicionado', 'pellets-o-aire-acondicionado', 'caldera-de-gasoil-o-pellets', 'estufa-de-butano-o-radiador-electrico', 'brasero-o-radiador-de-aceite', 'acumuladores-o-emisores-termicos', 'suelo-radiante-o-radiadores', 'calefaccion-encendida-o-apagada', 'ventilador-o-calefactor']],
   ['Aire acondicionado', ['aire-acondicionado-frio-o-calor', 'ventilador-o-aire-acondicionado', 'aire-acondicionado-portatil-o-de-pared']],
-  ['Cocina', ['induccion-o-vitroceramica', 'cocina-de-gas-o-induccion', 'freidora-de-aire-u-horno', 'horno-o-microondas', 'hervidor-microondas-o-placa', 'nevera-o-congelador']],
+  ['Cocina', ['induccion-o-vitroceramica', 'cocina-de-gas-o-induccion', 'freidora-de-aire-u-horno', 'horno-o-microondas', 'horno-o-vitroceramica', 'hervidor-microondas-o-placa', 'nevera-o-congelador']],
   ['Agua y ropa', ['lavavajillas-o-lavar-a-mano', 'bano-o-ducha', 'termo-electrico-o-calentador-de-gas', 'lavadora-o-secadora', 'secadora-bomba-de-calor-o-resistencia', 'deshumidificador-o-secadora']],
-  ['Pantallas y coche', ['television-u-ordenador', 'ordenador-de-sobremesa-o-portatil', 'coche-electrico-o-gasolina', 'coche-electrico-o-hibrido']]];
+  ['Luz, pantallas y coche', ['bombilla-led-o-halogena', 'television-u-ordenador', 'ordenador-de-sobremesa-o-portatil', 'coche-electrico-o-gasolina', 'coche-electrico-o-hibrido']]];
 { const l = TEMAS.flatMap(t => t[1]); if (l.length !== guias.length || guias.some(g => !l.includes(g.s))) throw Error('Falta poner una comparación en su tema (TEMAS, build.js).'); }
 const PRIMERO = ['calefaccion-de-gas-o-aire-acondicionado', 'aire-acondicionado-frio-o-calor', 'calefactor-o-radiador-de-aceite', 'induccion-o-vitroceramica'];
 // ---------- aparatos ----------
