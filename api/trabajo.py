@@ -158,7 +158,7 @@ def sacar(mensaje, m):
 
 
 def main():
-    estado = {"cuando": datetime.now(timezone.utc).isoformat(timespec="seconds"), "clave": bool(os.environ.get("ANTHROPIC_API_KEY"))}
+    estado = {"cuando": datetime.now(timezone.utc).isoformat(timespec="seconds"), "clave": bool(os.environ.get("ANTHROPIC_API_KEY", "").strip())}
     if not estado["clave"]:
         guardar("estado.json", estado | {"resultado": "falta la clave"})
         print("Falta la clave ANTHROPIC_API_KEY en los secretos del repositorio.")
@@ -179,7 +179,8 @@ def main():
         guardar("estado.json", estado | {"resultado": "nada que hacer o tope alcanzado", "gastado": gasto["total"]})
         return 0
 
-    cliente = anthropic.Anthropic()
+    # Sin espacios ni saltos de línea: si se cuelan al pegarla, la petición falla.
+    cliente = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"].strip())
     porId = {m["id"]: m for m in lista}
     # El identificador del lote admite 64 letras como mucho: se usa el puesto en la lista.
     clave = {f"m{n}": m["id"] for n, m in enumerate(lista)}
