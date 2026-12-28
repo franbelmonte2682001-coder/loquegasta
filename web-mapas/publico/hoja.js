@@ -48,9 +48,13 @@ function rotulos(m,o,L){
   });
   return fuera}
 
+/* mapa físico con solo una parte: los ríos, o las montañas y llanuras. Los números vuelven a empezar en el 1 */
+function filtra(m,o){if(!m.sitios||!/^(rios|tierra)$/.test(o.sale||''))return m;var agua=o.sale=='rios';
+  return Object.assign({},m,{rios:agua?m.rios:[],sitios:m.sitios.filter(function(r){return agua?r.va:/^(sierra|llano|pico)$/.test(r.tipo)}).map(function(r,i){return Object.assign({},r,{n:i+1})})})}
+
 /* Hoja completa. Devuelve {w,h,l:[…]} */
 function hoja(m,o){
-  o=Object.assign({},o);o.ver=o.ver||'mudo';var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],ox=100,oy=ap?250:260,g=(o.grosor||1)*(m.linea||1);
+  o=Object.assign({},o);m=filtra(m,o);o.ver=o.ver||'mudo';var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],ox=100,oy=ap?250:260,g=(o.grosor||1)*(m.linea||1);
   function mueve(l){l.forEach(function(e){e.dx=ox;e.dy=oy;e.k=m.id});return l}
   var A=[];
   if(o.mar)A.push({t:'r',x:0,y:0,w:m.w,h:m.h,re:MAR});
@@ -82,6 +86,7 @@ function hoja(m,o){
 
 /* Hoja con la lista: renglones para escribir o soluciones */
 function lista(m,o,sol){
+  m=filtra(m,o);
   var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],F=m.sitios?m.sitios:m.rios?m.rios:m.regiones.filter(function(r){return r.n});
   var it=F.map(function(r){return{n:String(r.n),a:o.idioma&&o.idioma!='es'&&r.otros?r.otros[o.idioma]||r.nombre:r.nombre,b:m.sitios?tipo(r):m.rios?r.va:r.capital}});
   if(m.agua)m.agua.forEach(function(a){it.push({n:a.l,a:a.nombre,b:''})});
