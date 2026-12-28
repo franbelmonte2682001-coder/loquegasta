@@ -15,6 +15,31 @@
   };
   const fuera = n => n.value !== '' && (+n.value < +n.min || +n.value > +n.max);
 
+  // Mi lista: aparatos que la persona va sumando desde cualquier calculadora. Solo se guarda en su navegador.
+  // q = kWh de luz al mes, que se cobran al precio de ahora; e = euros al mes de los que no van a la luz.
+  const lista = () => { const l = lee('lista', []); return Array.isArray(l) ? l.filter(x => x && x.n && isFinite(x.q) && isFinite(x.e)) : [] };
+  const costo = x => x.q * precio + x.e;
+  function alListar() {
+    const s = $('#lista'); if (!s) return;
+    const l = lista(), kwh = l.reduce((t, x) => t + x.q, 0), tot = l.reduce((t, x) => t + costo(x), 0);
+    $('#l-vacia').hidden = !!l.length; $('#l-llena').hidden = !l.length; if (!l.length) return;
+    const fila = (tds, tag = 'td') => { const r = document.createElement('tr'); tds.forEach((x, i) => { const c = document.createElement(i ? 'td' : tag); if (i && i < 3) c.className = 'n'; c.append(x); r.append(c) }); return r };
+    $('tbody', s).replaceChildren(...l.map(x => ({ x, c: costo(x) })).sort((a, b) => b.c - a.c).map(({ x, c }) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'quita'; b.textContent = 'Quitar'; b.setAttribute('aria-label', 'Quitar ' + x.n);
+      b.addEventListener('click', () => { guarda('lista', lista().filter(y => y.n !== x.n)); alListar(); ($('.quita', s) || $('#sumar')).focus() });
+      return fila([x.n, x.q ? L.num(x.q) : '–', L.eur(c), b]);
+    }));
+    $('tfoot', s).replaceChildren(fila(['Total', L.num(kwh), L.eur(tot), ''], 'th'));
+    const fac = $('#l-kwh'), k = parseFloat(fac.value), d = k - kwh;
+    $('#l-dif').textContent = !(k > 0) ? 'Así sabrás si se te escapa alguno.' : Math.abs(d) < k * .05 ? 'Cuadra: los tienes casi todos.' : d > 0 ? `Te faltan ${L.num(Math.round(d))} kWh por encontrar: ${L.eur(d * precio)} al mes.` : `Tu lista se pasa ${L.num(Math.round(-d))} kWh. Revisa las horas de los primeros.`;
+  }
+  if ($('#lista')) {
+    const fac = $('#l-kwh'); fac.value = lee('factura', '');
+    fac.addEventListener('input', () => { guarda('factura', fac.value); alListar() });
+    $('#l-nada').addEventListener('click', () => { guarda('lista', []); alListar(); $('#sumar').focus() });
+    alListar();
+  }
+
   const f = $('#calc');
   if (f) {
     const mod = f.dataset.modelo, ids = $$('[data-c]', f).map(e => e.dataset.c), nums = {};
@@ -28,7 +53,7 @@
     });
     function pinta() {
       const v = {}; ids.forEach(i => v[i] = lim(nums[i].value, +nums[i].min, +nums[i].max, +nums[i].defaultValue));
-      if (v.precio && v.precio !== precio) { precio = v.precio; guarda('precio', precio) }
+      if (v.precio && v.precio !== precio) { precio = v.precio; guarda('precio', precio); alListar() }
       const o = L.calcula(mod, v, precio);
       $('.tambor').textContent = L.eur(o.mes);
       $('#leido').textContent = L.eur(o.mes) + ' al mes';
@@ -51,6 +76,18 @@
       W.addEventListener('input', () => { if (n(V)) I.value = r(n(W) / n(V)) });
       $('#c-usa').addEventListener('click', () => { if (el && el.value) { el.value = ''; $('#elige-ver').textContent = ''; ['f', 'h', 'd', 'm'].forEach(k => pon(k, nums[k].defaultValue)) } pon('w', n(W)); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) });
     }
+    const su = $('#sumar');
+    if (su) su.addEventListener('click', () => {
+      const v = {}; ids.forEach(i => v[i] = lim(nums[i].value, +nums[i].min, +nums[i].max, +nums[i].defaultValue));
+      const o = L.calcula(mod, v, precio), luz = !['gas', 'gasoil', 'pellet', 'butano'].includes(mod);
+      const n = su.dataset.n || (el && el.value ? el.selectedOptions[0].textContent : 'Aparato de ' + L.num(v.w) + ' W');
+      const l = lista(), x = { n, q: luz ? o.q : 0, e: luz ? 0 : o.mes, m: o.meses }, i = l.findIndex(y => y.n === n);
+      if (i < 0) l.push(x); else l[i] = x;
+      guarda('lista', l); alListar();
+      const t = l.reduce((s, y) => s + costo(y), 0), s = $('#sumado'), k = document.createElement('a');
+      k.href = ($('#lista') ? '' : '../../calculadora/' + (location.protocol === 'file:' ? 'index.html' : '')) + '#lista'; k.textContent = 'Ver mi lista';
+      s.replaceChildren(l.length > 1 ? `Llevas ${l.length} aparatos: ${L.eur(t)} al mes. ` : 'Apuntado. Ve a otro aparato y súmalo también. ', k); s.hidden = false;
+    });
     $('#copia').addEventListener('click', async e => {
       const u = new URL(location.href); u.search = ''; ids.forEach(i => u.searchParams.set(i === 'precio' ? 'p' : i, nums[i].value));
       try { await navigator.clipboard.writeText(u.href); e.target.textContent = 'Enlace copiado' } catch { e.target.textContent = 'No se ha podido copiar' }
