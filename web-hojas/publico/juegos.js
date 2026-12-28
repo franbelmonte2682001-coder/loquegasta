@@ -164,8 +164,34 @@ function refranes(o,rnd,nh,mem){var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=
   else Q.forEach(function(q,i){var y=y0+i*h+z;l.push(X(110,y,(i+1)+'.  '+q[0]+(/,$/.test(q[0])?'':','),z));l.push(L(110,y+h*.5,pw-110,y+h*.5,3,GRIS));sol.push(X(110,y,(i+1)+'.  '+q[0]+',',z),X(110,y+h*.5-12,q[1]+'.',z,null,1))});
   pie(l,o,pw,ph,o.cod);return{l:l,sol:H.encaja(sol,1,-110,-y0+20),sw:an,sh:n*h,dato:Q}}
 
-var HACE={refranes:refranes,sopa:sopa,bingo:bingo,sudoku:sudoku,laberinto:laberinto,cuentas:cuentas,papel:papel};
-var CONSOL={refranes:1,sopa:1,sudoku:1,laberinto:1,cuentas:1};
+/* ---------- CRUCIGRAMA ---------- */
+/* cruza las palabras: prueba muchas veces y se queda con el que más coloca y menos ocupa */
+function cruza(W,rnd,cuantas,maxw,maxh,propias){var mejor=null,vueltas=propias?90:50;
+  for(var v=0;v<vueltas;v++){var g={},P=[],x0=0,x1=-1,y0=0,y1=0,cola=(propias||W.length<=cuantas?rnd.baraja(W):rnd.baraja(W).slice(0,Math.min(W.length,cuantas*2))).sort(function(a,b){return b.w.length-a.w.length+(rnd()-.5)*4}),cr=0;
+    var cabe=function(w,x,y,d){var n=0,dx=d?0:1,dy=d?1:0;if(g[(x-dx)+','+(y-dy)]||g[(x+dx*w.length)+','+(y+dy*w.length)])return 0;for(var i=0;i<w.length;i++){var X=x+dx*i,Y=y+dy*i,c=g[X+','+Y];if(c){if(c.l!=w[i]||c[d])return 0;n++}else if(g[(X+dy)+','+(Y+dx)]||g[(X-dy)+','+(Y-dx)])return 0}return n};
+    var pon=function(e,x,y,d){for(var i=0;i<e.w.length;i++){var k=(d?x:x+i)+','+(d?y+i:y),c=g[k]||(g[k]={l:e.w[i]});c[d]=1}P.push({e:e,x:x,y:y,d:d});x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,d?x:x+e.w.length-1);y1=Math.max(y1,d?y+e.w.length-1:y)};
+    var pri=cola.shift();pon(pri,0,0,pri.w.length>maxw?1:0);
+    for(var sigue=1;sigue&&P.length<cuantas;){sigue=0;for(var q=0;q<cola.length&&P.length<cuantas;q++){var e=cola[q],bo=null;
+      for(var s=0;s<P.length;s++)for(var i=0;i<P[s].e.w.length;i++)for(var j=0;j<e.w.length;j++)if(e.w[j]==P[s].e.w[i]){var d=P[s].d?0:1,x=P[s].d?P[s].x-j:P[s].x+i,y=P[s].d?P[s].y+i:P[s].y-j,a0=Math.min(x0,x),b0=Math.min(y0,y),a1=Math.max(x1,d?x:x+e.w.length-1),b1=Math.max(y1,d?y+e.w.length-1:y);
+        if(a1-a0+1>maxw||b1-b0+1>maxh)continue;var n=cabe(e.w,x,y,d);if(!n)continue;var pt=n*12-(a1-a0+b1-b0)*2+rnd()*3;if(!bo||pt>bo.pt)bo={pt:pt,x:x,y:y,d:d,n:n}}
+      if(bo){pon(e,bo.x,bo.y,bo.d);cr+=bo.n;cola.splice(q--,1);sigue=1}}}
+    var nota=P.length*100+cr*6-(x1-x0+1)*(y1-y0+1)*.35-Math.abs(P.filter(function(p){return p.d}).length*2-P.length)*3;if(!mejor||nota>mejor.nota)mejor={nota:nota,g:g,P:P,x0:x0,y0:y0,w:x1-x0+1,h:y1-y0+1}}
+  /* números de izquierda a derecha y de arriba abajo */
+  var N={},n=0;mejor.P.sort(function(a,b){return a.y-b.y||a.x-b.x}).forEach(function(p){var k=p.x+','+p.y;p.n=N[k]||(N[k]=++n)});mejor.N=N;return mejor}
+function crucigrama(o,rnd){var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],y0=cabeza(l,o,pw)+40,an=pw-220,al=ph-y0-140,vis={};
+  var W=o.lista.map(function(e){return{v:e[0],p:e[1],w:limpia(e[0])}}).filter(function(e){if(e.w.length<2||e.w.length>20||vis[e.w])return false;return vis[e.w]=1});
+  if(!W.length){pie(l,o,pw,ph,o.cod);return{l:l,sol:[],sw:an,sh:al,dato:{puestas:[],pedidas:0}}}
+  var C=cruza(W,rnd,Math.min(o.cuantas,W.length),20,22,o.propias),G=o.letra=='grande',col=(an-70)/2,m;
+  /* reparte el sitio entre la cuadrícula y las pistas */
+  var pist=[0,1].map(function(d){return C.P.filter(function(p){return p.d==d}).map(function(p){var t=p.e.p||'Palabra de '+p.e.w.length+' letras';return p.n+'. '+t+(/\S\s+\S/.test(p.e.v)?' ('+p.e.v.trim().split(/\s+/).length+' palabras)':'')})});
+  for(var z=G?60:50;z>=20;z-=2){var ls=pist.map(function(a){var r=[];a.forEach(function(t){H.renglones(t,z,col).forEach(function(s,i){r.push([s,i])})});return r}),hp=Math.max(ls[0].length,ls[1].length)*z*1.22+pist.reduce(function(x,a){return Math.max(x,a.length)},0)*z*.22+z*2,c=Math.min(120,an/C.w,(al-hp-50)/C.h);m={z:z,ls:ls,c:c};if(c>=(G?84:62)||z<=26&&c>=46)break}
+  var c=Math.max(20,m.c),gx=(pw-c*C.w)/2,gy=y0,sol=[],nz=Math.max(16,c*.27);
+  Object.keys(C.g).forEach(function(k){var q=k.split(',').map(Number),x=gx+(q[0]-C.x0)*c,y=gy+(q[1]-C.y0)*c;l.push(R(x,y,c,c,4,'#ffffff'));sol.push(R(x,y,c,c,4,'#ffffff'),X(x+c/2,y+c*.76,C.g[k].l,c*.62,'c',1));if(C.N[k]){l.push(X(x+c*.07,y+nz,String(C.N[k]),nz));sol.push(X(x+c*.07,y+nz*.85,String(C.N[k]),nz*.8))}});
+  ['Horizontales','Verticales'].forEach(function(t,d){var x=110+d*(col+70),y=gy+C.h*c+50+m.z;l.push(X(x,y,t,m.z,null,1));y+=m.z*.5;m.ls[d].forEach(function(r){y+=m.z*(r[1]?1.18:1.4);l.push(X(x+(r[1]?m.z*1.1:0),y,r[0],m.z*(r[1]?.98:1)))})});
+  pie(l,o,pw,ph,o.cod);return{l:l,sol:H.encaja(sol,1,-gx+4,-gy+4),sw:C.w*c+8,sh:C.h*c+8,dato:{puestas:C.P,pedidas:W.length,g:C.g,z:m.z,c:c}}}
+
+var HACE={crucigrama:crucigrama,refranes:refranes,sopa:sopa,bingo:bingo,sudoku:sudoku,laberinto:laberinto,cuentas:cuentas,papel:papel};
+var CONSOL={crucigrama:1,refranes:1,sopa:1,sudoku:1,laberinto:1,cuentas:1};
 /* cuántas hojas salen de lo pedido */
 function total(T,o){if(T=='bingo'){var pp=o.clase=='90'?o.letra=='grande'?3:4:o.letra=='grande'?1:4;return Math.ceil(o.cartones/pp)}return T=='papel'?1:Math.max(1,o.hojas||1)}
 function una(T,o,num,i,mem){o=Object.assign({},o);var n=total(T,o);o.cod='N.º '+num+(n>1?' · hoja '+(i+1):'');var P=PAPEL[o.papel],r=HACE[T](o,azar(semilla(num,i)),i,mem||{});r.w=P[0];r.h=P[1];return r}
@@ -180,6 +206,7 @@ function prepara(T,o,PAL){o=Object.assign({},o);
     else{o.lista=PAL[o.tema].l;if(!o.titulo)o.titulo=PAL[o.tema].n}
     if(o.corta)o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=o.corta});
     if(o.letra=='grande'&&!o.crea){o.lado=Math.min(o.lado,12);o.cuantas=Math.min(o.cuantas,12);o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=10})}}
+  if(T=='crucigrama'){o.lista=o.crea?lee(o.palabras).filter(function(e){return limpia(e[0]).length>1}):PAL[o.tema].l;o.propias=!!o.crea;if(o.crea)o.cuantas=60}
   if(T=='refranes')o.lista=PAL.refranes.l;
   if(T=='bingo'&&o.clase=='lista'){if(o.base=='propias')o.lista=lee(o.palabras);else o.lista=PAL[o.base].l;}
   return o}
