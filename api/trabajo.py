@@ -52,9 +52,9 @@ Fuentes que valen: la web del ayuntamiento, la de turismo del propio municipio o
 
 Para cada fecha:
 - encontrada: true solo si una página que vale dice qué se celebra ese día y el motivo encaja con la fecha de 2027. En las fiestas que se mueven (lunes de Pascua, primer domingo de septiembre...), haz la cuenta para 2027. Si solo te parece probable, false: un hueco es mejor que un dato inventado.
-- texto: una o dos frases cortas en español de España, con el nombre de la fiesta y algo concreto de ese lugar (un acto, su origen, qué hace la gente), solo con lo que dice la página. Empieza por «Es» o «Cae en». Sin adjetivos de folleto. Menos de 200 letras.
+- texto: una o dos frases cortas en español de España, con el nombre de la fiesta y algo concreto de ese lugar (un acto, su origen, qué hace la gente), solo con lo que dice la página. Lo que buscamos son uno o dos detalles propios: el patrón, un acto conocido, la comida, el origen. Que valga cualquier año: nada del programa de un año pasado, salvo lo que se repite siempre. Si la página solo dice que el pleno la aprobó o que ese día es festivo, sin contar nada de la fiesta, encontrada va en false. Sin notas ni corchetes. Empieza por «Es» o «Cae en». Sin adjetivos de folleto. Menos de 200 letras.
 - url: la dirección exacta de esa página.
-- cita: un trozo seguido copiado letra por letra de la página, en su idioma, de 5 a 14 palabras, que demuestre lo que cuentas.
+- cita: un trozo seguido copiado letra por letra de la página, en su idioma, de 5 a 14 palabras, que demuestre lo que cuentas; mejor si nombra el día.
 - fuente: de quién es la página; «ninguna» si no la has encontrado.
 - fecha_2027: «coincide» o «no coincide» solo si una página que vale publica las fiestas locales de 2027 de ese municipio; si no, «sin dato». Con su url_fecha y su cita_fecha copiada igual.
 Lo que no tengas va como texto vacío.
