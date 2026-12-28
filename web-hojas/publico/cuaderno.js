@@ -8,6 +8,7 @@ function marcadas(){return C.h.filter(function(h){return document.querySelector(
 /* lo que hay que dibujar: una entrada por folio */
 function plan(){var k=+F.veces.value,l=[],fi=[],s=0;marcadas().forEach(function(h){var o=Object.assign({},h.o,{papel:F.papel.value});if(h.t=='bingo')o.cartones=k;o=Juegos.prepara(h.t,o,window.PALABRAS);
     var n=h.t=='bingo'?Juegos.total(h.t,o):k,mem={};for(var i=0;i<n;i++)l.push({t:h.t,o:o,i:i,mem:mem});if(h.t=='bingo'&&o.fichas)fi=fi.concat(Juegos.bombo(o));if(o.sol)s+=n});
+  if(C.mezcla)l.sort(function(a,b){return a.i-b.i});
   l.forEach(function(x,i){if(x.t!='bingo'){x.i=i;x.o=Object.assign({},x.o,{hojas:l.length})}});return{l:l,fi:fi,sol:F.sol&&F.sol.checked?Math.ceil(s/(s==1?1:4)):0}}
 function cuenta(){var p=plan(),n=p.l.length+p.fi.length+p.sol,m=marcadas().length;$('cuantas').textContent=m?'Has marcado '+m+': '+n+(n==1?' folio':' folios')+(p.sol?', con las soluciones al final':p.fi.length?', con las fichas para cantar':''):'Marca alguna hoja de abajo.';$('imprime').disabled=$('baja').disabled=!m;avisa()}
 /* a trozos, para que el móvil no se pare */

@@ -43,8 +43,12 @@ function aBlob(h,titulo){var fin=function(s){return new Blob([aBytes(s)],{type:'
   var t=[];aPDF(h,{comprime:function(s){t.push(s);return''}});return Promise.all(t.map(comprime)).then(function(c){var i=0;return fin(aPDF(h,{titulo:titulo,comprime:function(){return c[i++]}}))})}
 function guarda(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},6e4)}
 function imprime(h){document.getElementById('impreso').innerHTML=h.map(function(x){return aSVG(x)}).join('');var P=h[0],s=document.getElementById('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+P.w/10+'mm '+P.h/10+'mm;margin:0}#impreso svg{width:'+P.w/10+'mm;height:'+(P.h/10-.2)+'mm}';print()}
+/* la hoja como imagen, sin el pie y sin los bordes blancos, para pegarla en otra ficha */
+function aImagen(h){return new Promise(function(ok,no){var pie=h.h-130,k=2000/h.w,im=new Image(),u=URL.createObjectURL(new Blob([aSVG({w:h.w,h:h.h,l:h.l.filter(function(e){return!(e.t=='x'&&e.y>pie)})},' width="'+Math.round(h.w*k)+'" height="'+Math.round(h.h*k)+'"')],{type:'image/svg+xml'}));
+  im.onerror=function(){URL.revokeObjectURL(u);no('imagen')};im.onload=function(){try{var c=document.createElement('canvas'),w=c.width=Math.round(h.w*k),al=c.height=Math.round(h.h*k),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,al);x.drawImage(im,0,0,w,al);URL.revokeObjectURL(u);var d=new Uint32Array(x.getImageData(0,0,w,al).data.buffer),a=w,b=0,p=al,q=0;for(var i=0;i<d.length;i++)if((d[i]&255)<245||(d[i]>>8&255)<245||(d[i]>>16&255)<245){var X=i%w,Y=(i-X)/w;if(X<a)a=X;if(X>b)b=X;if(Y<p)p=Y;if(Y>q)q=Y}
+    if(b<a)return no('vacía');a=Math.max(0,a-30);p=Math.max(0,p-30);var r=document.createElement('canvas');r.width=Math.min(w,b+31)-a;r.height=Math.min(al,q+31)-p;r.getContext('2d').drawImage(c,-a,-p);r.toBlob(function(z){z?ok(z):no('imagen')},'image/png')}catch(e){no(e)}};im.src=u})}
 /* en casi toda América se imprime en carta */
 function carta(){return'MX CO CL VE US PR GT CR PA DO SV HN NI PH CA'.split(' ').indexOf(((navigator.language||'').split('-')[1]||'').toUpperCase())>=0}
-var API={aBlob:aBlob,guarda:guarda,imprime:imprime,carta:carta,aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,renglones:renglones,encaja:encaja};
+var API={aBlob:aBlob,aImagen:aImagen,guarda:guarda,imprime:imprime,carta:carta,aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,renglones:renglones,encaja:encaja};
 if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Hoja=API;
 })(this);

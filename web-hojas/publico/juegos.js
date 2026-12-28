@@ -140,7 +140,7 @@ function cuentas(o,rnd){var Q=[],ya={},min=o.cifras==1?1:Math.pow(10,o.cifras-1)
   while(Q.length<o.cuantas&&t++<60000){var op=o.op=='mixto'?rnd()<.5?'+':'−':o.op,a,b,r;
     if(op=='×'){a=tab[rnd.n(tab.length)]||2;b=1+rnd.n(10);r=a*b}else{a=min+rnd.n(max-min+1);b=min+rnd.n(max-min+1);if(op=='−'&&a<b){r=a;a=b;b=r}var ll=op=='+'?llevadas(a,b):prestadas(a,b);if(o.llevar=='no'&&ll||o.llevar=='si'&&!ll&&!(op=='−'&&o.cifras==1))continue;if(op=='−'&&a==b)continue;r=op=='+'?a+b:a-b}
     var k=op+a+','+b;if(ya[k]&&t<20000)continue;ya[k]=1;Q.push([a,op,b,r])}
-  var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],y0=cabeza(l,o,pw)+50,ver=o.forma=='vertical'&&o.op!='×',nc=ver?(o.cuantas>20||o.cifras<3?5:4):o.cuantas>24||o.op=='×'?3:2;if(!ver&&o.cifras>3)nc=2;var nf=Math.ceil(Q.length/nc),cw=(pw-220)/nc,h=Math.min(ver?460:200,(ph-y0-170)/nf),z=ver?Math.min(84,h*.23,cw/(o.cifras+2)/.6):Math.min(58,h*.42,cw/(o.cifras*2+6)/.56),sol=[];
+  var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],y0=cabeza(l,o,pw)+50,ver=o.forma=='vertical'&&o.op!='×',nc=ver?(o.cuantas<9?4:o.cuantas>20||o.cifras<3?5:4):o.cuantas>24||o.op=='×'?3:2;if(!ver&&o.cifras>3)nc=2;var nf=Math.ceil(Q.length/nc),cw=(pw-220)/nc,h=Math.min(ver?o.cuantas<9?700:460:200,(ph-y0-170)/nf),z=ver?Math.min(o.cuantas<9?130:84,h*.23,cw/(o.cifras+2)/.6):Math.min(58,h*.42,cw/(o.cifras*2+6)/.56),sol=[];
   Q.forEach(function(q,i){var x=110+i%nc*cw,y=y0+Math.floor(i/nc)*h;function d(sal,s){if(ver){var xr=x+cw*.72;sal.push(X(xr,y+z,String(q[0]),z,'d'),X(xr,y+z*2.15,String(q[2]),z,'d'),X(xr-(o.cifras+.5)*z*.556-z*.35,y+z*2.15,q[1],z,'d'),L(xr-(o.cifras+1.4)*z*.556-z*.3,y+z*2.45,xr+z*.12,y+z*2.45,4));if(s)sal.push(X(xr,y+z*3.45,String(q[3]),z,'d',1))}
       else{var s1=q[0]+' '+q[1]+' '+q[2]+' =',an=H.ancho(s1,z);sal.push(X(x+10,y+h*.6,s1,z));if(s)sal.push(X(x+30+an,y+h*.6,String(q[3]),z,null,1));else sal.push(L(x+30+an,y+h*.6+8,x+Math.min(cw-50,30+an+z*2.4),y+h*.6+8,2.5,GRIS))}}d(l);d(sol,1)});
   pie(l,o,pw,ph,o.cod);return{l:l,sol:H.encaja(sol,1,-110,-y0+10),sw:pw-220,sh:nf*h,dato:Q}}
@@ -154,8 +154,18 @@ function papel(o){var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],c=COLOR[o.c
   else{y=cabeza(l,o,pw);var pp=o.porhoja,cols=pp>2?2:1,fil=pp/cols,hu=70,la=Math.min((pw-220-(cols-1)*hu)/cols,(ph-y-150-(fil-1)*hu)/fil),x0=(pw-cols*la-(cols-1)*hu)/2,g2=fil>1?(ph-y-150-fil*la)/(fil-1):0,m=o.hasta;for(var k=0;k<pp;k++){var ox=x0+k%cols*(la+hu),oy=y+Math.floor(k/cols)*(la+g2)+(pp==1?(ph-y-150-la)/3:0),u=la/(2*m+1),cx=ox+la/2,cy=oy+la/2;for(i=-m;i<=m;i++)if(i)l.push(L(cx+i*u,cy-m*u,cx+i*u,cy+m*u,1.5,c),L(cx-m*u,cy+i*u,cx+m*u,cy+i*u,1.5,c));var f=Math.min(24,la*.018)+4,e=(m+.35)*u;l.push(L(cx-e,cy,cx+e,cy,4),L(cx,cy-e,cx,cy+e,4),{t:'p',p:[[cx+e-f,cy-f*.6,cx+e,cy,cx+e-f,cy+f*.6],[cx-f*.6,cy-e+f,cx,cy-e,cx+f*.6,cy-e+f]],c:TINTA,g:4});var zn=Math.min(30,u*.5);if(zn<13)zn=13;l.push(X(cx+e,cy-f,'x',zn*1.3,'c',1),X(cx+f+4,cy-e+f,'y',zn*1.3,null,1));if(o.numeros){var cd=u<26?5:u<40&&m>10?2:1;for(i=-m;i<=m;i++)if(i&&i%cd==0){l.push(X(cx+i*u,cy+zn*1.15,String(i).replace('-','−'),zn,'c'),X(cx-zn*.35,cy-i*u+zn*.35,String(i).replace('-','−'),zn,'d'))}}}pie(l,o,pw,ph,'')}
   return{l:l}}
 
-var HACE={sopa:sopa,bingo:bingo,sudoku:sudoku,laberinto:laberinto,cuentas:cuentas,papel:papel};
-var CONSOL={sopa:1,sudoku:1,laberinto:1,cuentas:1};
+/* ---------- REFRANES ---------- */
+/* completar: se escribe el final · unir: los finales van desordenados a la derecha */
+function refranes(o,rnd,nh,mem){var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],y0=cabeza(l,o,pw)+60,n=o.cuantas,z=n>8?58:70;
+  /* en varias hojas seguidas no se repiten hasta gastar la lista */
+  if(!mem.saca||mem.saca.length<n)mem.saca=rnd.baraja(o.lista);var Q=mem.saca.splice(0,n),h=(ph-y0-150)/n,sol=[],an=pw-220;
+  if(o.modo=='unir'){var B=rnd.baraja(Q.map(function(_,i){return i}));if(n>1&&B.every(function(v,i){return v==i}))B.push(B.shift());var cw=an*.43,xd=pw-110-cw,zz=z-6;
+    Q.forEach(function(q,i){var y=y0+i*h+h*.45;[[q[0]+'…',110],['… '+Q[B[i]][1],xd]].forEach(function(p){var r=H.renglones(p[0],zz,cw);r.forEach(function(s,k){l.push(X(p[1],y+(k-(r.length-1)/2)*zz*1.2,s,zz))})});l.push(R(110+cw+24,y-zz*.3-11,22,22,3),R(xd-46,y-zz*.3-11,22,22,3));sol.push(L(110+cw+46,y-zz*.3,xd-46,y0+B.indexOf(i)*h+h*.45-zz*.3,5,'#8a8a8a'))});sol=l.filter(function(e){return e.y>y0-20||e.y1>y0-20}).concat(sol)}
+  else Q.forEach(function(q,i){var y=y0+i*h+z;l.push(X(110,y,(i+1)+'.  '+q[0]+(/,$/.test(q[0])?'':','),z));l.push(L(110,y+h*.5,pw-110,y+h*.5,3,GRIS));sol.push(X(110,y,(i+1)+'.  '+q[0]+',',z),X(110,y+h*.5-12,q[1]+'.',z,null,1))});
+  pie(l,o,pw,ph,o.cod);return{l:l,sol:H.encaja(sol,1,-110,-y0+20),sw:an,sh:n*h,dato:Q}}
+
+var HACE={refranes:refranes,sopa:sopa,bingo:bingo,sudoku:sudoku,laberinto:laberinto,cuentas:cuentas,papel:papel};
+var CONSOL={refranes:1,sopa:1,sudoku:1,laberinto:1,cuentas:1};
 /* cuántas hojas salen de lo pedido */
 function total(T,o){if(T=='bingo'){var pp=o.clase=='90'?o.letra=='grande'?3:4:o.letra=='grande'?1:4;return Math.ceil(o.cartones/pp)}return T=='papel'?1:Math.max(1,o.hojas||1)}
 function una(T,o,num,i,mem){o=Object.assign({},o);var n=total(T,o);o.cod='N.º '+num+(n>1?' · hoja '+(i+1):'');var P=PAPEL[o.papel],r=HACE[T](o,azar(semilla(num,i)),i,mem||{});r.w=P[0];r.h=P[1];return r}
@@ -170,6 +180,7 @@ function prepara(T,o,PAL){o=Object.assign({},o);
     else{o.lista=PAL[o.tema].l;if(!o.titulo)o.titulo=PAL[o.tema].n}
     if(o.corta)o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=o.corta});
     if(o.letra=='grande'&&!o.crea){o.lado=Math.min(o.lado,12);o.cuantas=Math.min(o.cuantas,12);o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=10})}}
+  if(T=='refranes')o.lista=PAL.refranes.l;
   if(T=='bingo'&&o.clase=='lista'){if(o.base=='propias')o.lista=lee(o.palabras);else o.lista=PAL[o.base].l;}
   return o}
 var API={prepara:prepara,una:una,total:total,soluciones:soluciones,bombo:bombo,CONSOL:CONSOL,PAPEL:PAPEL,limpia:limpia,azar:azar,nivel:nivel,dureza:dureza,unSudoku:unSudoku,semilla:semilla,resuelve:resuelve,tb:tb,busca:busca,DIR:DIR,FEAS:FEAS,llevadas:llevadas,prestadas:prestadas};

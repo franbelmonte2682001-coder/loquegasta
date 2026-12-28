@@ -39,6 +39,8 @@ function guarda(b,n){if(C.vista){var no=function(){avisa('En esta vista de prueb
 $('baja').onclick=function(){hazPDF().then(function(b){return guarda(b,C.base+(C.tipo=='papel'?'':'-'+num)+'.pdf')}).then(ofrece).catch(falla)};
 /* al terminar se ofrece la siguiente hoja */
 function ofrece(){if($('sigue'))$('sigue').hidden=false}
+/* lo que se ve ahora mismo, hoja o solución */
+if($('foto'))$('foto').onclick=function(){var o=op(),h=vista=='sol'&&primera.sol?Juegos.soluciones([primera],o,num)[0]:primera;Hoja.aImagen(h).then(function(b){return guarda(b,C.base+'-'+num+(vista=='sol'?'-solucion':'')+'.png')}).catch(falla)};
 $('imprime').onclick=function(){if(C.vista){avisa('En esta vista de prueba no se puede imprimir. Baja el PDF. En la web sí se podrá.');return}
   todas().then(function(r){Hoja.imprime(r.h);ofrece()}).catch(falla)};
 if($('otra'))$('otra').onclick=function(){if($('sigue'))$('sigue').hidden=true;num=azar();dibuja()};

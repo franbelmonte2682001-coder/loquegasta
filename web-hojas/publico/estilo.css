@@ -104,7 +104,7 @@ textarea{min-height:190px;resize:vertical}
 /* página de un tema */
 .junta{padding-top:26px;padding-bottom:36px}.intro{font-size:20px;margin:10px 0 20px;max-width:34em}
 .junta form{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;margin-bottom:18px}.junta select{min-width:150px}.junta .c{min-height:46px}
-.junta .botones{align-items:center}#cuantas{margin-left:6px}.junta #aviso{margin:14px 0 0;display:inline-block}
+.junta .botones{align-items:center}#cuantas{margin-left:6px}#foto{background:none;border:0;color:inherit;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px}.junta #aviso{margin:14px 0 0;display:inline-block}
 .grupos+.grupos{margin-top:44px}.grupos h2{margin-bottom:18px}
 .eli label{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:4px;cursor:pointer}.eli input{width:24px;height:24px;margin:0;accent-color:var(--tapete)}
 .eli li:has(:checked) img{box-shadow:0 0 0 4px var(--lapiz),0 8px 16px -8px rgba(23,33,29,.4)}
