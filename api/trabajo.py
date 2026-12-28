@@ -79,6 +79,7 @@ def parametros(mensajes, contenedor=None):
         "max_tokens": 16000,
         "system": SISTEMA,
         "messages": mensajes,
+        "cache_control": {"type": "ephemeral"},  # cada búsqueda relee todo lo anterior: así se paga a precio de caché
         "tools": [
             {"type": "web_search_20260318", "name": "web_search", "max_uses": 4},
             {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": 5, "max_content_tokens": 12000},
