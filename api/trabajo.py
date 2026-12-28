@@ -18,7 +18,7 @@ AQUI = Path(__file__).parent
 MODELO = "claude-opus-5-6"
 PRECIO = {"entrada": 4.0, "salida": 20.0, "cache_leer": 0.20, "cache_guardar": 5.0}  # dólares por millón
 BUSQUEDA = 0.01  # dólares cada una; el descuento de los lotes no consta que la incluya
-PRUDENTE = 0.45  # coste supuesto por municipio mientras no haya medida propia
+PRUDENTE = {False: 0.45, True: 0.25}  # coste supuesto por municipio, suelto o en lote, hasta tener medida propia
 RONDAS = 4
 
 FIESTA = {
@@ -46,7 +46,7 @@ ESQUEMA = {
 
 SISTEMA = """Averiguas qué se celebra en las fiestas locales de municipios españoles para una web de calendarios laborales.
 
-Fuentes que valen: la web del ayuntamiento, la de turismo del propio municipio o la de otra administración (diputación, comunidad, boletín oficial). No valen prensa, blogs, Wikipedia, agendas privadas ni otras webs de calendarios, aunque digan lo mismo. Tienes que haber abierto la página que enlazas.
+Fuentes que valen: la web del ayuntamiento, la de turismo del propio municipio o la de otra administración (diputación, comunidad, boletín oficial). No valen prensa, blogs, Wikipedia, agendas privadas ni colegios o institutos, ni otras webs de calendarios, aunque digan lo mismo. Tienes que haber abierto la página que enlazas.
 
 Para cada fecha:
 - encontrada: true solo si una página que vale dice qué se celebra ese día y el motivo encaja con la fecha de 2027. En las fiestas que se mueven (lunes de Pascua, primer domingo de septiembre...), haz la cuenta para 2027. Si solo te parece probable, false: un hueco es mejor que un dato inventado.
@@ -171,7 +171,7 @@ def main():
     lista = [m for m in todos if m["id"] not in resultados]
 
     hechos = sum(p["municipios"] for p in gasto["pasadas"])
-    medio = max(gasto["total"] / hechos * 1.3, 0.02) if hechos >= 10 else PRUDENTE
+    medio = max(gasto["total"] / hechos * 1.3, 0.02) if hechos >= 10 else PRUDENTE[lote]
     caben = max(0, int((orden["tope"] - gasto["total"]) / medio))
     recorte = len(lista) - caben
     lista = lista[:caben]
@@ -186,6 +186,7 @@ def main():
     clave = {f"m{n}": m["id"] for n, m in enumerate(lista)}
     pendientes = {k: {"mensajes": [{"role": "user", "content": pregunta(porId[i])}], "contenedor": None} for k, i in clave.items()}
     gastado, fallos, aviso = 0.0, {}, None
+    fichas = dict.fromkeys(("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens", "busquedas"), 0)
     try:
         for _ in range(RONDAS):
             if not pendientes or gasto["total"] + gastado >= orden["tope"]:
@@ -197,6 +198,9 @@ def main():
                     fallos[clave[k]] = r
                     continue
                 gastado += coste(r.usage, lote)
+                for n in fichas:
+                    fichas[n] += getattr(r.usage, n, None) or 0
+                fichas["busquedas"] += getattr(getattr(r.usage, "server_tool_use", None), "web_search_requests", None) or 0
                 if r.stop_reason == "pause_turn":  # a medias: se devuelve tal cual y sigue donde estaba
                     p = pendientes[k]
                     p["mensajes"].append({"role": "assistant", "content": [b.model_dump(exclude_none=True) for b in r.content]})
@@ -218,7 +222,7 @@ def main():
         aviso = "sin conexión con la API"
 
     gasto["total"] = round(gasto["total"] + gastado, 4)
-    gasto["pasadas"].append({"cuando": estado["cuando"], "trabajo": "que se celebra", "modo": orden["modo"], "municipios": len(lista), "dolares": round(gastado, 4)})
+    gasto["pasadas"].append({"cuando": estado["cuando"], "trabajo": "que se celebra", "modo": orden["modo"], "municipios": len(lista), "dolares": round(gastado, 4), "fichas": fichas})
     guardar("gasto.json", gasto)
     guardar("resultados.json", resultados)
     guardar("estado.json", estado | {"resultado": aviso or "hecho", "gastado": gasto["total"], "pedidos": len(lista), "fuera_por_tope": max(0, recorte), "fallos": fallos})
