@@ -40,6 +40,14 @@
     alListar();
   }
 
+  // Tablas de modelos: siguen al precio de la luz de cada uno.
+  function enModelos() {
+    if (!$('.modelos')) return;
+    $('[data-luz]').textContent = (Math.round(precio * 1000) / 1000).toFixed(3).replace(/0$/, '').replace('.', ',') + ' €';
+    $$('.modelos [data-kwh]').forEach(c => c.textContent = L.eur(c.dataset.kwh * precio).replace(/ céntimos?$/, ' cts.'));
+  }
+  enModelos();
+
   const f = $('#calc');
   if (f) {
     const mod = f.dataset.modelo, ids = $$('[data-c]', f).map(e => e.dataset.c), nums = {};
@@ -53,7 +61,7 @@
     });
     function pinta() {
       const v = {}; ids.forEach(i => v[i] = lim(nums[i].value, +nums[i].min, +nums[i].max, +nums[i].defaultValue));
-      if (v.precio && v.precio !== precio) { precio = v.precio; guarda('precio', precio); alListar() }
+      if (v.precio && v.precio !== precio) { precio = v.precio; guarda('precio', precio); alListar(); enModelos() }
       const o = L.calcula(mod, v, precio);
       $('.tambor').textContent = L.eur(o.mes);
       $('#leido').textContent = L.eur(o.mes) + ' al mes';
@@ -76,6 +84,10 @@
       W.addEventListener('input', () => { if (n(V)) I.value = r(n(W) / n(V)) });
       $('#c-usa').addEventListener('click', () => { if (el && el.value) { el.value = ''; $('#elige-ver').textContent = ''; ['f', 'h', 'd', 'm'].forEach(k => pon(k, nums[k].defaultValue)) } pon('w', n(W)); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) });
     }
+    $$('[data-usa]').forEach(b => b.addEventListener('click', () => {
+      const d = JSON.parse(b.dataset.usa); for (const k in d) if (nums[k]) pon(k, d[k]);
+      f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
     const su = $('#sumar');
     if (su) su.addEventListener('click', () => {
       const v = {}; ids.forEach(i => v[i] = lim(nums[i].value, +nums[i].min, +nums[i].max, +nums[i].defaultValue));
@@ -129,7 +141,7 @@
   }
 
   // El precio de la luz se escribe una vez: la calculadora de dos y las barras se avisan.
-  const alCambiar = [], ponPrecio = (x, yo) => { precio = x; guarda('precio', x); alCambiar.forEach(f => f(yo)) };
+  const alCambiar = [], ponPrecio = (x, yo) => { precio = x; guarda('precio', x); enModelos(); alCambiar.forEach(f => f(yo)) };
   const du = $('#duo');
   if (du) {
     const [na, nb, v] = JSON.parse(du.dataset.n), com = $$('.comun input', du), lados = $$('fieldset', du), pr = $('#d-precio');
