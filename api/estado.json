@@ -1,9 +1,9 @@
 {
- "cuando": "2026-12-28T20:02:22+00:00",
+ "cuando": "2026-12-28T20:07:38+00:00",
  "clave": true,
  "resultado": "hecho",
- "gastado": 8.3184,
- "pedidos": 21,
- "fuera_por_tope": 1,
+ "gastado": 32.0615,
+ "pedidos": 154,
+ "fuera_por_tope": 296,
  "fallos": {}
 }

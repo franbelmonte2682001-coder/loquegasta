@@ -1,5 +1,5 @@
 {
- "total": 8.3184,
+ "total": 32.0615,
  "pasadas": [
   {
    "cuando": "2026-12-28T19:56:22+00:00",
@@ -34,6 +34,20 @@
     "cache_read_input_tokens": 2387613,
     "cache_creation_input_tokens": 546412,
     "busquedas": 81
+   }
+  },
+  {
+   "cuando": "2026-12-28T20:07:38+00:00",
+   "trabajo": "que se celebra",
+   "modo": "lote",
+   "municipios": 154,
+   "dolares": 23.7431,
+   "fichas": {
+    "input_tokens": 2528,
+    "output_tokens": 551376,
+    "cache_read_input_tokens": 17397640,
+    "cache_creation_input_tokens": 4193792,
+    "busquedas": 600
    }
   }
  ]

@@ -953,5 +953,4263 @@
     "cita_vista": "no se pudo abrir"
    }
   ]
+ },
+ "castilla-y-leon-medina-de-pomar": {
+  "municipio": "Medina de Pomar",
+  "fiestas": [
+   {
+    "fecha": "05-15",
+    "encontrada": true,
+    "texto": "Es San Isidro Labrador, uno de los patrones de Medina de Pomar. Sacan al santo en procesión alrededor del Santuario del Rosario y bendicen los campos y los productos de la huerta.",
+    "url": "https://turismo.medinadepomar.es/festividades/festividad-de-san-isidro-labrador",
+    "cita": "El patrón de los labradores se celebra cada 15 mayo en la localidad medinesa",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "10-04",
+    "encontrada": true,
+    "texto": "Cae en el lunes de las fiestas de Nuestra Señora del Rosario. En el programa de 2026, ese lunes hay misa por los medineses difuntos y desfile de peñas con sus charangas.",
+    "url": "https://www.medinadepomar.net/sites/default/files/2026-09/PROGRAMA%20ROSARIO%202026_MEDINA%20DE%20POMAR.pdf",
+    "cita": "LUNES, 5 DE OCTUBRE 12:00 h. Santa Misa por los medineses difuntos",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "andalucia-sevilla": {
+  "municipio": "Sevilla",
+  "fiestas": [
+   {
+    "fecha": "04-14",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "05-27",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "andalucia-almeria": {
+  "municipio": "Almería",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "ALMERÍA 24 DE JUNIO 28 DE AGOSTO",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "08-28",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "ALMERÍA 24 DE JUNIO 28 DE AGOSTO",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-argentona": {
+  "municipio": "Argentona",
+  "fiestas": [
+   {
+    "fecha": "08-04",
+    "encontrada": true,
+    "texto": "Es Sant Domènec, día de la Festa Major de verano y de la Festa del Càntir. Se bendice el agua de la fuente del santo y hay juegos de fuerza e ingenio con cántaros.",
+    "url": "https://argentona.cat/document.php?id=378",
+    "cita": "celebrat des del segle XVII el dia 4 d'agost, diada del sant",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "canarias-las-palmas-de-gran-canaria": {
+  "municipio": "Las Palmas de Gran Canaria",
+  "fiestas": [
+   {
+    "fecha": "02-09",
+    "encontrada": true,
+    "texto": "Es el Martes de Carnaval. La cabalgata infantil recorre las calles y, desde 2016, también se celebra el Carnaval de día, con conciertos al aire libre.",
+    "url": "https://lpacarnaval.com/eventos/martes-de-carnaval-cabalgata-infantil/",
+    "cita": "las calles de la ciudad la jornada festiva del Martes de Carnaval",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.gobiernodecanarias.org/boc/2026/168/3035.html",
+    "cita_fecha": "9 de febrero: Martes de Carnaval.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es la conmemoración de la fundación de Las Palmas de Gran Canaria. El Pleno del Ayuntamiento la eligió como festivo local de 2027, junto al Martes de Carnaval.",
+    "url": "https://www.laspalmasgc.es/es/ayuntamiento/prensa-y-comunicacion/notas-de-prensa/nota-de-prensa/El-Ayuntamiento-fija-el-martes-9-de-febrero-y-el-24-de-junio-como-los-dias-festivos-locales-en-2027/",
+    "cita": "el jueves 24 de junio, conmemoración de la fundación de la ciudad",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.gobiernodecanarias.org/boc/2026/168/3035.html",
+    "cita_fecha": "24 de junio: Conmemoración de la Fundación de la Ciudad.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "aragon-jaca": {
+  "municipio": "Jaca",
+  "fiestas": [
+   {
+    "fecha": "05-07",
+    "encontrada": true,
+    "texto": "Es el Primer Viernes de Mayo, que recrea el triunfo del conde Aznar frente al ejército musulmán. Un desfile va por el casco histórico hasta la ermita de la Victoria.",
+    "url": "https://www.jaca.es/noticias/2024-04-11/la-fiesta-del-primer-viernes-de-mayo-vuelve-reunir-toda-jaca-en-torno-su-himno.h",
+    "cita": "recrea el triunfo del conde Aznar frente al ejército musulmán y su entrada",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&amp=&MLKOB=1476882940808",
+    "cita_fecha": "Jaca. 7 de mayo y 25 de junio.",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "06-25",
+    "encontrada": true,
+    "texto": "Es Santa Orosia, una de las dos fiestas locales de Jaca en 2027, junto con el Primer Viernes de Mayo.",
+    "url": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&amp=&MLKOB=1476882940808",
+    "cita": "7 de mayo y 25 de junio. Primer Viernes de Mayo y Santa Orosia.",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&amp=&MLKOB=1476882940808",
+    "cita_fecha": "Jaca. 7 de mayo y 25 de junio.",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-calella": {
+  "municipio": "Calella",
+  "fiestas": [
+   {
+    "fecha": "06-16",
+    "encontrada": true,
+    "texto": "Es la Festa Major Petita, dedicada a los patronos de Calella, san Quirze y santa Julita. La tradición es celebrar en su capilla el llamado oficio de la Secretària.",
+    "url": "https://www.calella.cat/adreces-i-telefons/capella-de-sant-quirze-i-santa-julita",
+    "cita": "la Festa Major Petita de Calella, que se celebra el 16 de juny",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-23",
+    "encontrada": true,
+    "texto": "Es el día central de la Festa Major de la Minerva. Hay oficio solemne con procesión dentro del templo y, después, pasacalles de gigantes y cabezudos.",
+    "url": "https://patrimonicultural.diba.cat/element/festa-major-de-la-minerva",
+    "cita": "Els actes centrals de la festa són el dia 23 de setembre",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "madrid-madrid-capital": {
+  "municipio": "Madrid capital",
+  "fiestas": [
+   {
+    "fecha": "05-15",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Madrid: 15 de mayo y 9 de noviembre.",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "11-09",
+    "encontrada": true,
+    "texto": "Es la Fiesta de la Almudena, patrona de Madrid. Según la leyenda, Alfonso VI halló su figura en la muralla árabe en 1085. Hay misa, procesión y ofrenda floral.",
+    "url": "https://diario.madrid.es/blog/2026/11/05/fiesta-de-la-almudena-2026-programa-actos-actividades/",
+    "cita": "la Fiesta de la Almudena, que se conmemora cada 9 de noviembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Madrid: 15 de mayo y 9 de noviembre.",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "aragon-zaragoza": {
+  "municipio": "Zaragoza",
+  "fiestas": [
+   {
+    "fecha": "01-29",
+    "encontrada": true,
+    "texto": "Es San Valero, patrón de Zaragoza. Se reparte roscón en la plaza del Pilar y el Ayuntamiento abre sus puertas con visitas guiadas.",
+    "url": "https://www.zaragoza.es/sede/servicio/noticia/337851",
+    "cita": "San Valero, que se celebra cada 29 de enero",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "03-05",
+    "encontrada": true,
+    "texto": "Es la Cincomarzada, que recuerda la derrota de las tropas carlistas en la ciudad en 1838. Peñas, asociaciones y vecinos preparan calderetas y ranchos en un parque.",
+    "url": "https://www.zaragoza.es/sede/portal/usic/servicio/noticia/220396",
+    "cita": "la derrota de las tropas carlistas en Zaragoza, el 5 de marzo de 1838",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "extremadura-badajoz": {
+  "municipio": "Badajoz",
+  "fiestas": [
+   {
+    "fecha": "02-09",
+    "encontrada": true,
+    "texto": "Es Martes de Carnaval. Ese día se celebra el Entierro de la Sardina en San Roque.",
+    "url": "https://turismo.aytobadajoz.es/2026/02/09/carnaval-2026-del-13-al-22-de-febrero/",
+    "cita": "por ser Martes de Carnaval en Badajoz, acoge el tradicional Entierro de la Sardina",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es el día de San Juan. En 2026 el Ayuntamiento de Badajoz volvió a elegirlo como fiesta local, junto con el martes de Carnaval.",
+    "url": "https://www.aytobadajoz.es/es/ayto/noticias/noticia/58339/el-ayuntamiento-de-badajoz-establece-los-festivos-locales-en-2026/",
+    "cita": "Día 24 de junio, miércoles, día de San Juan",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "castilla-la-mancha-el-romeral": {
+  "municipio": "El Romeral",
+  "fiestas": [
+   {
+    "fecha": "05-15",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "08-14",
+    "encontrada": true,
+    "texto": "Cae en las fiestas de San Sebastián Mártir, del 13 al 16 de agosto. Hay novena, misa, procesión, donativo al santo, toros, verbena y desfile de carros.",
+    "url": "https://www.diputoledo.es/global/11/50/169/dir_municipios/R/45149",
+    "cita": "AGOSTO (13 al 16 de Agosto, con una duración de Cuatro días)",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-el-prat-de-llobregat": {
+  "municipio": "El Prat de Llobregat",
+  "fiestas": [
+   {
+    "fecha": "09-27",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "madrid-humanes-de-madrid": {
+  "municipio": "Humanes de Madrid",
+  "fiestas": [
+   {
+    "fecha": "08-09",
+    "encontrada": true,
+    "texto": "Cae en el lunes siguiente a Santo Domingo de Guzmán, patrón de Humanes, que en 2027 es domingo 8 de agosto. En 2018 hubo misa, procesión por las calles y refresco.",
+    "url": "https://ayto-humanesdemadrid.es/el-proximo-8-de-agosto-humanes-de-madrid-celebrara-su-patron-santo-domingo-de-guzman-2/",
+    "cita": "8 de agosto, el día de su patrón, Santo Domingo de Guzmán",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-20",
+    "encontrada": true,
+    "texto": "Es el lunes de las fiestas del Cristo de la Agonía, tras su día grande, el tercer domingo de septiembre. Lo llaman el Cristo «de los pobres» porque sus hermanos eran labradores.",
+    "url": "https://ayto-humanesdemadrid.es/wp-content/uploads/2024/08/FIESTAS-POPULARES-2024.pdf",
+    "cita": "el tercer domingo de septiembre dando culto a esta imagen",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "madrid-getafe": {
+  "municipio": "Getafe",
+  "fiestas": [
+   {
+    "fecha": "05-06",
+    "encontrada": true,
+    "texto": "Es el día de la Bajada de la Virgen de los Ángeles, patrona de Getafe: su imagen se lleva en procesión diez días antes del domingo de Pentecostés.",
+    "url": "https://getafe.es/comunicado-de-la-real-e-ilustre-congregacion-de-nuestra-senora-de-los-angeles-y-el-ayuntamiento-de-getafe/",
+    "cita": "Bajada de la Sagrada Imagen de Nuestra Señora de los Ángeles",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "05-17",
+    "encontrada": true,
+    "texto": "Es el Lunes de Pentecostés, dentro de las fiestas patronales de la Virgen de los Ángeles. Hay procesión y paseíllo de mayordomía, igual que el domingo.",
+    "url": "https://getafe.es/comunicado-de-la-real-e-ilustre-congregacion-de-nuestra-senora-de-los-angeles-y-el-ayuntamiento-de-getafe/",
+    "cita": "Procesiones de Domingo y Lunes de Pentecostés",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-amposta": {
+  "municipio": "Amposta",
+  "fiestas": [
+   {
+    "fecha": "12-07",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://amposta.cat/calendari-dels-festius-2027-2/",
+    "cita_fecha": "I festes locals d’Amposta: 17 de maig i 7 de desembre",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-sant-vicenc-dels-horts": {
+  "municipio": "Sant Vicenç dels Horts",
+  "fiestas": [
+   {
+    "fecha": "01-22",
+    "encontrada": true,
+    "texto": "Es la Festa Major d'Hivern, que en 2026 empezó el 22 de enero. Se celebra junto a la Mostra Comercial, Agrícola i Gastronòmica, con una muestra internacional de pastelería.",
+    "url": "https://svh.cat/actualitat/noticies/42a-mostra-comercial-agricola-i-gastronomica-festa-major-dhivern-de-sant-vicenc-dels-horts/",
+    "cita": "Del 22 al 25 de gener, hem celebrat la Festa Major d’Hivern",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-26",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major d'Estiu. En 2026 ese día hubo misa solemne con el Orfeó Vicentí, fiesta de la espuma y habaneras con ron quemado en la plaza de la Vila.",
+    "url": "https://svh.cat/wp-content/uploads/2026/07/32-1137.-PROGRAMA-Festa-Major-dEstiu_11_web.pdf",
+    "cita": "Dilluns 27 de juliol A les 11.30 h Missa solemne de Festa Major",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-lleida": {
+  "municipio": "Lleida",
+  "fiestas": [
+   {
+    "fecha": "05-11",
+    "encontrada": true,
+    "texto": "Es Sant Anastasi, día de la Festa Major de mayo de Lleida. El programa incluye la Batalla de Flors, el séquito del Marraco, el correfoc y un encuentro de gigantes.",
+    "url": "https://cultura.paeria.cat/ca/programes/festa-major-de-lleida",
+    "cita": "se celebra en honor a Sant Anastasi (11 de maig)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.paeria.cat/ca/ciutat/calendaris/calendari-laboral",
+    "cita_fecha": "11 de maig (Festa Major - Sant Anastasi)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-29",
+    "encontrada": true,
+    "texto": "Es Sant Miquel, considerado el segundo patrón de Lleida. Las Festes de la Tardor nacen del final de la cosecha y coinciden con la Fira Agrària de Sant Miquel.",
+    "url": "https://cultura.paeria.cat/ca/programes/festes-de-la-tardor",
+    "cita": "el segon patró de la ciutat, Sant Miquel (29 de setembre)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.paeria.cat/ca/ciutat/calendaris/calendari-laboral",
+    "cita_fecha": "29 de setembre (Festa Major - Sant Miquel)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "pais-vasco-bilbao": {
+  "municipio": "Bilbao",
+  "fiestas": [
+   {
+    "fecha": "07-31",
+    "encontrada": true,
+    "texto": "Es San Ignacio de Loyola, una fiesta que Bilbao comparte con todo el Territorio Histórico de Bizkaia. La otra fiesta local la tiene cada municipio por su cuenta.",
+    "url": "https://www.euskadi.eus/contenidos/informacion/5907/es_2296/Calendario-laboral-BIZKAIA-2026-cas.pdf",
+    "cita": "Territorio Histórico de Bizkaia, el 31 de Julio, Festividad de San Ignacio de Loyola",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "08-27",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "comunidad-valenciana-benetusser": {
+  "municipio": "Benetússer",
+  "fiestas": [
+   {
+    "fecha": "04-05",
+    "encontrada": true,
+    "texto": "Es la fiesta tradicional de San Vicente Ferrer. El pleno de Benetússer la aprobó por unanimidad como una de las dos fiestas locales de 2023, cuando cayó en 17 de abril.",
+    "url": "https://www.benetusser.es/noticia/aprobacion-pleno-del-calendario-laboral-2023",
+    "cita": "fiesta tradicional de San Vicente Ferrer, que se celebrará el día 17 de abril",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://manceltejo.divaladl.es/es/noticia/ver/diputacion-valencia-correccion-errores-aprobacion-calendario-fiestas-locales-retribuidas-y-no-recuperables-ambito-provincia-valencia-ano-2027/42463",
+    "cita_fecha": "BENETÚSSER: 5 de abril, San Vicente Ferrer; 21 de junio, Fiesta local.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "06-21",
+    "encontrada": true,
+    "texto": "Es el lunes festivo de las Festes Majors. En 2026 cayó en 22 de junio, con una gincana por el pueblo, tras el domingo de la enramà de la murta y la procesión del Corpus.",
+    "url": "https://www.benetusser.es/es/noticia/programacio-festes-majors-benetusser-2026",
+    "cita": "Dilluns 22 de juny > Festiu Local",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://manceltejo.divaladl.es/es/noticia/ver/diputacion-valencia-correccion-errores-aprobacion-calendario-fiestas-locales-retribuidas-y-no-recuperables-ambito-provincia-valencia-ano-2027/42463",
+    "cita_fecha": "BENETÚSSER: 5 de abril, San Vicente Ferrer; 21 de junio, Fiesta local.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "la-rioja-logrono": {
+  "municipio": "Logroño",
+  "fiestas": [
+   {
+    "fecha": "06-11",
+    "encontrada": true,
+    "texto": "Es San Bernabé, patrón de Logroño. Se reparte pez, pan y vino junto a las murallas del Revellín para recordar la victoria ante el asedio francés de 1521.",
+    "url": "https://logrono.es/-/el-dia-de-san-bernabe-se-celebra-con-el-reparto-del-pez-pan-y-vino-los-banderazos-y-un-concierto-de-organo-en-la-redonda",
+    "cita": "11 de junio, día del patrón de Logroño, San Bernabé",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-21",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "castilla-y-leon-bejar": {
+  "municipio": "Béjar",
+  "fiestas": [
+   {
+    "fecha": "09-07",
+    "encontrada": true,
+    "texto": "Cae en las Ferias y Fiestas de la Virgen del Castañar, patrona de Béjar, la víspera del día grande. Hay conciertos, verbenas y festejos taurinos desde finales de agosto.",
+    "url": "https://aytobejar.com/cultura-y-festejos/",
+    "cita": "Desde finales de agosto hasta el 8 de septiembre, día grande.",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es la romería de la Virgen del Castañar, patrona de Béjar. Tras la misa en la plaza de Los Tilos, la imagen sale en procesión y bendice la ciudad desde su mirador.",
+    "url": "https://www.aytobejar.com/de-interes/",
+    "cita": "tiene lugar, año tras año, el día 8 de septiembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-alcover": {
+  "municipio": "Alcover",
+  "fiestas": [
+   {
+    "fecha": "08-16",
+    "encontrada": true,
+    "texto": "Es Sant Roc. Alcover dedica el día a sus mayores con el Homenatge a la Vellesa, que en 2018 llegó a su 40.ª edición.",
+    "url": "https://www.alcover.cat/alcover-celebrara-el-16-dagost-el-40e-homenatge-a-la-vellesa-en-reconeixement-a-la-seva-gent-gran/",
+    "cita": "proper dijous 16 d’agost, coincidint amb la festivitat de Sant Roc",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "10-18",
+    "encontrada": true,
+    "texto": "Es el Dia del Cos, el lunes que cierra la Festa Major de Santa Úrsula y Sant Pròsper. El programa de 2026 incluía juegos en la plaza, cine familiar y un piromusical.",
+    "url": "https://www.alcover.cat/wp-content/uploads/2026/09/Programa_Festa_Major_2026_web.pdf",
+    "cita": "El Piromusical que tancarà la Festa Major d’Alcover 2026",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-sant-celoni": {
+  "municipio": "Sant Celoni",
+  "fiestas": [
+   {
+    "fecha": "09-06",
+    "encontrada": true,
+    "texto": "Es la Festa Major de septiembre de Sant Celoni. Su eje central es el Corremonts, una competición festiva entre las collas de MontSenys y MontNegres.",
+    "url": "https://santceloni.cat/35914",
+    "cita": "el Corremonts, serà l'eix central de la Festa Major",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://santceloni.cat/11624",
+    "cita_fecha": "6 de setembre i 8 de novembre",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "11-08",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://santceloni.cat/11624",
+    "cita_fecha": "6 de setembre i 8 de novembre",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-cardedeu": {
+  "municipio": "Cardedeu",
+  "fiestas": [
+   {
+    "fecha": "08-13",
+    "encontrada": true,
+    "texto": "Es la Festa Major de Cardedeu, que se celebra en torno al 15 de agosto. Antes, también en verano, hacen sus fiestas los distintos barrios del municipio.",
+    "url": "https://www.cardedeu.cat/el-municipi/1833-turisme/fires-i-festes",
+    "cita": "Festa Major, que se celebra al voltant del 15 d'agost",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-la-bisbal-d-emporda": {
+  "municipio": "La Bisbal d'Empordà",
+  "fiestas": [
+   {
+    "fecha": "08-16",
+    "encontrada": true,
+    "texto": "Es la Festa Major de la Bisbal d'Empordà. En 2026, el 16 de agosto hubo correfoc, con todo el casco antiguo cortado al tráfico desde las 8 h.",
+    "url": "https://labisbal.cat/noticia/afectacions-de-transit-i-estacionament-durant-la-festa-major-de-la-bisbal-demporda-2026/",
+    "cita": "Diumenge 16 d’agost – Correfoc: a partir de les 8 h quedarà tallat",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://labisbal.cat/municipi/calendari-de-festes-2/",
+    "cita_fecha": "2a festa local: 16 d’agost",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "madrid-torrejon-de-la-calzada": {
+  "municipio": "Torrejón de la Calzada",
+  "fiestas": [
+   {
+    "fecha": "01-20",
+    "encontrada": true,
+    "texto": "Es San Sebastián, patrón del pueblo y su fiesta más antigua, votada por los vecinos por la peste. Desde hace unos años se monta un mercado medieval junto a la Plaza de España.",
+    "url": "https://www.aytotorrejoncalzada.es/el-municipio/",
+    "cita": "El 20 de enero se celebra San Sebastián, el patrón del pueblo",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Torrejón de la Calzada: 20 de enero y 8 de septiembre",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es Nuestra Señora de la Natividad, uno de los días festivos propios de Torrejón de la Calzada, junto con San Sebastián y el Santísimo Cristo del Amparo.",
+    "url": "https://www.aytotorrejoncalzada.es/el-municipio/",
+    "cita": "El día 8 septiembre se celebra Nuestra Señora de la Natividad",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Torrejón de la Calzada: 20 de enero y 8 de septiembre",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-sant-fost-de-campsentelles": {
+  "municipio": "Sant Fost de Campsentelles",
+  "fiestas": [
+   {
+    "fecha": "07-26",
+    "encontrada": true,
+    "texto": "Es la Fiesta Mayor, que se celebra el último fin de semana de julio. El primer día hay un «sopar de cabàs» en la plaza de la Vila: cada uno lleva su cena.",
+    "url": "https://patrimonicultural.diba.cat/element/festa-major-48",
+    "cita": "La Festa Major de Sant Fost de Campsentelles se celebra el darrer cap de setmana",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.santfost.cat/ajuntament/informacio-oficial/calendaris/calendari-de-festius",
+    "cita_fecha": "26 de juliol de 2027 (Festa Major)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-28",
+    "encontrada": true,
+    "texto": "Es la Fiesta del Patrón, el día de San Fausto. En 1920 la Fiesta Mayor se pasó a finales de agosto porque coincidía con la vendimia.",
+    "url": "https://patrimonicultural.diba.cat/element/festa-major-48",
+    "cita": "Recordem que Sant Faust és el 28 de setembre",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.santfost.cat/ajuntament/informacio-oficial/calendaris/calendari-de-festius",
+    "cita_fecha": "28 de setembre de 2027 (Festa del Patró)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "castilla-la-mancha-valdeverdeja": {
+  "municipio": "Valdeverdeja",
+  "fiestas": [
+   {
+    "fecha": "02-03",
+    "encontrada": true,
+    "texto": "Es San Blas, patrón de Valdeverdeja, que se celebra el 3 de febrero.",
+    "url": "https://www.diputoledo.es/global/11/50/169/dir-municipios/V/45179",
+    "cita": "SAN BLAS Mes: FEBRERO (3 de Febrero) Patrono de Valdeverdeja",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "08-23",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "madrid-mostoles": {
+  "municipio": "Móstoles",
+  "fiestas": [
+   {
+    "fecha": "05-15",
+    "encontrada": true,
+    "texto": "Es San Isidro. En Móstoles se celebra en la Pradera de El Soto, con juegos infantiles, baile castizo y una merienda de chocolate con churros.",
+    "url": "https://www.mostoles.es/en/noticias/san-isidro-vive-mostoles-pradera-soto",
+    "cita": "disfrutar el viernes 15 de mayo, festividad de San Isidro, con animación musical",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Móstoles: 15 de mayo y 13 de septiembre.",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-13",
+    "encontrada": true,
+    "texto": "Es la fiesta de la patrona, Nuestra Señora de los Santos, que es el 12 y en 2027 cae en domingo. Ese día bajan la imagen del camarín a la carroza y sale en procesión.",
+    "url": "https://www.mostoles.es/en/noticias/mostoles-celebro-dia-grande-fiestas-patronales-declaradas-i",
+    "cita": "con el que procesiona Nuestra Señora de los Santos cada 12 de septiembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Móstoles: 15 de mayo y 13 de septiembre.",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-castellbisbal": {
+  "municipio": "Castellbisbal",
+  "fiestas": [
+   {
+    "fecha": "01-22",
+    "encontrada": true,
+    "texto": "Es San Vicente (Sant Vicenç), patrón de Castellbisbal. En torno a este día se celebra la fiesta mayor de invierno, que en 2026 incluyó teatro y una conferencia con música.",
+    "url": "https://www.castellbisbal.cat/ajuntament/actuacions/16232-festa-major-de-sant-vicenc.html",
+    "cita": "a l'entorn del 22 de gener, dia de Sant Vicenç, patró del municipi",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.castellbisbal.cat/guia-del-municipi/calendari-de-dies-festius",
+    "cita_fecha": "22 de gener, divendres (Sant Vicenç)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "08-20",
+    "encontrada": true,
+    "texto": "Es la Festa Major de l'Aigua i la Llum, la fiesta mayor de verano. Recuerda la llegada del agua y la luz a Castellbisbal el 20 de agosto de 1911.",
+    "url": "https://www.castellbisbal.cat/ajuntament/actuacions/16231-festa-major-de-laigua-i-la-llum.html",
+    "cita": "l'arribada de l'aigua i la llum el 20 d'agost de 1911",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.castellbisbal.cat/guia-del-municipi/calendari-de-dies-festius",
+    "cita_fecha": "20 d'agost, divendres (Festa Major de l'Aigua i la Llum)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-badalona": {
+  "municipio": "Badalona",
+  "fiestas": [
+   {
+    "fecha": "05-11",
+    "encontrada": true,
+    "texto": "Es Sant Anastasi, copatrón de Badalona. En torno a este día se celebran las Festes de Maig, que tienen en la Cremada del Dimoni uno de sus actos más emblemáticos.",
+    "url": "https://www.badalona.cat/ca/serveis-ajuntament/cultura/festes/festes-maig",
+    "cita": "al voltant del dia 11 de maig, Sant Anastasi, copatró de la ciutat",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.badalona.cat/ca/serveis-ajuntament/activitat-economica/comerc-1/actualitzacio-de-la-normativa-dhoraris-comercials/calendari-laboral-i-festes-locals",
+    "cita_fecha": "11 de maig (dimarts) Sant Anastasi",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-marbella": {
+  "municipio": "Marbella",
+  "fiestas": [
+   {
+    "fecha": "06-11",
+    "encontrada": true,
+    "texto": "Es el día de San Bernabé, patrón de Marbella. En sus fiestas hay una romería a la ermita del santo, en el Parque de Nagüeles, y feria de día por el centro.",
+    "url": "https://turismo.marbella.es/descubre/tradicion/feria-y-fiestas-san-bernabe.html",
+    "cita": "Fiestas en honor a San Bernabé (11 de junio), Patrón de la ciudad",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/eboja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "MARBELLA 11 DE JUNIO 19 DE OCTUBRE",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "10-19",
+    "encontrada": true,
+    "texto": "Es la fiesta del patrón de San Pedro Alcántara. Se celebra con feria de día por el centro y el Boulevard, y feria de noche en el recinto ferial.",
+    "url": "https://turismo.marbella.es/descubre/tradicion/feria-de-san-pedro-alcantara.html",
+    "cita": "Fiestas en honor al Patrón de San Pedro de Alcántara (19 de octubre)",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/eboja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "MARBELLA 11 DE JUNIO 19 DE OCTUBRE",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "castilla-la-mancha-daimiel": {
+  "municipio": "Daimiel",
+  "fiestas": [
+   {
+    "fecha": "09-01",
+    "encontrada": true,
+    "texto": "Es el Día de la Patrona, la Virgen de las Cruces. Hay función religiosa y, por la tarde, procesión desde la iglesia de Santa María la Mayor.",
+    "url": "https://www.daimiel.es/es/programa-feria-y-fiestas-2026",
+    "cita": "Martes 1 de septiembre (Día de la Patrona)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.daimiel.es/es/noticias/politica/el-pleno-aprueba-un-reconocimiento-extrajudicial-de-creditos-y-fija-las-fiestas-0",
+    "cita_fecha": "los días 1 y 3 de septiembre de 2027 como fiestas locales",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-03",
+    "encontrada": true,
+    "texto": "Cae en la Feria y Fiestas en honor a la Virgen de las Cruces, del 31 de agosto al 5 de septiembre. En esos días se celebra «Daimiel en Concierto» en el Auditorio Municipal.",
+    "url": "https://www.daimiel.es/es/turismo/fiestas",
+    "cita": "del 31 de agosto al 5 de septiembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.daimiel.es/es/noticias/politica/el-pleno-aprueba-un-reconocimiento-extrajudicial-de-creditos-y-fija-las-fiestas-0",
+    "cita_fecha": "los días 1 y 3 de septiembre de 2027 como fiestas locales",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "madrid-alcorcon": {
+  "municipio": "Alcorcón",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "extremadura-llerena": {
+  "municipio": "Llerena",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-24",
+    "encontrada": true,
+    "texto": "Es el viernes de la Feria de San Miguel. El segundo festivo local de Llerena depende cada año de las fechas de esta feria, que en 2025 fue del 24 al 28 de septiembre.",
+    "url": "https://llerena.org/la-feria-de-san-miguel-2025-es-del-24-al-28-de-septiembre/",
+    "cita": "está condicionado a la fecha de celebración de la Feria de San Miguel",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-tomares": {
+  "municipio": "Tomares",
+  "fiestas": [
+   {
+    "fecha": "05-27",
+    "encontrada": true,
+    "texto": "Es el Corpus Christi. La procesión sale el sábado siguiente de la Parroquia de Nuestra Señora de Belén, y los vecinos montan altares y engalanan sus balcones.",
+    "url": "https://www.tomares.es/vive-tomares/noticias/tomares-celebrara-el-corpus-christi-este-jueves-19-de-junio-con-fiesta-local-y",
+    "cita": "Tomares celebrará este jueves, 19 de junio, el Día del Corpus Christi",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-03",
+    "encontrada": true,
+    "texto": "Es el viernes de la Feria de Tomares, que empieza el miércoles con el encendido del alumbrado y la Cena del Pescaíto. Ese día hay concurso de arroces con degustación.",
+    "url": "https://www.tomares.es/vive-tomares/noticias/comienza-la-feria-de-tomares-2026",
+    "cita": "encenderá los fogones de la Feria este viernes 4 (día festivo en Tomares)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-vacarisses": {
+  "municipio": "Vacarisses",
+  "fiestas": [
+   {
+    "fecha": "03-25",
+    "encontrada": true,
+    "texto": "Cae en Jueves Santo. El pleno de Vacarisses ya eligió el jueves de Semana Santa como una de sus dos fiestas locales para 2022.",
+    "url": "https://www.vacarisses.cat/actualitat/noticies/lajuntament-fixa-les-dates-de-les-festes-majors-de-vacarisses.html",
+    "cita": "el dijous 14 d'abril, coincidint amb la Setmana Santa",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "05-28",
+    "encontrada": true,
+    "texto": "Es la fiesta de Sant Felip Neri, de la Festa Major Petita. El santo es el 26 de mayo, pero el pleno acordó pasar el festivo al viernes, salvo si cae en lunes.",
+    "url": "https://www.vacarisses.cat/actualitat/noticies/lajuntament-fixa-les-dates-de-les-festes-majors-de-vacarisses.html",
+    "cita": "el festiu local de Sant Felip Neri sigui sempre en divendres",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-matadepera": {
+  "municipio": "Matadepera",
+  "fiestas": [
+   {
+    "fecha": "01-25",
+    "encontrada": true,
+    "texto": "Es la fiesta local de enero, que coincide con las Fiestas de Sant Sebastià. Se mantiene aunque la otra fiesta local pase de la Fiesta Mayor al 1 de octubre.",
+    "url": "https://www.matadepera.cat/actualitat/noticies/l1-doctubre-sera-festa-local",
+    "cita": "la del gener, coincidint amb les Festes de Sant Sebastià",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "10-01",
+    "encontrada": true,
+    "texto": "Es la conmemoración del referéndum de autodeterminación de 2017. La aprobó el pleno y, si cae en día laborable, sustituye al lunes de la Fiesta Mayor.",
+    "url": "https://www.matadepera.cat/actualitat/noticies/l1-doctubre-sera-festa-local",
+    "cita": "festa local en commemoració del referèndum d’autodeterminació que va tenir lloc el 2017",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-santa-fe": {
+  "municipio": "Santa Fe",
+  "fiestas": [
+   {
+    "fecha": "04-16",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "11-25",
+    "encontrada": true,
+    "texto": "Es la Merendica, el día de Santa Catalina. Recuerda las Capitulaciones para la rendición de Granada, firmadas en 1491, y las panaderías hacen rosquillas de Santa Catalina.",
+    "url": "https://turismosantafe.es/fiestas-tradicionales/",
+    "cita": "Santa Catalina, la localidad celebra lo que las gentes denominan popularmente como LA MERENDICA",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-mataro": {
+  "municipio": "Mataró",
+  "fiestas": [
+   {
+    "fecha": "07-27",
+    "encontrada": true,
+    "texto": "Es el día de Santa Juliana y Santa Semproniana, patronas de Mataró, que dan nombre a la fiesta mayor, Les Santes. Entre sus actos están la Missa de Glòria y las Dormides de los gigantes.",
+    "url": "https://www.culturamataro.cat/ambits-1/festes-i-tradicions/calendari-festiu",
+    "cita": "El 27 de juliol és el dia de les santes patrones de la ciutat",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.mataro.cat/es/la-ciudad/festivos-locales",
+    "cita_fecha": "27 de julio Fiesta mayor de Les Santes Martes",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-olot": {
+  "municipio": "Olot",
+  "fiestas": [
+   {
+    "fecha": "09-07",
+    "encontrada": true,
+    "texto": "Es uno de los días centrales de las Festes del Tura, la fiesta mayor de Olot. En torno al 7 y 8 de septiembre salen a la calle los gigantes, los «nans» y los «cavallets».",
+    "url": "https://www.olot.cat/festes-del-tura",
+    "cita": "se celebren pels volts del 7 i 8 de setembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-terrassa": {
+  "municipio": "Terrassa",
+  "fiestas": [
+   {
+    "fecha": "03-25",
+    "encontrada": true,
+    "texto": "Es Jueves Santo, festivo local en Terrassa. El Ayuntamiento lo incluye entre los festivos de 2027 en que las tiendas pueden abrir.",
+    "url": "https://www.terrassa.cat/festius-obertura-autoritada",
+    "cita": "25 de març (Dijous Sant-festiu local)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.terrassa.cat/festius-obertura-autoritada",
+    "cita_fecha": "25 de març (Dijous Sant-festiu local)",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "07-05",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major, cuyo día central es el primer domingo después de San Pedro. Por la tarde, los niños de las colles hacen un pasacalles infantil.",
+    "url": "https://www.terrassa.cat/documents/12006/81183768/nous_protocols_festa_major_2026.pdf/fdd684c5-ab3b-4535-bcc1-96fbe6dce38d",
+    "cita": "a més del diumenge, només el dilluns és festiu",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.terrassa.cat/festius-obertura-autoritada",
+    "cita_fecha": "5 de juliol (Dilluns de Festa Major-festiu local)",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "andalucia-jerez-de-la-frontera": {
+  "municipio": "Jerez de la Frontera",
+  "fiestas": [
+   {
+    "fecha": "04-26",
+    "encontrada": true,
+    "texto": "Cae en la Feria del Caballo, que en 2027 va del 24 de abril al 1 de mayo. La Mesa del Turismo de Jerez acordó por unanimidad adelantarla a esas fechas.",
+    "url": "https://www.jerez.es/noticia-simple-portada/la-mesa-del-turismo-acuerda-por-unanimidad-que-la-feria-del-caballo-2027-se-celebre-del-24-de-abril-al-1-de-mayo-1",
+    "cita": "Feria del Caballo 2027 se celebre del 24 de abril al 1 de mayo",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/eboja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "JEREZ DE LA FRONTERA 26 DE ABRIL 24 DE SEPTIEMBRE",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-24",
+    "encontrada": true,
+    "texto": "Es el día de la Virgen de la Merced, patrona de Jerez. Su procesión recorre el centro sobre alfombras de sal hechas por hermandades y colectivos de la ciudad.",
+    "url": "https://www.jerez.es/webs-municipales/cultura-y-fiestas/detalle-noticias-cultura/procesion-de-la-patrona-de-jerez-la-virgen-de-la-merced",
+    "cita": "Como es habitual cada 24 de septiembre, día de la patrona de Jerez",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/eboja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "JEREZ DE LA FRONTERA 26 DE ABRIL 24 DE SEPTIEMBRE",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-tarrega": {
+  "municipio": "Tàrrega",
+  "fiestas": [
+   {
+    "fecha": "05-14",
+    "encontrada": true,
+    "texto": "Es la Festa Major de Maig, en honor de la Mare de Déu de l’Alba y las Santes Espines, patronas de Tàrrega. Hay Ball de l’Eixida, procesión, gigantes y correfocs.",
+    "url": "https://turisme.tarrega.cat/ca/p/festes/festa-major-de-maig-89-59",
+    "cita": "Al voltant del 14 de maig se celebren nombrosos actes tradicionals i folklòrics",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.tarrega.cat/noticies/sessio-ple-30-abril-2026",
+    "cita_fecha": "En el cas de Tàrrega recauran el divendres 14 de maig",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-10",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.tarrega.cat/noticies/sessio-ple-30-abril-2026",
+    "cita_fecha": "recauran el divendres 14 de maig i el divendres 10 de setembre",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "castilla-la-mancha-toledo": {
+  "municipio": "Toledo",
+  "fiestas": [
+   {
+    "fecha": "03-19",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-cambrils": {
+  "municipio": "Cambrils",
+  "fiestas": [
+   {
+    "fecha": "06-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es la Diada de la Mare de Déu del Camí, dentro de su fiesta mayor. Los marineros suben a pie desde el puerto hasta la ermita para ir a misa, como hacían antes los pescadores.",
+    "url": "https://www.cambrils.cat/ca/actualitat/notes-de-premsa-noticies/torna-el-foc-la-musica-i-la-tradicio-per-la-festa-major-de-la-mare-de-deu-del-cami-de-cambrils",
+    "cita": "El dilluns 8 de setembre, Diada de la Mare de Déu del Camí",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-esparreguera": {
+  "municipio": "Esparreguera",
+  "fiestas": [
+   {
+    "fecha": "02-12",
+    "encontrada": true,
+    "texto": "Es Santa Eulàlia, patrona de Esparreguera y Festa Major de invierno. Empieza con una tronada y el encendido de la hoguera de la santa.",
+    "url": "https://www.esparreguera.cat/cultura/cicle-festiu-i-cultural/festes-de-santa-eulalia-i-fira-passio/",
+    "cita": "se celebra el dia 12 de febrer en honor a Santa Eulàlia",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-12",
+    "encontrada": true,
+    "texto": "Cae en el lunes de la Festa Major de verano. En 2025, ese lunes hubo cercavila infantil, sardanas y el Ensierru infantil, acto final de la Llagastada.",
+    "url": "https://www.esparreguera.cat/agenda/festa-major-2025-dilluns-14-de-juliol/",
+    "cita": "Esparreguera celebra la seva Festa Major d'Estiu del 10 al 14 de juliol",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "extremadura-don-benito": {
+  "municipio": "Don Benito",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://doe.juntaex.es/pdfs/doe/2026/2070o/26062650.pdf",
+    "cita_fecha": "DON BENITO. 29 de marzo y 10 de septiembre.",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-10",
+    "encontrada": true,
+    "texto": "Es la Feria de Septiembre, en el Recinto Ferial la semana del día 8. En 1802 Carlos IV concedió el privilegio de celebrarla del 7 al 10 de septiembre.",
+    "url": "https://www.donbenito.es/project/feria/",
+    "cita": "celebrar una feria en los días 7, 8, 9 y 10 de septiembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://doe.juntaex.es/pdfs/doe/2026/2070o/26062650.pdf",
+    "cita_fecha": "DON BENITO. 29 de marzo y 10 de septiembre.",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "murcia-murcia-capital": {
+  "municipio": "Murcia capital",
+  "fiestas": [
+   {
+    "fecha": "03-30",
+    "encontrada": true,
+    "texto": "Es el Bando de la Huerta, el martes de Pascua. Por la mañana hay ofrenda floral a la Virgen de la Fuensanta y por la tarde un desfile de carrozas que reparte morcillas, habas y vino.",
+    "url": "https://www.turismoregiondemurcia.es/catalogos/OTMURCIA27166271folleto-bando-de-la-huerta-esp.pdf",
+    "cita": "el martes de Pascua, se celebra El Bando de la Huerta",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://web.murcia.es/noticia/los-festivos-locales-de-2027-seran-el-30-de-marzo-y-el-14-de-septiembre",
+    "cita_fecha": "festivos locales de 2027 serán el 30 de marzo y el 14 de septiembre",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-14",
+    "encontrada": true,
+    "texto": "Es la Romería de la Fuensanta, el martes tras el domingo siguiente al 8 de septiembre. Miles de fieles acompañan a la patrona, la «Morenica», desde la Catedral hasta su santuario.",
+    "url": "https://www.regmurcia.com/servlet/s.Sl?sit=c%2C369%2Ca%2C87%2Cm%2C1218&r=ReP-8081-DETALLE_REPORTAJESPADRE",
+    "cita": "martes siguiente tiene lugar la Romería de retorno de la Virgen de la Fuensanta",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://web.murcia.es/noticia/los-festivos-locales-de-2027-seran-el-30-de-marzo-y-el-14-de-septiembre",
+    "cita_fecha": "festivos locales de 2027 serán el 30 de marzo y el 14 de septiembre",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-sant-joan-de-les-abadesses": {
+  "municipio": "Sant Joan de les Abadesses",
+  "fiestas": [
+   {
+    "fecha": "09-13",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major, dedicada al Santíssim Misteri. Al anochecer, cuatro parejas bailan el Ball dels Pabordes en la Plaça Major con música de cobla en directo.",
+    "url": "https://santjoandelesabadesses.com/ca/descobreix-sant-joan/activitats-fires-i-festes",
+    "cita": "Plaça Major el diumenge a la tarda i el dilluns al vespre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-14",
+    "encontrada": true,
+    "texto": "Es el martes de la Festa Major, que se celebra el segundo domingo de septiembre en honor al Santíssim Misteri. Los actos empiezan el viernes y terminan este día.",
+    "url": "https://santjoandelesabadesses.com/ca/descobreix-sant-joan/activitats-fires-i-festes",
+    "cita": "els actes s'allarguen des del divendres fins al dimarts de la mateixa setmana",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "canarias-san-cristobal-de-la-laguna": {
+  "municipio": "San Cristóbal de La Laguna",
+  "fiestas": [
+   {
+    "fecha": "02-23",
+    "encontrada": true,
+    "texto": "Es el festivo del Martes de Carnaval, que en 2027 pasa del 9 al 23 de febrero. La Laguna lo cambió para coincidir con la fecha de Santa Cruz de Tenerife, centro del Carnaval en la isla.",
+    "url": "https://www.gobiernodecanarias.org/boc/2026/234/4068.html",
+    "cita": "para el día 23 de febrero de 2027, epicentro de la celebración tradicional",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.gobiernodecanarias.org/boc/2026/234/4068.html",
+    "cita_fecha": "23 de febrero: Martes de Carnaval.",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-14",
+    "encontrada": true,
+    "texto": "Es el día principal de las Fiestas del Santísimo Cristo de La Laguna. Por la mañana, una procesión cívico-militar lleva el Pendón Real del Ayuntamiento a la Catedral.",
+    "url": "https://turismo.aytolalaguna.es/fiestas-del-cristo/",
+    "cita": "Durante la mañana del 14 de septiembre se celebra la procesión cívico-militar",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.gobiernodecanarias.org/boc/2026/234/4068.html",
+    "cita_fecha": "14 de septiembre: Festividad del Santísimo Cristo de La Laguna",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "galicia-curtis": {
+  "municipio": "Curtis",
+  "fiestas": [
+   {
+    "fecha": "02-09",
+    "encontrada": true,
+    "texto": "Es el Martes de Carnaval, o Martes de Entroido. El Ayuntamiento ha organizado ese día un concurso de disfraces en Curtis y Teixeiro, con vales de compra como premio.",
+    "url": "https://curtis.gal/index.php/es/noticias/1219-el-concello-de-curtis-celebra-el-martes-de-entroido-con-un-concurso-de-disfraces",
+    "cita": "los mejores disfraces del concurso que organiza el Martes de Entroido",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_gl.html",
+    "cita_fecha": "Curtis: 9 de febreiro, Martes de Entroido",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día de la Virgen de los Remedios, Nosa Señora dos Remedios en gallego. Teixeiro, la capital del municipio, celebra su fiesta el 8 y el 9 de septiembre.",
+    "url": "https://www.curtis.gal/index.php/es/parroquias-n/santa-eulalia-de-curtis-n-es",
+    "cita": "Nosa Señora dos Remedios, en Teixeiro. 8 y 9 de septiembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.xunta.gal/dog/Publicados/2026/20261026/AnuncioG0767-161026-0001_gl.html",
+    "cita_fecha": "8 de setembro, día da Virxe dos Remedios",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-alella": {
+  "municipio": "Alella",
+  "fiestas": [
+   {
+    "fecha": "10-01",
+    "encontrada": true,
+    "texto": "Es el traslado de la fiesta de Sant Feliu, el 1 de agosto. En Alella, cuando ese día cae en domingo, como en 2027, el festivo local pasa al 1 de octubre.",
+    "url": "https://alella.cat/26559",
+    "cita": "dia de Sant Feliu i habitualment és la festa local cau en diumenge",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://alella.cat/2184",
+    "cita_fecha": "Divendres 1 d'octubre de 2027 (curs 2027-2028)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-sentmenat": {
+  "municipio": "Sentmenat",
+  "fiestas": [
+   {
+    "fecha": "09-06",
+    "encontrada": true,
+    "texto": "Es el lunes de la Fiesta Mayor de Sentmenat. El pleno también eligió ese lunes como fiesta local en 2019, junto con el día del patrón, Sant Menna.",
+    "url": "https://www.sentmenat.cat/actualitat/noticies/el-ple-aprova-les-festes-locals-de-sentmenat-del-2019.html",
+    "cita": "coincidint amb el dilluns de Festa Major 2019 i el dia del patró",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "11-11",
+    "encontrada": true,
+    "texto": "Es Sant Menna, patrón del pueblo y Fiesta Mayor de invierno. Hay repique de campanas, ofrenda floral, misa y un homenaje a los vecinos que se llaman Menna.",
+    "url": "https://patrimonifestiu.cultura.gencat.cat/Festa-de-Sant-Menna-Sentmenat-Festa-Major-d-hivern",
+    "cita": "comença la festa major d’hivern en commemoració del patró del poble, Sant Menna",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "comunidad-valenciana-elche": {
+  "municipio": "Elche",
+  "fiestas": [
+   {
+    "fecha": "04-05",
+    "encontrada": true,
+    "texto": "Es San Vicente Ferrer, patrón del barrio de Altabix, el lunes de la segunda semana de Pascua. El barrio lo celebra con concurso de paellas y lanzamiento de hueso de dátil.",
+    "url": "https://www.elche.es/barrios-elche/fiestas-barrios/",
+    "cita": "Vicente Ferrer, patrón del barrio, es el lunes de la segunda semana de Pascua",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "12-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "castilla-y-leon-burgos": {
+  "municipio": "Burgos",
+  "fiestas": [
+   {
+    "fecha": "06-04",
+    "encontrada": true,
+    "texto": "Es el Curpillos, el viernes siguiente al domingo del Corpus. Hay procesión con gigantones y danzantes junto al monasterio de las Huelgas y, después, fiesta con peñas en el parque del Parral.",
+    "url": "https://www.burgos.es/provincia/cultura/fiestas/fiestas-del-curpillos",
+    "cita": "Viernes siguiente al domingo en el que se celebre el Corpus Cristi",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.aytoburgos.es/-/aprobaci%C3%B3n-de-los-festivos-locales-de-la-ciudad-de-burgos-para-el-a%C3%B1o-2027.",
+    "cita_fecha": "fija el 4 de junio (Curpillos) y el 29 de junio",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "06-29",
+    "encontrada": true,
+    "texto": "Es el día de San Pedro y San Pablo. En el programa de 2026, la ofrenda de flores a Santa María la Mayor va de la calle San Lesmes a la plaza Rey San Fernando.",
+    "url": "https://www.aytoburgos.es/Asistentes/AsistenteFiestas.html",
+    "cita": "29 de junio (Día de San Pedro y San Pablo)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.aytoburgos.es/-/aprobaci%C3%B3n-de-los-festivos-locales-de-la-ciudad-de-burgos-para-el-a%C3%B1o-2027.",
+    "cita_fecha": "el 29 de junio (San Pedro y San Pablo) como festivos locales para 2027",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "extremadura-herrera-del-duque": {
+  "municipio": "Herrera del Duque",
+  "fiestas": [
+   {
+    "fecha": "01-18",
+    "encontrada": true,
+    "texto": "Es San Antón, patrón de Peloche: su día es el 17 de enero, que en 2027 cae en domingo. En la danza en su honor, los danzantes forman las letras del libro que lleva el santo.",
+    "url": "https://www.herreradelduque.com/fiestas/",
+    "cita": "El 17 de enero se celebra la fiesta de San Antón, patrón de Peloche",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "05-14",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "madrid-leganes": {
+  "municipio": "Leganés",
+  "fiestas": [
+   {
+    "fecha": "08-14",
+    "encontrada": true,
+    "texto": "Es el traslado de la Virgen de Butarque, patrona de Leganés, que sale de su ermita a las 21:07 con fuegos artificiales. La procesión solemne es al día siguiente.",
+    "url": "https://www.leganes.org/w/consulta-todo-el-programa-actualizado-de-las-fiestas-de-butarque-2026",
+    "cita": "El día 14 tendrá lugar el tradicional traslado de Nuestra Señora de Butarque",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "10-11",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "galicia-vigo": {
+  "municipio": "Vigo",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "08-16",
+    "encontrada": true,
+    "texto": "Es San Roque, con romería en el barrio del pazo que guarda su figura. Es costumbre comprar en cera la parte del cuerpo enferma y pedir al santo que la cure.",
+    "url": "https://www.turismodevigo.org/es/san-roque",
+    "cita": "En la fiesta de San Roque, cada 16 de agosto, el santo milagreiro",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "aragon-binefar": {
+  "municipio": "Binéfar",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": true,
+    "texto": "Es el Lunes de Pascua, día de la romería a la ermita de San Quílez. También se llama día de la Mona, por el dulce que padrinos y madrinas regalan a sus ahijados.",
+    "url": "https://www.xn--binfar-dva.es/semana-santa",
+    "cita": "festividad local en la que se celebra la Romería a la Ermita",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&amp=&MLKOB=1476882940808",
+    "cita_fecha": "Binéfar. 29 de marzo y 14 de septiembre. Lunes de Pascua",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-14",
+    "encontrada": true,
+    "texto": "Es el día del Santo Cristo de los Milagros, patrón de Binéfar, dentro de las Fiestas Mayores. El Ayuntamiento fijó el 14 de septiembre como fecha festiva en 1899.",
+    "url": "https://www.xn--binfar-dva.es/p%C3%B3rtico-cultural-y-fiestas-mayores1",
+    "cita": "patrón de la localidad, cuya festividad principal tiene lugar cada 14 de septiembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&amp=&MLKOB=1476882940808",
+    "cita_fecha": "Binéfar. 29 de marzo y 14 de septiembre. Lunes de Pascua",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "andalucia-benalmadena": {
+  "municipio": "Benalmádena",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es San Juan, patrón de Arroyo de la Miel. La imagen sale en procesión por las calles del centro y empieza la feria.",
+    "url": "https://www.benalmadena.es/noticias/N11721/BENALMDENA-CALIENTA-MOTORES-PARA-VIVIR-CON-GRAN-INTENSIDAD-Y-ALEGRA-LA-FERIA-EN-HONOR-A-SAN-JUAN-PATRN-DE-ARROYO-DE-LA-MIEL.html",
+    "cita": "24 de junio cuando las fiestas en honor a San Juan den",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-16",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Virgen del Carmen. En la procesión marítima de Benalmádena Costa, la Virgen se encuentra con la Chiquita.",
+    "url": "https://www.benalmadena.es/noticias/N12968/El-encuentro-entre-la-Virgen-del-Carmen-y-la-Chiquita-es-declarado-Fiesta-de-Singularidad-Turstica-Provincial-por-la-Diputacin-de-Mlaga.html",
+    "cita": "Este encuentro se realiza cada 16 de julio en la procesión marítima",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "madrid-alcala-de-henares": {
+  "municipio": "Alcalá de Henares",
+  "fiestas": [
+   {
+    "fecha": "08-06",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Alcalá de Henares: 6 de agosto y 9 de octubre",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "10-09",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF",
+    "cita_fecha": "Alcalá de Henares: 6 de agosto y 9 de octubre",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "aragon-valderrobres": {
+  "municipio": "Valderrobres",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&amp=&MLKOB=1476882940808",
+    "cita_fecha": "Valderrobres. 29 de marzo y 17 de mayo.",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "05-17",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.boa.aragon.es/cgi-bin/EBOA/BRSCGI?CMD=VEROBJ&amp=&MLKOB=1476882940808",
+    "cita_fecha": "Valderrobres. 29 de marzo y 17 de mayo.",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "comunidad-valenciana-castellon-de-la-plana": {
+  "municipio": "Castellón de la Plana",
+  "fiestas": [
+   {
+    "fecha": "03-01",
+    "encontrada": true,
+    "texto": "Es el lunes de las fiestas de la Magdalena, que recuerdan la fundación de la ciudad: la bajada al llano desde Castell Vell, el tercer domingo de Cuaresma de 1252.",
+    "url": "https://festescastello.es/en/fiestas-de-castello/magdalena/historia",
+    "cita": "The Magdalena parties narrate the founding fact of the city of Castelló",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "06-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "pais-vasco-vitoria-gasteiz": {
+  "municipio": "Vitoria-Gasteiz",
+  "fiestas": [
+   {
+    "fecha": "04-28",
+    "encontrada": true,
+    "texto": "Es San Prudencio, patrón de Álava. Se celebra con una romería popular en las campas de la Basílica de Armentia, donde se veneran las reliquias del santo.",
+    "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=en&uid=u3a27921f_126da61747f__7fe0",
+    "cita": "28 de abril, día de San Prudencio, se celebra la romería popular",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-05",
+    "encontrada": true,
+    "texto": "Es el día de la Virgen Blanca, patrona de Vitoria desde 1921. Las fiestas de la ciudad se hacían en septiembre y en 1884 pasaron a agosto en su honor.",
+    "url": "https://www.vitoria-gasteiz.org/wb021/was/contenidoAction.do?idioma=en&uid=u3a27921f_126da61747f__7fdd",
+    "cita": "the Virgen Blanca, whose festivity appeared on the liturgical calendar on 5 August",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "madrid-boadilla-del-monte": {
+  "municipio": "Boadilla del Monte",
+  "fiestas": [
+   {
+    "fecha": "05-17",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "10-04",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Virgen del Rosario, patrona de Boadilla del Monte. La jornada se dedica a actividades religiosas, lúdicas y culturales.",
+    "url": "https://www.ayuntamientoboadilladelmonte.org/boadilla-actualidad/noticias/los-festivos-locales-de-boadilla-del-monte-para-2026-seran-los-dias-1",
+    "cita": "5 de octubre, conmemorando la festividad de la Virgen del Rosario",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-alcoletge": {
+  "municipio": "Alcoletge",
+  "fiestas": [
+   {
+    "fecha": "05-07",
+    "encontrada": true,
+    "texto": "Cae en el viernes de la Festa Major de primavera, ligada al segundo domingo de mayo. Hay carreras escolares, sardanas y la fiesta de la cassola.",
+    "url": "https://www.alcoletge.cat/actualitat/noticies/festa-major-2024",
+    "cita": "el segon diumenge de maig Alcoletge celebra la seva Festa Major de primavera",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-17",
+    "encontrada": true,
+    "texto": "Cae en el viernes de la Festa Major de septiembre. En 2024 fue de viernes a domingo, del 13 al 15, con un concierto de Miki Núñez.",
+    "url": "https://www.alcoletge.cat/actualitat/festa-major-setembre-2024",
+    "cita": "Dies 13, 14 i 15 de setembre de 2024",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-elda": {
+  "municipio": "Elda",
+  "fiestas": [
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es la festividad de la Virgen de la Salud. Según la tradición, dos peregrinos hicieron llegar su imagen a Elda desde Cerdeña en una caja marcada «Para Elda».",
+    "url": "https://turismo.elda.es/fiestas/fiestas-mayores/",
+    "cita": "8 de septiembre, festividad de la Virgen de la Salud",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-09",
+    "encontrada": true,
+    "texto": "Es la fiesta del Cristo del Buen Suceso, uno de los dos días grandes de las Fiestas Mayores de Elda, con procesiones por las calles de la ciudad.",
+    "url": "https://turismo.elda.es/fiestas/fiestas-mayores/",
+    "cita": "el 9 de septiembre, del Cristo del Buen Suceso",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-l-arboc": {
+  "municipio": "L'Arboç",
+  "fiestas": [
+   {
+    "fecha": "01-11",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "08-23",
+    "encontrada": true,
+    "texto": "Cae en el lunes siguiente al cuarto domingo de agosto, día de la Festa Major en honor a sant Julià y los santos mártires. Se celebra ese domingo desde 1906.",
+    "url": "https://www.arbocenc.cat/uploads/DOC570protocol_festamajor.pdf",
+    "cita": "que té lloc el quart diumenge del mes d’agost",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-montmelo": {
+  "municipio": "Montmeló",
+  "fiestas": [
+   {
+    "fecha": "07-02",
+    "encontrada": true,
+    "texto": "Es la Festa Major de Montmeló, que en 2027 tiene su festivo el viernes 2 de julio. El Pleno municipal lo aprobó como fiesta local el 28 de julio de 2026.",
+    "url": "https://www.montmelo.cat/ajuntament/calendari-de-festes-de-montmelo.html",
+    "cita": "Divendres 2 juliol Festa Major",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.montmelo.cat/ajuntament/calendari-de-festes-de-montmelo.html",
+    "cita_fecha": "2 de juliol: Festes locals aprovades pel Ple del 28 de juliol de 2026",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-gelida": {
+  "municipio": "Gelida",
+  "fiestas": [
+   {
+    "fecha": "08-23",
+    "encontrada": true,
+    "texto": "Cae en el lunes de la Fiesta Mayor de Gelida, que se celebra el primer domingo después de San Roque: en 2027, el 22 de agosto.",
+    "url": "https://www.gelida.cat/el-municipi/fires-i-festes",
+    "cita": "el primer diumenge després de Sant Roc: Festa Major",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "12-13",
+    "encontrada": true,
+    "texto": "Es la fiesta de Santa Lucía. Ese día se reparte la escudella y se monta la Feria de Santa Lucía, con productos artesanos.",
+    "url": "https://www.gelida.cat/el-municipi/fires-i-festes",
+    "cita": "Festa de Santa Llúcia, repartiment de l'escudella i Fira de Santa Llúcia",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-el-masnou": {
+  "municipio": "El Masnou",
+  "fiestas": [
+   {
+    "fecha": "06-29",
+    "encontrada": true,
+    "texto": "Es San Pedro, día de la Fiesta Mayor de El Masnou. Hay despertada con petardos por el municipio y misa solemne en la iglesia de Sant Pere, donde se cantan los gozos del santo.",
+    "url": "https://www.elmasnou.cat/media/repository/noticies/noticies_2026/juny_2026/Festa_Major_2026_Programa_ma_WEB.pdf",
+    "cita": "cantaran amb els feligresos els Goigs de Sant Pere",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.elmasnou.cat/informacio-oficial/calendari-laboral",
+    "cita_fecha": "Dimarts 29 de juny del 2027 (Sant Pere)",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-arcos-de-la-frontera": {
+  "municipio": "Arcos de la Frontera",
+  "fiestas": [
+   {
+    "fecha": "08-05",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Virgen de las Nieves, patrona de Arcos. La imagen sale en procesión por las calles y la velada suele tener cante flamenco.",
+    "url": "https://arcosdelafrontera.es/fiestas/",
+    "cita": "Se celebra en honor de la Patrona de Arcos el día 5 de Agosto",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-29",
+    "encontrada": true,
+    "texto": "Cae en la Feria de San Miguel, en honor del patrón de la ciudad. Según la Junta de Andalucía, se celebra del 25 al 29 de septiembre.",
+    "url": "https://www.juntadeandalucia.es/cultura/agendaculturaldeandalucia/evento/feria-de-san-miguel-de-arcos-de-la-frontera",
+    "cita": "del año en Arcos. Se celebra del 25 al 29 de septiembre",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-llinars-del-valles": {
+  "municipio": "Llinars del Vallès",
+  "fiestas": [
+   {
+    "fecha": "09-06",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día de la patrona, dentro de la Festa Major. En 2025 se fijó para ese día el veredicto de la fiesta, en la plaza de la Iglesia.",
+    "url": "https://www.llinarsdelvalles.cat/actualitat/noticies/desvetllat-el-cartell-i-els-primers-detalls-de-la-programacio-de-la-festa-major.html",
+    "cita": "en referència al dia 8 de setembre, dia de la patrona",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-tiana": {
+  "municipio": "Tiana",
+  "fiestas": [
+   {
+    "fecha": "09-16",
+    "encontrada": true,
+    "texto": "Es Sant Cebrià, patrón de Tiana, motivo de su Festa Major. Se abre con el pregón y el Toc d'Inici, en el que se presenta el Capgròs del año.",
+    "url": "https://tiana.cat/cultura/festa-major/",
+    "cita": "El 16 de setembre és Sant Cebrià, patró de Tiana",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-roses": {
+  "municipio": "Roses",
+  "fiestas": [
+   {
+    "fecha": "02-05",
+    "encontrada": true,
+    "texto": "Es el viernes de Carnaval, que en 2027 va del 4 al 8 de febrero. Por la noche sale el primero de los tres desfiles, con las comparsas disfrazadas y sus carrozas.",
+    "url": "https://visit.roses.cat/ca/quan-vens/hivern-Lydkj/carnaval.html",
+    "cita": "A les tres desfilades (divendres nit, dissabte tarda i diumenge migdia)",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "02-08",
+    "encontrada": true,
+    "texto": "Es el lunes de Carnaval, último día de la fiesta en Roses. Hay arroz popular, entierro de la sardina y fuegos artificiales para despedirla.",
+    "url": "https://visit.roses.cat/ca/quan-vens/hivern-Lydkj/carnaval.html",
+    "cita": "dilluns fem l’arrossada popular, plorem a l’enterrament de la sardina",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "madrid-fuenlabrada": {
+  "municipio": "Fuenlabrada",
+  "fiestas": [
+   {
+    "fecha": "03-09",
+    "encontrada": true,
+    "texto": "Es Santa Juana o Día de la Tortilla. Los vecinos salen al campo a comer tortilla con pan de libreta, por tradición en el paraje de Valdeserrano.",
+    "url": "https://www.ayto-fuenlabrada.es/web/portal/w/fin-de-semana-de-santa-juana-1",
+    "cita": "la fiesta tendrá lugar como todos los años el 9 de marzo, día de Santa",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.ayto-fuenlabrada.es/web/portal/w/el-9-de-marzo-y-el-14-de-septiembre-seran-fiestas-locales-en-2027-1-10-2026",
+    "cita_fecha": "El 9 de marzo y el 14 de septiembre serán fiestas locales en 2027",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-14",
+    "encontrada": true,
+    "texto": "Es el día del Cristo de la Misericordia, dentro de las fiestas patronales de Fuenlabrada. Se celebra una procesión en su honor.",
+    "url": "https://www.ayto-fuenlabrada.es/web/portal/w/fiestas-de-fuenlabrada-30082024",
+    "cita": "se celebrará la Procesión en Honor al Cristo de la Misericordia",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.ayto-fuenlabrada.es/web/portal/w/el-9-de-marzo-y-el-14-de-septiembre-seran-fiestas-locales-en-2027-1-10-2026",
+    "cita_fecha": "fiesta en Fuenlabrada el 14 de septiembre (Cristo de la Misericordia)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-ulldecona": {
+  "municipio": "Ulldecona",
+  "fiestas": [
+   {
+    "fecha": "10-18",
+    "encontrada": true,
+    "texto": "Es San Lucas (Sant Lluc). Alrededor de ese día, Ulldecona dedica un fin de semana a su feria, con puestos de artesanos, degustaciones de aceite y talleres de cocina.",
+    "url": "https://turismeulldecona.cat/es/experiencias/fiestas/",
+    "cita": "Cada año, alrededor del 18 de octubre, festividad de San Lucas, Ulldecona acoge",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no aparece"
+   }
+  ]
+ },
+ "galicia-redondela": {
+  "municipio": "Redondela",
+  "fiestas": [
+   {
+    "fecha": "04-05",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "05-27",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-balaguer": {
+  "municipio": "Balaguer",
+  "fiestas": [
+   {
+    "fecha": "07-12",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "11-09",
+    "encontrada": true,
+    "texto": "Cae en la Festa Major del Sant Crist, la fiesta mayor de noviembre. Hay ofrenda floral, correfoc, sardanas, bailes de gigantes y un piromusical.",
+    "url": "https://agenda.cultura.gencat.cat/ca/activitat.html/2026102000026/festa-major-de-balaguer",
+    "cita": "la Festa Major del Sant Crist del 5 al 9 de novembre",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-llica-d-amunt": {
+  "municipio": "Lliçà d'Amunt",
+  "fiestas": [
+   {
+    "fecha": "01-07",
+    "encontrada": true,
+    "texto": "Es la fiesta de Sant Julià, patrón de Lliçà d'Amunt. Se celebra con un «aplec» (encuentro festivo) en la iglesia de Sant Julià.",
+    "url": "https://www.llicamunt.cat/el-municipi/llica-damunt/festes-fires-i-activitats/6342-festa-de-sant-julia.html",
+    "cita": "El dia del Patró del municipi, 7 de gener, és el primer festiu",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-10",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-santa-maria-de-palautordera": {
+  "municipio": "Santa Maria de Palautordera",
+  "fiestas": [
+   {
+    "fecha": "01-25",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major de Sant Proget, la de invierno, que se hace el fin de semana más próximo al 25 de enero. Los vecinos cocinan platos típicos en la Mostra de Cuina Casolana.",
+    "url": "https://www.smpalautordera.cat/continguts/festa-major-de-sant-proget.html",
+    "cita": "Cap de setmana més proper al dia 25 gener",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "10-11",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major de l'Aplec del Remei, que se celebra en octubre. En 2025, ese lunes acabó con un castillo de fuegos con música en el parque Pau Casals.",
+    "url": "https://www.smpalautordera.cat/actualitat/noticies/festa-major-aplec-del-remei-2025.html",
+    "cita": "el dilluns de Festa Major culminarà amb el gran castell de focs",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "castilla-y-leon-valladolid": {
+  "municipio": "Valladolid",
+  "fiestas": [
+   {
+    "fecha": "05-13",
+    "encontrada": true,
+    "texto": "Es San Pedro Regalado, patrón de Valladolid. Ese día hay misa solemne, ofrenda floral y procesión.",
+    "url": "https://admin.info.valladolid.es/sites/default/files/2026-04/2602VB011%20VALLADOLID%20SAN%20PEDRO%20REGALADO%202026_v07_260427_185816_0.pdf",
+    "cita": "en honor al patrón, que tendrán lugar el 13 de mayo con",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://bop.sede.diputaciondevalladolid.es/boletines/2026/octubre/23/BOPVA-A-2026-03085.pdf",
+    "cita_fecha": "VALLADOLID 13 de mayo 8 de septiembre",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es la Virgen de San Lorenzo, patrona de Valladolid desde 1812. De madrugada, varios voluntarios hacen una alfombra artística en la Plaza Mayor.",
+    "url": "https://www.info.valladolid.es/blog/virgen-san-lorenzo/",
+    "cita": "Valladolid reconoce de forma oficial su patronato el 8 de septiembre de 1812",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://bop.sede.diputaciondevalladolid.es/boletines/2026/octubre/23/BOPVA-A-2026-03085.pdf",
+    "cita_fecha": "VALLADOLID 13 de mayo 8 de septiembre",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "la-rioja-rincon-de-soto": {
+  "municipio": "Rincón de Soto",
+  "fiestas": [
+   {
+    "fecha": "03-19",
+    "encontrada": true,
+    "texto": "Es San José. Rincón de Soto ya tuvo el 19 de marzo como fiesta local en 1999, junto con San Miguel Arcángel.",
+    "url": "https://web.larioja.org/bor-portada/boranuncio?n=574701-1-HTML-184738-X",
+    "cita": "Rincón de Soto: 19 de marzo (San José)",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-29",
+    "encontrada": true,
+    "texto": "Es San Miguel Arcángel. Rincón de Soto ya tuvo el 29 de septiembre como fiesta local en 1999, junto con San José.",
+    "url": "https://web.larioja.org/bor-portada/boranuncio?n=574701-1-HTML-184738-X",
+    "cita": "Rincón de Soto: 19 de marzo (San José) y 29 de septiembre (San Miguel",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-mollerussa": {
+  "municipio": "Mollerussa",
+  "fiestas": [
+   {
+    "fecha": "03-19",
+    "encontrada": true,
+    "texto": "Es San José, día de la Fira de Sant Josep. En 1885 la feria de principios de marzo se trasladó al día 19 para que coincidiera con la fiesta del santo.",
+    "url": "https://www.mollerussa.cat/municipi/passejant-per-mollerussa/patrimoni-intangible/",
+    "cita": "el dia 19 coincidint amb la festivitat de Sant Josep",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "05-21",
+    "encontrada": true,
+    "texto": "Cae en la Festa Major de mayo, que se celebra la tercera semana del mes. El pleno la toma como referencia, por tradición, para fijar uno de los festivos locales.",
+    "url": "http://media.seu-e.cat/acteca/2513700000/2015/767640cf-dcb8-4201-8d66-f99200b7ebe8/Aj.%20Mollerussa%20Ple%20A_06%20(29%20de%20juliol%202015).pdf",
+    "cita": "La Festa Major del mes de maig, celebrada la tercera setmana del mes",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "andalucia-san-roque": {
+  "municipio": "San Roque",
+  "fiestas": [
+   {
+    "fecha": "05-21",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "07-16",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "comunidad-valenciana-almussafes": {
+  "municipio": "Almussafes",
+  "fiestas": [
+   {
+    "fecha": "07-13",
+    "encontrada": true,
+    "texto": "Es la fiesta de San Bartolomé, patrón de Almussafes. Se celebra con una misa y una procesión por el pueblo, en la que en 2017 participaron por primera vez los Clavarios y las Clavariesas.",
+    "url": "https://almussafes.net/els-almussafenys-mostren-el-seu-fervor-per-la-santissima-creu-i-sant-bertomeu/",
+    "cita": "la localitat va dedicar el dia 13 al patró, Sant Bertomeu",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://carlet.divaladl.es/va/noticia/ver/festes-laborals-caracter-local-any-2027-corresponents-municipis-tres-provincies-comunitat-valenciana/42611",
+    "cita_fecha": "ALMUSSAFES: 13 de juliol, Sant Bartomeu; 16 de juliol, la Santíssima Creu",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "07-16",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Santísima Cruz, patrona de Almussafes. Hay misa solemne y una procesión nocturna con la cofradía, las comisiones falleras y los niños que han hecho la primera comunión.",
+    "url": "https://almussafes.net/els-almussafenys-mostren-el-seu-fervor-per-la-santissima-creu-i-sant-bertomeu/",
+    "cita": "el 16 a la patrona, la Santíssima Creu",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://carlet.divaladl.es/va/noticia/ver/festes-laborals-caracter-local-any-2027-corresponents-municipis-tres-provincies-comunitat-valenciana/42611",
+    "cita_fecha": "ALMUSSAFES: 13 de juliol, Sant Bartomeu; 16 de juliol, la Santíssima Creu",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "extremadura-plasencia": {
+  "municipio": "Plasencia",
+  "fiestas": [
+   {
+    "fecha": "06-10",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "06-11",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "canarias-puerto-del-rosario": {
+  "municipio": "Puerto del Rosario",
+  "fiestas": [
+   {
+    "fecha": "02-16",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "10-07",
+    "encontrada": true,
+    "texto": "Es el día de Nuestra Señora del Rosario. En 2023 hubo diana floreada con la Banda de Agaete a las cinco de la madrugada y, a mediodía, función religiosa y procesión con la Virgen.",
+    "url": "https://www.puertodelrosario.org/ultimo-e-intenso-fin-de-semana-en-puerto-del-rosario-con-motivo-de-sus-fiestas-patronales/",
+    "cita": "El sábado 7 de octubre, día de Nuestra Señora del Rosario",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "comunidad-valenciana-utiel": {
+  "municipio": "Utiel",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es el Día de San Juan. Hay concursos de enramás, hechas con productos agrícolas naturales, y de tortas magras; los premios se dan en un almuerzo popular.",
+    "url": "https://www.utiel.es/es/aviso/bases-concursos-enramas-tortas-magras-fiestas-san-juan-utiel-2026",
+    "cita": "a las 10 horas el día 24 de junio, Día de San Juan",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Cae en la Feria y Fiestas de la Virgen del Remedio, patrona de Utiel. Ese día se baja el Pendón de la Ciudad desde el balcón del Ayuntamiento.",
+    "url": "https://www.utiel.es/es/pagina/festejos",
+    "cita": "8 de septiembre : Bajada del Pendón de la Ciudad desde el balcón del Ayuntamiento.",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "madrid-tres-cantos": {
+  "municipio": "Tres Cantos",
+  "fiestas": [
+   {
+    "fecha": "03-22",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es San Juan, patrón de Tres Cantos. En el programa de 2026, ese día hubo misa solemne en la parroquia de San Pablo VI y concierto de la Banda Sinfónica.",
+    "url": "https://web.trescantos.es/contenido/fondo-documental/2026_junio.pdf",
+    "cita": "Misa Solemne en honor al patrón San Juan",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "asturias-oviedo": {
+  "municipio": "Oviedo",
+  "fiestas": [
+   {
+    "fecha": "05-18",
+    "encontrada": true,
+    "texto": "Es el Martes de Campo, o Día del Bollo, el martes de Pentecostés. Grupos de familiares y amigos comen de pícnic en las zonas verdes y la Sociedad Protectora de la Balesquida reparte el bollo.",
+    "url": "https://www.visitoviedo.info/descubre-oviedo/fiestas-y-tradiciones/martes-de-campo",
+    "cita": "el Martes de Campo (en la liturgia, Martes de Pentecostés) se celebra",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-21",
+    "encontrada": true,
+    "texto": "Es San Mateo, día grande de las fiestas de Oviedo. La gente come el bollo preñao en los parques y en la misa de la Catedral se muestra el Santo Sudario.",
+    "url": "https://www.visitoviedo.info/descubre-oviedo/fiestas-y-tradiciones/sanmateo",
+    "cita": "El Día grande es el propio 21, festividad de San Mateo",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "andalucia-alhaurin-el-grande": {
+  "municipio": "Alhaurín el Grande",
+  "fiestas": [
+   {
+    "fecha": "05-03",
+    "encontrada": true,
+    "texto": "Es el Día de la Cruz, fiesta de la Cofradía de la Santa Vera Cruz, «Los Verdes». Hay procesiones y bandas de música, y los hermanos adornan sus balcones con cruces y paños verdes.",
+    "url": "https://alhaurinelgrande.es/cultura/cultura-y-fiestas/agenda-anual/",
+    "cita": "Día de la Cruz. Se celebra entre el 1 y el 3 de mayo",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "ALHAURÍN EL GRANDE 03 DE MAYO 28 DE MAYO",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "05-28",
+    "encontrada": true,
+    "texto": "Cae en la Feria de Mayo, que dura cinco días. En 2026 fue del 27 al 31 de mayo, con conciertos, casetas y feria de día.",
+    "url": "https://alhaurinelgrande.es/alhaurin-el-grande-se-prepara-para-vivir-una-feria-de-mayo-2026-mas-amplia-participativa-y-llena-de-ambiente/",
+    "cita": "El municipio celebrará del 27 al 31 de mayo cinco días de fiesta",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.juntadeandalucia.es/boja/2026/210/BOJA26-210-00021-14189-01_00345419.pdf",
+    "cita_fecha": "ALHAURÍN EL GRANDE 03 DE MAYO 28 DE MAYO",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-arenys-de-mar": {
+  "municipio": "Arenys de Mar",
+  "fiestas": [
+   {
+    "fecha": "07-09",
+    "encontrada": true,
+    "texto": "Es Sant Zenon, la Fiesta Mayor de Arenys de Mar. Hay oficio en honor al santo, salidas de gigantes en pasacalles y un castillo de fuegos artificiales en la playa.",
+    "url": "https://arenysdemar.cat/document.php?id=23169",
+    "cita": "La Festa Major és per Sant Zenon, el 9 de juliol",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-16",
+    "encontrada": true,
+    "texto": "Es Sant Roc. Macips, macipes y captadoras rocían a la gente con agua de colonia para mantener el voto de villa hecho al santo contra la peste.",
+    "url": "https://arenysdemar.cat/document.php?id=23169",
+    "cita": "Les celebracions de Sant Roc, el 16 d'agost, destaquen per la sortida dels macips",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-pego": {
+  "municipio": "Pego",
+  "fiestas": [
+   {
+    "fecha": "02-09",
+    "encontrada": true,
+    "texto": "Es el Día de la Crosta, víspera del Miércoles de Ceniza. Amigos y familias van a la playa o a la montaña a comer arroz al horno con crosta, cubierto de huevo batido.",
+    "url": "https://www.pegoilesvalls.es/es/fiestas",
+    "cita": "Se celebra el martes después de Carnaval, víspera del miércoles de Ceniza",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "06-30",
+    "encontrada": true,
+    "texto": "Es la fiesta patronal del Santísimo Ecce-Homo. Por la tarde, una procesión lleva la imagen desde la parroquia de la Asunción hasta su capilla.",
+    "url": "https://www.pegoilesvalls.es/es/fiestas",
+    "cita": "fiestas patronales en honor al Santísimo Ecce-Homo",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-cervello": {
+  "municipio": "Cervelló",
+  "fiestas": [
+   {
+    "fecha": "08-03",
+    "encontrada": true,
+    "texto": "Es la Festa Major de Cervelló, que recuerda el hallazgo del cuerpo de San Esteban. En 2022 se mostró ese día por primera vez el ciervo, figura del bestiario local, con su música y su baile.",
+    "url": "https://patrimonicultural.diba.cat/index.php/element/el-cervol-de-cervello",
+    "cita": "Aquesta festa rememora la miraculosa troballa del cos de Sant Esteve",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.cervello.cat/coneix-cervello/el-municipi/calendari-dies-festius",
+    "cita_fecha": "com a festes locals del municipi per a l'any 2027, el dilluns 17 de maig i",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-trebujena": {
+  "municipio": "Trebujena",
+  "fiestas": [
+   {
+    "fecha": "04-21",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-17",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-igualada": {
+  "municipio": "Igualada",
+  "fiestas": [
+   {
+    "fecha": "03-30",
+    "encontrada": true,
+    "texto": "Es el Sant Crist d'Igualada, fiesta local que se celebra al día siguiente del lunes de Pascua; en 2026 fue el 7 de abril.",
+    "url": "https://www.igualada.cat/ca/la-ciutat/calendari-dies-festius",
+    "cita": "7 d'abril (St Crist d'Igualada)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-30",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-almacelles": {
+  "municipio": "Almacelles",
+  "fiestas": [
+   {
+    "fecha": "03-02",
+    "encontrada": true,
+    "texto": "Es la Fiesta del Agua, que recuerda la llegada del agua del canal de Aragón y Cataluña el 2 de marzo de 1910. Hay misa mayor y ofrenda de frutos de la tierra.",
+    "url": "https://patrimonifestiu.cultura.gencat.cat/Festes-i-elements-festius-catalogats-o-declarats/Altres-festes/Festa-de-l-Aigua-d-Almacelles",
+    "cita": "El dia central de la festa és el dos de març",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-24",
+    "encontrada": true,
+    "texto": "Es el día de la patrona, dentro de las Fiestas de la Mercè. Se celebra con una misa mayor cantada, ofrenda de flores y coca bendecida para los asistentes.",
+    "url": "https://www.almacelles.cat/actualitat/noticies/almacelles-uneix-en-un-sol-recinte-les-dues-penyes-del-poble-per-les-festes-de-la-merce",
+    "cita": "El dia de la patrona, dissabte, dia 24 de setembre, s’oficiarà una missa major",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-santa-eugenia-de-berga": {
+  "municipio": "Santa Eugènia de Berga",
+  "fiestas": [
+   {
+    "fecha": "09-06",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major, que cierra las fiestas del pueblo. En 2023 hubo chocolatada, hinchables y espuma para los niños, campeonato de truc y petanca y baile en el Casal d’Avis.",
+    "url": "https://www.santaeugenia.cat/actualitat/noticies/arriba-la-festa-major--.html",
+    "cita": "Tancarem la Festa Major el dilluns, amb activitats per la mainada",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.santaeugenia.cat/",
+    "cita_fecha": "Berga 2027; 17 de Maig (Segona Pasqua) i 6 de Setembre",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "castilla-y-leon-salamanca": {
+  "municipio": "Salamanca",
+  "fiestas": [
+   {
+    "fecha": "06-12",
+    "encontrada": true,
+    "texto": "Es San Juan de Sahagún, patrón de Salamanca. La ciudad lo celebra con fuegos artificiales, un festival folclórico, música y deporte.",
+    "url": "https://salamanca.es/en/what-to-do/fiestas-y-tradiciones",
+    "cita": "in honor of its patron, San Juan de Sahagún. It includes fireworks",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-navas": {
+  "municipio": "Navàs",
+  "fiestas": [
+   {
+    "fecha": "08-23",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "08-24",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-tremp": {
+  "municipio": "Tremp",
+  "fiestas": [
+   {
+    "fecha": "05-14",
+    "encontrada": true,
+    "texto": "Es el día de San Bonifacio (Sant Bonifaci), patrón de Tremp. Se celebra con una misa solemne, sardanas, una actividad infantil y un baile popular.",
+    "url": "https://www.ajuntamentdetremp.cat/visita-tremp/festes-i-tradicions/sant-bonifaci",
+    "cita": "El 14 de maig és el dia de Sant Bonifaci, patró de Tremp",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es la fiesta de la Mare de Déu de Valldeflors, dentro de la Festa Major. Ese día la Cremablat, la bestia de los diablos Lo Peirot, hace una ofrenda floral a la Virgen.",
+    "url": "https://www.ajuntamentdetremp.cat/visita-tremp/festes-i-tradicions/festa-major-de-tremp",
+    "cita": "8 de setembre, festivitat de la Verge Mare de Déu de Valldeflors",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "baleares-deia": {
+  "municipio": "Deià",
+  "fiestas": [
+   {
+    "fecha": "01-20",
+    "encontrada": true,
+    "texto": "Es San Sebastián, copatrón de Deià. En 2025 se celebró el mismo día 20 con una hoguera («fogueró») y baile en el anfiteatro.",
+    "url": "https://ajdeia.net/en/node/1998",
+    "cita": "A desset és sant Antoni i a vint sant Sebastià",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.caib.es/sites/calendarilaboral/es/aao_2027/",
+    "cita_fecha": "20 de enero: San Sebastián",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es San Juan Bautista, patrón de Deià. En 2022 hubo oficio solemne en su honor el día 24 y noche de habaneras la víspera.",
+    "url": "https://ajdeia.net/en/node/1510",
+    "cita": "Ofici Solemne en honor del nostre patró Sant Joan baptista. 24 06 2022",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.caib.es/sites/calendarilaboral/es/aao_2027/",
+    "cita_fecha": "24 de junio: San Juan",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-martorell": {
+  "municipio": "Martorell",
+  "fiestas": [
+   {
+    "fecha": "04-26",
+    "encontrada": true,
+    "texto": "Es el lunes de la Fira de Primavera. En 2026 la feria acabó en lunes, el 27 de abril, con un piromusical en el Parc Central de La Sínia.",
+    "url": "https://martorelldigital.cat/del-17-al-27-dabril-esclata-la-fira-de-primavera-als-carrers-de-martorell/",
+    "cita": "La Fira de Primavera se celebrarà a Martorell del 17 al 27 d’abril",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-16",
+    "encontrada": true,
+    "texto": "Es el día siguiente al central de la Festa Major, el 15 de agosto. En 2016, el 16 actuó el Esbart Fontcoberta en El Progrés y hubo una feria de cerveza artesana.",
+    "url": "http://www.martorell.cat/ca/pag785/festa-major-de-martorell-2016.htm",
+    "cita": "Dimarts 16 d’agost, festa local a Martorell, servirà per viure la jornada més relaxadament",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-oliva": {
+  "municipio": "Oliva",
+  "fiestas": [
+   {
+    "fecha": "07-16",
+    "encontrada": true,
+    "texto": "Es el viernes de Moros y Cristianos, que se celebran la tercera semana de julio. Al atardecer desfilan los cristianos y por la noche hay orquesta en la playa, a la espera del desembarco moro.",
+    "url": "https://www.oliva.es/es/pagina/fiestas-y-tradiciones",
+    "cita": "El viernes al atardecer desfilan los cristianos en una entrada cargada de luces",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "05-03",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "castilla-la-mancha-albacete": {
+  "municipio": "Albacete",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://bop.dipualba.es/servicesajax/descargararchivopaginaBOP/300008",
+    "cita_fecha": "24 junio y 8 septiembre",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://bop.dipualba.es/servicesajax/descargararchivopaginaBOP/300008",
+    "cita_fecha": "24 junio y 8 septiembre",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "comunidad-valenciana-carlet": {
+  "municipio": "Carlet",
+  "fiestas": [
+   {
+    "fecha": "07-23",
+    "encontrada": true,
+    "texto": "Es la festividad de Sant Bernat, día de los patronos Bernat, María y Gracia. Una romería lleva sus reliquias a la ermita y por la tarde regresan en procesión.",
+    "url": "https://www.carlet.es/es/pagina/festividad-sant-bernat",
+    "cita": "Carlet rinde tributo, el día 23 de julio, a los Santos Patronos",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://carlet.divaladl.es/va/noticia/ver/festes-laborals-caracter-local-any-2027-corresponents-municipis-tres-provincies-comunitat-valenciana/42611",
+    "cita_fecha": "CARLET: 23 de juliol, Sant Bernat; 10 de setembre, Santa Maria de Carlet",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-10",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://carlet.divaladl.es/va/noticia/ver/festes-laborals-caracter-local-any-2027-corresponents-municipis-tres-provincies-comunitat-valenciana/42611",
+    "cita_fecha": "CARLET: 23 de juliol, Sant Bernat; 10 de setembre, Santa Maria de Carlet",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-vila-seca": {
+  "municipio": "Vila-seca",
+  "fiestas": [
+   {
+    "fecha": "01-18",
+    "encontrada": true,
+    "texto": "Es el lunes siguiente a Sant Antoni Abat, patrón de Vila-seca, que en 2027 cae en domingo. Su Festa Major d’Hivern incluye el Cós de Sant Antoni, con carreras de caballos al galope.",
+    "url": "https://vila-seca.cat/ca/coneix-vila-seca/cultura-i-festes-a-vila-seca/calendari-festiu",
+    "cita": "del 17 de gener, en honor a Sant Antoni Abat, patró de Vila-seca",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://vila-seca.cat/ca/actualitat-ajuntament/noticies-actualitat/ple-municipal-noticies/lajuntament-aprova-el-calendari-de-festes-locals-per-a-lany-2027",
+    "cita_fecha": "festes locals seran els dies 18 de gener (dilluns) i el dimarts 3 d’agost",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "08-03",
+    "encontrada": true,
+    "texto": "Es la Invenció del Cos de Sant Esteve, dentro de la Festa Major d’Estiu. En 2025 hubo misa mayor, Ball de Sant Esteve, correfoc del Ball de Diables y fuegos artificiales.",
+    "url": "https://vila-seca.cat/ca/actualitat-ajuntament/noticies-actualitat/cultura/fme",
+    "cita": "3 d’agost, dia que es commemora la Invenció del Cos de Sant Esteve",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://vila-seca.cat/ca/actualitat-ajuntament/noticies-actualitat/ple-municipal-noticies/lajuntament-aprova-el-calendari-de-festes-locals-per-a-lany-2027",
+    "cita_fecha": "festes locals seran els dies 18 de gener (dilluns) i el dimarts 3 d’agost",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-sabadell": {
+  "municipio": "Sabadell",
+  "fiestas": [
+   {
+    "fecha": "05-10",
+    "encontrada": true,
+    "texto": "Es el Aplec de la Salut, el lunes siguiente al segundo domingo de mayo. Viene de una procesión a la Virgen de la Salud que el Consell de la Vila acordó en 1697.",
+    "url": "https://www.sabadell.cat/ca/destaquem-cultura/139272-l-aplec-de-la-salut",
+    "cita": "L'aplec es celebra el dilluns que segueix al segon diumenge",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-06",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "baleares-sant-antoni-de-portmany": {
+  "municipio": "Sant Antoni de Portmany",
+  "fiestas": [
+   {
+    "fecha": "08-05",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.caib.es/sites/calendarilaboral/ca/2027/",
+    "cita_fecha": "5 d'agost: Santa Maria de les Neus",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "08-24",
+    "encontrada": true,
+    "texto": "Es Sant Bartomeu, fiesta patronal de Sant Antoni. Hay misa solemne, procesión por las calles, ball pagès y un castillo de fuegos artificiales.",
+    "url": "https://visit.santantoni.net/fiestas-de-sant-bartomeu-la-gran-festividad-de-verano/",
+    "cita": "Sant Bartomeu en un lugar cuya festividad patronal tiene lugar el 24 de agosto",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.caib.es/sites/calendarilaboral/ca/2027/",
+    "cita_fecha": "24 d'agost: Sant Bartomeu 5 d'agost: Santa Maria de les Neus",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "galicia-santa-comba": {
+  "municipio": "Santa Comba",
+  "fiestas": [
+   {
+    "fecha": "06-24",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "06-29",
+    "encontrada": true,
+    "texto": "Es el día de San Pedro, patrón local de Santa Comba. El pleno municipal ya lo eligió como festivo local para 2012, junto con San José.",
+    "url": "https://www.santacomba.es/s6-concello/c41-informacion/pleno-ordinario-de-xullo.html",
+    "cita": "29 de xuño, día de San Pedro, patrón local",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-palamos": {
+  "municipio": "Palamós",
+  "fiestas": [
+   {
+    "fecha": "06-23",
+    "encontrada": true,
+    "texto": "Es la víspera de Sant Joan, patrón de la villa, dentro de la Festa Major de Palamós. Ese día llega la Flama del Canigó, se lee el pregón y hay baile de verbena.",
+    "url": "https://agenda.cultura.gencat.cat/ca/activitat.html/20260610011/festa-major-de-palamos",
+    "cita": "Amb motiu de la festivitat de Sant Joan, patró de la vila",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "06-25",
+    "encontrada": true,
+    "texto": "Cae en la Festa Major de Palamós, al día siguiente de Sant Joan. En el programa de 2024, ese día hubo sardanas en el paseo del Mar y una cena popular con baile.",
+    "url": "http://cont01.palamos.cat/documents/448_1726485126.pdf",
+    "cita": "Dimarts, 25 de juny BALLADA DE SARDANES Amb la COBLA MEDITERRÀNIA",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "cataluna-santa-coloma-de-farners": {
+  "municipio": "Santa Coloma de Farners",
+  "fiestas": [
+   {
+    "fecha": "03-30",
+    "encontrada": true,
+    "texto": "Es la Festa del Cor, que se celebra cada martes de Pascua. La gente se reúne en la explanada que hay delante de la ermita de Farners.",
+    "url": "https://www.turismescf.cat/baixades/rutadelromanic.pdf",
+    "cita": "hi tenen lloc dues trobades anuals: la Festa del Cor cada dimarts de Pasqua",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "09-24",
+    "encontrada": true,
+    "texto": "Es la Festa Major, que recuerda el día en que murió san Dalmau Moner, dominico nacido en la localidad. Hay gigantes, cabezudos, sardanas y conciertos en las barracas.",
+    "url": "https://www.culturascf.cat/ca/festa-major.html",
+    "cita": "Es celebra per honrar el dia en què va morir el colomenc",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-l-hospitalet-de-llobregat": {
+  "municipio": "L'Hospitalet de Llobregat",
+  "fiestas": [
+   {
+    "fecha": "09-24",
+    "encontrada": true,
+    "texto": "Es la Mare de Déu de la Mercè, la Virgen de la Merced. El pleno de L'Hospitalet la fijó como fiesta local de 2027 en la sesión del 29 de julio de 2026.",
+    "url": "https://seuelectronica.l-h.cat/185914_1.aspx?id=1",
+    "cita": "24 de setembre (Mare de Déu de la Mercè)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://seuelectronica.l-h.cat/185914_1.aspx?id=1",
+    "cita_fecha": "24 de setembre (Mare de Déu de la Mercè)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "murcia-cartagena": {
+  "municipio": "Cartagena",
+  "fiestas": [
+   {
+    "fecha": "01-07",
+    "encontrada": true,
+    "texto": "Es el festivo que sustituye al Viernes de Dolores, porque en 2027 este coincide con San José, fiesta regional. Alarga el final de las vacaciones navideñas.",
+    "url": "https://educacion.cartagena.es/detalle_noticias.asp?id=88231&pagina=1",
+    "cita": "que también será festividad local en sustitución del Viernes de Dolores",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://educacion.cartagena.es/detalle_noticias.asp?id=88231&pagina=1",
+    "cita_fecha": "7 de enero, que también será festividad local en sustitución del Viernes de Dolores",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-24",
+    "encontrada": true,
+    "texto": "Es el viernes de las Fiestas de Carthagineses y Romanos. En 2026, ese festivo local hubo puertas abiertas en los museos de Puerto de Culturas y en el del Teatro Romano.",
+    "url": "https://www.cartagena.es/detalle_noticias.asp?id=89672",
+    "cita": "puertas abiertas en Puerto de Culturas y Teatro Romano por Carthagineses y Romanos",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no aparece"
+   }
+  ]
+ },
+ "galicia-cee": {
+  "municipio": "Cee",
+  "fiestas": [
+   {
+    "fecha": "06-16",
+    "encontrada": true,
+    "texto": "Es el primer día de las Fiestas de San Adrián en Toba, una de las parroquias de Cee. Se celebran el 16 y el 17 de junio.",
+    "url": "https://cee.gal/gl/cee/turismo/festas/",
+    "cita": "Festas de San Adrián: 16 e 17 de xuño",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-16",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "castilla-y-leon-penaranda-de-bracamonte": {
+  "municipio": "Peñaranda de Bracamonte",
+  "fiestas": [
+   {
+    "fecha": "02-10",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "galicia-a-coruna": {
+  "municipio": "A Coruña",
+  "fiestas": [
+   {
+    "fecha": "02-09",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "06-24",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-rubi": {
+  "municipio": "Rubí",
+  "fiestas": [
+   {
+    "fecha": "06-28",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "06-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "canarias-ingenio": {
+  "municipio": "Ingenio",
+  "fiestas": [
+   {
+    "fecha": "02-02",
+    "encontrada": true,
+    "texto": "Es el día principal de las fiestas de Nuestra Señora de la Candelaria, patrona de Ingenio. Hay misa solemne, procesión, feria de ganado y mercado artesanal.",
+    "url": "https://ingenio.es/la-villa-de-ingenio-celebra-el-dia-grande-de-las-fiestas-de-la-candelaria/",
+    "cita": "día principal de las fiestas patronales en honor a Nuestra Señora de La Candelaria",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.gobiernodecanarias.org/boc/2026/168/3035.html",
+    "cita_fecha": "2 de febrero: Festividad de Nuestra Señora de la Candelaria.",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "06-29",
+    "encontrada": true,
+    "texto": "Es la festividad de San Pedro y San Pablo. En el programa de 2026 hubo fuegos artificiales a medianoche, feria de ganado, misa solemne y procesión hasta la plaza de la Candelaria.",
+    "url": "https://ingenio.es/wp-content/uploads/2026/05/San-Pedro-web.pdf",
+    "cita": "Lunes 29 de junio. Festividad de San Pedro y San Pablo.",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.gobiernodecanarias.org/boc/2026/168/3035.html",
+    "cita_fecha": "29 de junio: Festividad del Apóstol San Pedro.",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-aspe": {
+  "municipio": "Aspe",
+  "fiestas": [
+   {
+    "fecha": "02-04",
+    "encontrada": true,
+    "texto": "Cae en el último jueves antes de la Cuaresma. En la Jira, grupos de amigos cantan en la Plaza Mayor, vestidos según su canción, y después comen arroz y conejo y torrijas.",
+    "url": "https://aspe.es/aspe-se-llena-musica-colorido-alegria-la-celebracion-la-jira-fiesta-declarada-interes-turistico-provincial/",
+    "cita": "se reúnen el Último Jueves antes del comienzo de la Cuaresma cristiana",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-05",
+    "encontrada": true,
+    "texto": "Es el día de la Virgen de las Nieves, patrona que Aspe comparte con Hondón de las Nieves. En los años impares, como 2027, la fiesta la celebra Hondón, pedanía de Aspe hasta 1839.",
+    "url": "https://aspe.es/fiestas-aspe/",
+    "cita": "el día 5 de agosto, festividad de la Virgen de las Nieves",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "galicia-mugardos": {
+  "municipio": "Mugardos",
+  "fiestas": [
+   {
+    "fecha": "01-07",
+    "encontrada": true,
+    "texto": "Es San Julián. El Ayuntamiento de Mugardos ya fijó el 7 de enero como festivo local en 2023, junto con el Voto de Chanteiro.",
+    "url": "https://mugardos.gal/es/san-julian-y-el-voto-de-chanteiro-seran-los-festivos-locales-de-mugardos-en-2023/",
+    "cita": "sábado 7 de enero y el martes 30 de mayo, San Julián",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "05-18",
+    "encontrada": true,
+    "texto": "Cae en martes de Pentecostés. Recuerda la ofrenda de seis libras de cera a la Virgen de Chanteiro por el fin de la peste de 1404, a la que seguía una romería.",
+    "url": "https://concellodeares.gal/es/ares-mitologico/",
+    "cita": "el día del Voto de Chanteiro, es fiesta local en Ares y Mugardos",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-almenar": {
+  "municipio": "Almenar",
+  "fiestas": [
+   {
+    "fecha": "01-20",
+    "encontrada": true,
+    "texto": "Es la Festa Major d'Hivern, en honor a Sant Sebastià, patrón de Almenar. Se hace una procesión desde la iglesia de Santa Maria hasta la ermita del santo.",
+    "url": "https://almenar.cat/municipi/festes-i-fires/festa-major-dhivern-sant-sebastia",
+    "cita": "Aquesta festa s'organitza en honor al nostra patró, Sant Sebastià",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-20",
+    "encontrada": true,
+    "texto": "Cae en el lunes de la Fira de Setembre, que va de jueves a lunes en torno al domingo que cae entre el 17 y el 23 de septiembre.",
+    "url": "https://almenar.cat/municipi/festes-i-fires",
+    "cita": "El diumenge que va del 17 al 23 de setembre (del dijous al dilluns)",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-huelva": {
+  "municipio": "Huelva",
+  "fiestas": [
+   {
+    "fecha": "08-03",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "andalucia-dos-hermanas": {
+  "municipio": "Dos Hermanas",
+  "fiestas": [
+   {
+    "fecha": "04-29",
+    "encontrada": true,
+    "texto": "Es el jueves de la Feria de Dos Hermanas, que en 2027 se celebra desde ese día hasta el domingo 2 de mayo.",
+    "url": "https://www.doshermanas.es/export/sites/ayto-dos-hermanas/Ayuntamiento/.galleries/DOCUMENTOS-Actas/2026/ACTA-07-PLENO-29-05-2026.pdf",
+    "cita": "Jueves 29 de abril.- Feria de Dos Hermanas",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.doshermanas.es/export/sites/ayto-dos-hermanas/Ayuntamiento/.galleries/DOCUMENTOS-Actas/2026/ACTA-07-PLENO-29-05-2026.pdf",
+    "cita_fecha": "Jueves 29 de abril.- Feria de Dos Hermanas",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "07-26",
+    "encontrada": true,
+    "texto": "Es la festividad de Santa Ana, patrona de Dos Hermanas. Por tradición, su procesión recorre ese día las principales calles del centro.",
+    "url": "https://www.doshermanas.es/noticias/notas-de-prensa/VELA-DE-SANTA-ANA-PROGRAMACION-DE-FIESTAS-PARA-LOS-DIAS-25-Y-26-DE-JULIO-EN-LA-PLAZA-DEL-ARENAL/",
+    "cita": "festividad de Santa Ana, Patrona de Dos Hermanas, el próximo viernes, 26 de julio",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.doshermanas.es/export/sites/ayto-dos-hermanas/Ayuntamiento/.galleries/DOCUMENTOS-Actas/2026/ACTA-07-PLENO-29-05-2026.pdf",
+    "cita_fecha": "Lunes 26 de julio.- Festividad de Santa Ana, Patrona de Dos Hermanas.",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "comunidad-valenciana-alcoy": {
+  "municipio": "Alcoy",
+  "fiestas": [
+   {
+    "fecha": "04-24",
+    "encontrada": true,
+    "texto": "Es el día de la Entrada, con el que empiezan las Fiestas de Moros y Cristianos de Alcoy. En 2027 cae en sábado, la víspera de la festividad de San Jorge.",
+    "url": "https://www.alcoi.org/es/portal/noticias2026/noticia_0323.html",
+    "cita": "organizando la Entrada el sábado 24 de abril",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.alcoi.org/es/portal/noticias2026/noticia_0323.html",
+    "cita_fecha": "fijando como días festivos el sábado 24 y el lunes 26 de abril",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "04-26",
+    "encontrada": true,
+    "texto": "Es el día del Alardo, con el que acaban las Fiestas de Moros y Cristianos de Alcoy. En 2027 cae en lunes, tras la Entrada del sábado y San Jorge el domingo.",
+    "url": "https://www.alcoi.org/es/portal/noticias2026/noticia_0323.html",
+    "cita": "el día del Alardo el lunes 26, jornada que será también festivo local",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.alcoi.org/es/portal/noticias2026/noticia_0323.html",
+    "cita_fecha": "fijando como días festivos el sábado 24 y el lunes 26 de abril",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "asturias-gijon": {
+  "municipio": "Gijón",
+  "fiestas": [
+   {
+    "fecha": "02-09",
+    "encontrada": true,
+    "texto": "Es el martes de Antroxu, nombre en asturiano del Carnaval. Ese día se hace el entierro de la sardina, después del desfile del lunes por las calles de la ciudad.",
+    "url": "https://www.gijon.es/es/turismo/antroxu",
+    "cita": "por supuesto, el entierro de la sardina el martes",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no aparece"
+   },
+   {
+    "fecha": "06-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "murcia-los-alcazares": {
+  "municipio": "Los Alcázares",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "10-13",
+    "encontrada": true,
+    "texto": "Es el Día de la Autonomía Municipal de Los Alcázares. Se celebra con el acto institucional del Premio Alkazar, al día siguiente del Gran Día del Caldero.",
+    "url": "https://losalcazares.es/los-alcazares-presenta-un-octubre-repleto-de-actividades-para-celebrar-sus-43-anos-de-autonomia-municipal/",
+    "cita": "el 13 de octubre, Día de la Autonomía Municipal, con el acto institucional",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "canarias-santa-cruz-de-tenerife": {
+  "municipio": "Santa Cruz de Tenerife",
+  "fiestas": [
+   {
+    "fecha": "02-23",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "05-03",
+    "encontrada": true,
+    "texto": "Es el Día de la Cruz, que conmemora la fundación de la ciudad. Los vecinos adornan cruces con flores y frutas y las exhiben en las ramblas.",
+    "url": "https://www.webtenerife.com/agenda/2026/05/dia-de-la-cruz/",
+    "cita": "día grande de las fiestas de mayo y conmemora la fundación de la ciudad",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-l-alcora": {
+  "municipio": "L'Alcora",
+  "fiestas": [
+   {
+    "fecha": "03-30",
+    "encontrada": true,
+    "texto": "Es el Día de la Dobla, el Martes de Pascua. Se sube a Sant Cristòfol a pasar el día en los pinares y se reparten a trozos los rollos que sobraron de la víspera.",
+    "url": "https://lalcora.es/en/turisme/festes-i-tradicions/dia-de-la-dobla/",
+    "cita": "El Dia de la Dobla se celebra el Dimarts de Pasqua.",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "04-05",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "comunidad-valenciana-l-eliana": {
+  "municipio": "L'Eliana",
+  "fiestas": [
+   {
+    "fecha": "03-18",
+    "encontrada": true,
+    "texto": "Cae en plenas Fallas, la víspera de San José. Por la tarde se hace la ofrenda de flores a la Virgen del Carmen, patrona de l'Eliana.",
+    "url": "https://www.leliana.es/es/pagina/fallas-leliana",
+    "cita": "El día 18 durante la tarde se realiza la tradicional ofrenda de flores",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-16",
+    "encontrada": true,
+    "texto": "Es la Virgen del Carmen, patrona de l'Eliana y día de la Fiesta Mayor. Hay misa mayor con entrega de escapularios a los clavarios y procesión general por la noche.",
+    "url": "https://www.leliana.es/va/evento/festes-majors-leliana-2025",
+    "cita": "Missa Major a la patrona de l’Eliana, la Mare de Déu del Carme",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-cubelles": {
+  "municipio": "Cubelles",
+  "fiestas": [
+   {
+    "fecha": "07-30",
+    "encontrada": true,
+    "texto": "Es la Festa Major Petita, el día de Sant Abdó y Sant Senén, copatronos de Cubelles. Se recuperó en 1983 e incluye encuentros de gigantes, habaneras y correfocs.",
+    "url": "https://patrimonicultural.diba.cat/element/festa-major-petita-1",
+    "cita": "el dia 30 quan es celebra amb més intensitat, el dia de Sant Abdó",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-16",
+    "encontrada": true,
+    "texto": "Cae en la Festa Major de Cubelles, al día siguiente del oficio del 15 de agosto. En 2012, el día 16 hubo sardanas en el paseo Marítimo y animación infantil en la plaza del Mar.",
+    "url": "https://www.cubelles.cat/informacio-i-actualitat/noticies/arriba-la-festa-major-de-cubelles.html",
+    "cita": "un programa d'actes per la Festa Major que s'allarga fins el 16 d'agost",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-riba-roja-de-turia": {
+  "municipio": "Riba-roja de Túria",
+  "fiestas": [
+   {
+    "fecha": "04-05",
+    "encontrada": true,
+    "texto": "Es San Vicente Ferrer, el segundo lunes de Pascua, con volteo de campanas y misa mayor en la parroquia. [Nota: texto leído en el buscador; no se pudo abrir la página]",
+    "url": "https://www.ribarojadeturiaturismo.com/rt/web_php/index.php?contenido=esdev&idEsdev=242",
+    "cita": "segundo lunes de Pascua, la Comunitat Valencia celebra la festividad de San Vicente Ferrer",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://manceltejo.divaladl.es/es/noticia/ver/diputacion-valencia-correccion-errores-aprobacion-calendario-fiestas-locales-retribuidas-y-no-recuperables-ambito-provincia-valencia-ano-2027/42463",
+    "cita_fecha": "RIBA-ROJA DE TÚRIA: 5 de abril, San Vicente Ferrer",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-14",
+    "encontrada": true,
+    "texto": "Es la fiesta del Santísimo Cristo de los Afligidos, que culmina con su procesión tras una semana de actos. [Nota: texto leído en el buscador; no se pudo abrir la página]",
+    "url": "http://www.ribarroja.es/areas_municipales/fiestas/fiestas_de_interes/contenidos/7163919/6396852",
+    "cita": "el día 14, con la Procesión en honor del Santísimo Cristo de los Afligidos",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://manceltejo.divaladl.es/es/noticia/ver/diputacion-valencia-correccion-errores-aprobacion-calendario-fiestas-locales-retribuidas-y-no-recuperables-ambito-provincia-valencia-ano-2027/42463",
+    "cita_fecha": "14 de septiembre, Santísimo Cristo de los Afligidos",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-deltebre": {
+  "municipio": "Deltebre",
+  "fiestas": [
+   {
+    "fecha": "08-16",
+    "encontrada": true,
+    "texto": "Es San Roque (Sant Roc), patrón al que Deltebre honra en sus fiestas mayores. Hay ofrenda con los gigantes Roc y Assumpció, misa en la iglesia de Sant Miquel y procesión.",
+    "url": "https://deltebre.cat/wordpress/wp-content/uploads/2024/07/Programa-Festes-Majors-Deltebre-2024_enlinia.pdf",
+    "cita": "Solemne Missa en honor al Patró Sant Roc",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://deltebre.cat/festes-locals/",
+    "cita_fecha": "Les festes locals de Deltebre de l’any 2027 són els dies",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-sant-cugat-del-valles": {
+  "municipio": "Sant Cugat del Vallès",
+  "fiestas": [
+   {
+    "fecha": "03-03",
+    "encontrada": true,
+    "texto": "Es Sant Medir. Ese día se celebra el Aplec de Sant Medir, con punto de encuentro en la ermita del santo, un campesino que, según la tradición, cultivaba habas en su huerto.",
+    "url": "https://santcugat.cat/directori/ermita-de-sant-medir6",
+    "cita": "l'Aplec de Sant Medir, que se celebra el dia 3 de març",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://santcugat.cat/avis/festes-locals-2026",
+    "cita_fecha": "dimecres 3 de març (Sant Medir) i dimarts 29 de juny (Sant Pere)",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "06-29",
+    "encontrada": true,
+    "texto": "Es Sant Pere, día de la Festa Major. Un cortejo sale de la plaza de la Vila hacia la misa mayor y después se baila el «Paga-li, Joan», o baile del abanico y del ramo.",
+    "url": "https://patrimonicultural.diba.cat/element/festa-major-de-sant-cugat",
+    "cita": "se celebra amb motiu de la festivitat de Sant Pere (29 de juny)",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://santcugat.cat/avis/festes-locals-2026",
+    "cita_fecha": "dimecres 3 de març (Sant Medir) i dimarts 29 de juny (Sant Pere)",
+    "cita_vista": "sí",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "madrid-torrejon-de-ardoz": {
+  "municipio": "Torrejón de Ardoz",
+  "fiestas": [
+   {
+    "fecha": "06-21",
+    "encontrada": true,
+    "texto": "Es el lunes de las Fiestas Populares de Torrejón de Ardoz, que se celebran en junio con atracciones y peñas en el Recinto Ferial y conciertos gratuitos.",
+    "url": "https://www.ayto-torrejon.es/ciudad/nuestras-fiestas",
+    "cita": "Son famosas sus Fiestas Populares, que tienen lugar en el mes de junio",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.ayto-torrejon.es/noticia/nota-de-prensa/el-21-y-22-de-junio-seran-los-dias-festivos-de-torrejon-de-ardoz-en-2027",
+    "cita_fecha": "21 de junio (lunes), Fiesta Local",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "06-22",
+    "encontrada": true,
+    "texto": "Es el martes de las Fiestas Populares, conocidas por sus conciertos gratuitos. En el Recinto Ferial hay también atracciones y peñas.",
+    "url": "https://www.ayto-torrejon.es/ciudad/nuestras-fiestas",
+    "cita": "Son famosas sus Fiestas Populares, que tienen lugar en el mes de junio",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.ayto-torrejon.es/noticia/nota-de-prensa/el-21-y-22-de-junio-seran-los-dias-festivos-de-torrejon-de-ardoz-en-2027",
+    "cita_fecha": "22 de junio (martes), Fiesta Local",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "aragon-caspe": {
+  "municipio": "Caspe",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": true,
+    "texto": "Es San Bartolomé, uno de los patrones de Caspe, que se celebra el lunes de Pascua. Familias y amigos comen en el campo y es tradición tomar almojábanas, un dulce típico.",
+    "url": "https://www.caspe.es/fiestas/",
+    "cita": "Se celebra el lunes de Pascua. La fiesta transcurre entre familia y amigos",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "06-25",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "galicia-ribadavia": {
+  "municipio": "Ribadavia",
+  "fiestas": [
+   {
+    "fecha": "02-09",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es la Festa da Virxe do Portal, la fiesta patronal de Ribadavia. Acuden cientos de romeros de toda la comarca y se celebra la semana del 8 de septiembre.",
+    "url": "https://turismoribadavia.gal/es/grandes-momentos/",
+    "cita": "Las fiestas patronales acogen a cientos de romeros de toda la comarca.",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-sant-hilari-sacalm": {
+  "municipio": "Sant Hilari Sacalm",
+  "fiestas": [
+   {
+    "fecha": "08-27",
+    "encontrada": true,
+    "texto": "Es la Festa Major de Sant Hilari Sacalm, el último fin de semana de agosto. Empieza el jueves con el pregón y el correfoc, y sigue con la Gimcana Marrana y la bajada de carretones.",
+    "url": "https://lesguillerieskm0.cat/ca/descobreix/festa-major/",
+    "cita": "Festa Major l'últim cap de setmana d'agost. La gresca comença dijous",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "castilla-la-mancha-cobisa": {
+  "municipio": "Cobisa",
+  "fiestas": [
+   {
+    "fecha": "03-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "07-26",
+    "encontrada": true,
+    "texto": "Es Santa Ana, patrona de Cobisa. Sus fiestas empiezan con el pregón y la proclamación de las reinas.",
+    "url": "https://www.castillalamancha.es/actualidad/notasdeprensa/%C3%A1lvaro-guti%C3%A9rrez-destaca-el-arraigo-y-la-tradici%C3%B3n-de-las-fiestas-patronales-en-la-provincia-de",
+    "cita": "Santa Ana también es la patrona de Cobisa",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-cordoba": {
+  "municipio": "Córdoba",
+  "fiestas": [
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día de la Virgen de la Fuensanta, copatrona de Córdoba. Es típico peregrinar a su santuario y comprar campanitas de cerámica en la Velá.",
+    "url": "https://www.cordoba.es/servicios/cultura-ocio-y-naturaleza/fiestas/fiestas/verbenas-y-ferias/vela-de-la-fuensanta",
+    "cita": "dedicada a la Virgen de la Fuensanta, con motivo del día de su festividad",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.dipucordoba.es/la-diputacion/organigrama/hacienda-y-fondos-europeos/instituto-de-cooperacion-con-la-hacienda-local/",
+    "cita_fecha": "8 de septiembre (miércoles) · Virgen de la Fuensanta (Córdoba)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "10-25",
+    "encontrada": true,
+    "texto": "Es la fiesta de San Rafael en Córdoba. En 2027 coincide en domingo y se traslada al lunes.",
+    "url": "https://www.dipucordoba.es/la-diputacion/organigrama/hacienda-y-fondos-europeos/instituto-de-cooperacion-con-la-hacienda-local/",
+    "cita": "25 de octubre (lunes) · San Rafael (Córdoba)",
+    "fuente": "otra administracion",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.dipucordoba.es/la-diputacion/organigrama/hacienda-y-fondos-europeos/instituto-de-cooperacion-con-la-hacienda-local/",
+    "cita_fecha": "25 de octubre (lunes) · San Rafael (Córdoba)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-alicante": {
+  "municipio": "Alicante",
+  "fiestas": [
+   {
+    "fecha": "04-08",
+    "encontrada": true,
+    "texto": "Es la romería de la Santa Faz, el segundo jueves de Pascua. Se caminan ocho kilómetros desde San Nicolás hasta el monasterio y el Ayuntamiento reparte cañas con romero.",
+    "url": "https://www.alicante.es/es/contenidos/romeria-al-monasterio-santa-faz",
+    "cita": "se celebra tradicionalmente el segundo jueves de Pascua después de la Semana Santa",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "06-24",
+    "encontrada": true,
+    "texto": "Es San Juan, el día grande de las Hogueras. A medianoche arden los monumentos con sus ninots en la Nit de la Cremà, y la fiesta se cierra con la Banyà.",
+    "url": "https://alicanteturismo.com/en/fiestas/hogueras-de-san-juan/",
+    "cita": "The most anticipated moment arrives on June 24th, the Festival of San Juan",
+    "fuente": "turismo oficial",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-sant-andreu-de-la-barca": {
+  "municipio": "Sant Andreu de la Barca",
+  "fiestas": [
+   {
+    "fecha": "09-06",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major, que va de viernes a lunes a primeros de septiembre. En 2025 terminó ese día con un castillo de fuegos artificiales en la avenida Constitució.",
+    "url": "https://sabarca.cat/noticies/1655",
+    "cita": "dilluns 8 de setembre a les 22.30 hores) posarà el punt i final",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "11-30",
+    "encontrada": true,
+    "texto": "Es Sant Andreu, patrón del pueblo y de su parroquia. Un refrán catalán lo sitúa ya cerca de Navidad: «De sant Andreu a Nadal, no hi ha un mes cabal».",
+    "url": "https://sabarca.cat/historia/13",
+    "cita": "La seva festa es celebra el 30 de novembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-el-papiol": {
+  "municipio": "El Papiol",
+  "fiestas": [
+   {
+    "fecha": "07-23",
+    "encontrada": true,
+    "texto": "Es la Festa Major del Papiol, que ocupa el último fin de semana de julio y los días previos. Ayuntamiento, peñas, entidades y vecinos preparan juntos el programa.",
+    "url": "https://www.elpapiol.cat/comunicacio/agenda-de-la-institucio/3215-festa-major-del-papiol-2019.html",
+    "cita": "El darrer cap de setmana de juliol (i els dies previs) el Papiol",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-santa-perpetua-de-mogoda": {
+  "municipio": "Santa Perpètua de Mogoda",
+  "fiestas": [
+   {
+    "fecha": "03-08",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.staperpetua.cat/actualitat/noticies/lajuntament-celebrara-avui-la-sessio-plenaria-del-mes-de-novembre.html",
+    "cita_fecha": "festes locals de 2027 seran el 8 de març i el 6 de setembre",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "09-06",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major d'Estiu. El festivo había pasado al viernes y vuelve al lunes en 2027 tras una encuesta ciudadana y consultas a entidades y comerciantes.",
+    "url": "https://www.staperpetua.cat/actualitat/noticies/la-festa-major-2027-recupera-el-dilluns-com-a-dia-festiu.html",
+    "cita": "dilluns 6 de setembre de 2027 serà el dia festiu de la Festa Major",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.staperpetua.cat/actualitat/noticies/lajuntament-celebrara-avui-la-sessio-plenaria-del-mes-de-novembre.html",
+    "cita_fecha": "festes locals de 2027 seran el 8 de març i el 6 de setembre",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-tarragona": {
+  "municipio": "Tarragona",
+  "fiestas": [
+   {
+    "fecha": "08-19",
+    "encontrada": true,
+    "texto": "Es Sant Magí. A mediodía hay castells en la plaza de les Cols y, al anochecer, la procesión recorre la Part Alta y devuelve al santo a su capella del Portal del Carro.",
+    "url": "https://www.tarragona.cat/cultura/festes-i-cultura-popular/sant-magi",
+    "cita": "s’estructuren al voltant de la diada de Sant Magí, el 19 d’agost",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-23",
+    "encontrada": true,
+    "texto": "Es Santa Tecla. Hay oficio y castells por la mañana, y por la tarde sale la procesión del Brazo de Santa Tecla. La noche acaba con un castillo de fuegos.",
+    "url": "https://www.tarragona.cat/cultura/festes-i-cultura-popular/santa-tecla/activitats/2026/dimecres-23-de-setembre",
+    "cita": "Professó del Braç de Santa Tecla",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-sant-joan-de-vilatorrada": {
+  "municipio": "Sant Joan de Vilatorrada",
+  "fiestas": [
+   {
+    "fecha": "02-22",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "06-25",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cantabria-santander": {
+  "municipio": "Santander",
+  "fiestas": [
+   {
+    "fecha": "05-17",
+    "encontrada": true,
+    "texto": "Es la Virgen del Mar, patrona de Santander, el lunes siguiente a Pentecostés. La imagen va en procesión desde la parroquia de San Román hasta su ermita.",
+    "url": "https://www.santander.es/content/santander-celebra-45-anos-patronazgo-virgen-del-mar",
+    "cita": "Ayuntamiento de la villa en el lunes siguiente a la Pascua de Pentecostés",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.cantabria.es/web/comunicados/w/el-gobierno-publica-el-calendario-de-fiestas-laborales-para-el-a%C3%B1o-2027",
+    "cita_fecha": "el 17 de mayo, lunes, festividad de la Virgen del Mar",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "08-30",
+    "encontrada": true,
+    "texto": "Es el día de los Santos Mártires, San Emeterio y San Celedonio, patronos de Santander desde 1791. Según la leyenda, sus cabezas llegaron a la costa en una balsa de piedra.",
+    "url": "https://turismo.santander.es/actualidad/noticias/la-fiesta-de-los-santos-martires-iluminara-santander-del-25-al-30-de-agosto",
+    "cita": "30 de agosto como el día de los Santos Mártires en Santander",
+    "fuente": "turismo oficial",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.cantabria.es/web/comunicados/w/el-gobierno-publica-el-calendario-de-fiestas-laborales-para-el-a%C3%B1o-2027",
+    "cita_fecha": "el 30 de agosto, lunes, festividad de los Santos Mártires Emeterio y Celedonio",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-torredembarra": {
+  "municipio": "Torredembarra",
+  "fiestas": [
+   {
+    "fecha": "07-15",
+    "encontrada": true,
+    "texto": "Es la Festa del Quadre de Santa Rosalia. Recuerda que el pueblo se libró de la peste en 1640, y el cuadro de la santa sale en procesión desde la parroquia de Sant Pere hasta Cal Saia.",
+    "url": "https://torredembarra.cat/temes/festes/el-quadre-de-santa-rosalia",
+    "cita": "cada 15 de juliol, surt el quadre de la santa en processó",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-04",
+    "encontrada": true,
+    "texto": "Es Santa Rosalia, patrona de la villa y motivo de la Festa Major, en el aniversario de su muerte. El Seguici Popular sale con pasacalles, correfocs, bailes y castells.",
+    "url": "https://torredembarra.cat/temes/festes/santa-rosalia",
+    "cita": "Torredembarra inclosa, se celebra el 4 de setembre, data de la seva mort",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-sant-feliu-de-guixols": {
+  "municipio": "Sant Feliu de Guíxols",
+  "fiestas": [
+   {
+    "fecha": "02-05",
+    "encontrada": true,
+    "texto": "Cae en Viernes de Carnaval. Las colles se presentan a mediodía y por la tarde sale la Rua del Divendres, con carrozas y comparsas, según el programa de 2025.",
+    "url": "https://agenda.cultura.gencat.cat/ca/activitat.html/20250212042/carnaval-de-sant-feliu-de-guixols-2025",
+    "cita": "Presentació de totes les colles participants a la Rua del Divendres",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-02",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "andalucia-granada": {
+  "municipio": "Granada",
+  "fiestas": [
+   {
+    "fecha": "05-03",
+    "encontrada": true,
+    "texto": "Es el Día de la Cruz. Según la tradición, recuerda la cruz de alabastro que se alzó en 1625 en el barrio de San Lázaro y que se celebró con danzas.",
+    "url": "https://www.granada.org/inet/educa.nsf/a665e4813cfe0314c1257999003beee3/60eddd44b3f8f001c1258cde00339e83!OpenDocument",
+    "cita": "El día 3 de mayo se celebra el día de la Cruz, fiesta popular",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "05-27",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "andalucia-malaga": {
+  "municipio": "Málaga",
+  "fiestas": [
+   {
+    "fecha": "08-19",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es el día de la Virgen de la Victoria. Su procesión sale de la Catedral, recorre las calles del centro y termina en su templo, en la plaza del Santuario.",
+    "url": "https://www.malaga.eu/visorcontenido/ANUDocumentDisplayer/170781/NOTAINFORMATIVA.pdf",
+    "cita": "8 de septiembre tendrá lugar la procesión de la Virgen de la Victoria",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
+ },
+ "comunidad-valenciana-valencia": {
+  "municipio": "València",
+  "fiestas": [
+   {
+    "fecha": "01-22",
+    "encontrada": true,
+    "texto": "Es San Vicente Mártir, patrón de la ciudad. Hay misa solemne en la Catedral y una procesión con su imagen por lugares donde, según la tradición, sufrió martirio.",
+    "url": "https://www.valencia.es/es/-/fiestas-san-vicente-martir",
+    "cita": "El 22 de enero se celebra la festividad de San Vicente Mártir",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.valencia.es/cas/actualidad/-/content/fiestas-locales-val%C3%A8ncia-2027",
+    "cita_fecha": "Serán el viernes, 22 de enero, día de Sant Vicent Màrtir",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "04-05",
+    "encontrada": true,
+    "texto": "Es San Vicente Ferrer, el lunes tras el segundo domingo de Pascua. En altares montados en la calle, niños y niñas representan en valenciano los «miracles» del santo.",
+    "url": "https://www.valencia.es/cas/la-ciudad/fiestas/-/content/nuestras-fiestas?uid=5869080ED73C22F7C125716B004BDF48",
+    "cita": "su solemnidad y fiesta popular se celebran el lunes siguiente en el segundo domingo",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.valencia.es/cas/actualidad/-/content/fiestas-locales-val%C3%A8ncia-2027",
+    "cita_fecha": "el lunes, 5 de abril, día de Sant Vicent Ferrer",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
  }
 }
