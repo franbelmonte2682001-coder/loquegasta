@@ -418,5 +418,540 @@
     "fecha_vista": "sí"
    }
   ]
+ },
+ "cataluna-tordera": {
+  "municipio": "Tordera",
+  "fiestas": [
+   {
+    "fecha": "05-11",
+    "encontrada": true,
+    "texto": "Es el Aplec de Sant Ponç. Los vecinos van al entorno natural de la ermita para honrar al santo, con actividades populares y tradicionales.",
+    "url": "https://www.tordera.cat/tordera/el-municipi",
+    "cita": "L'11 de maig, Tordera celebra l'Aplec en honor a Sant Ponç",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-24",
+    "encontrada": true,
+    "texto": "Es la Festa Major de Sant Bartomeu. Cada 24 de agosto se corre la Cursa del Cos, una de sus actividades más históricas.",
+    "url": "https://www.tordera.cat/actualitat/noticies/inscriu-te-a-la-cursa-del-cos-2026",
+    "cita": "és una de les activitats més històriques de la Festa Major de Sant Bartomeu",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-la-garriga": {
+  "municipio": "La Garriga",
+  "fiestas": [
+   {
+    "fecha": "08-03",
+    "encontrada": true,
+    "texto": "Es la Festa Major de la Garriga. En el programa de 2026, el día 3 hay repique de campanas, oficio solemne en la iglesia de Sant Esteve y arroz popular en Can Luna.",
+    "url": "https://www.lagarriga.cat/media/repository/documents/noticies/2026-07/FestaMajor_laGarriga_26_mobil.pdf",
+    "cita": "DILLUNS, 3 D’AGOST A les 11 h REPIC DE CAMPANES DE FESTA MAJOR",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.lagarriga.cat/seu-electronica/informacio-oficial/calendaris/calendari-festiu-/",
+    "cita_fecha": "3 d'agost (Festa local), dimarts",
+    "cita_vista": "no se pudo abrir",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "10-01",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.lagarriga.cat/seu-electronica/informacio-oficial/calendaris/calendari-festiu-/",
+    "cita_fecha": "1 d'octubre (Festa local), divendres",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "andalucia-baza": {
+  "municipio": "Baza",
+  "fiestas": [
+   {
+    "fecha": "09-08",
+    "encontrada": true,
+    "texto": "Es la fiesta patronal de la Virgen de la Piedad. Hay actos religiosos y, por la tarde, una procesión por las calles más céntricas de Baza.",
+    "url": "https://ayuntamientodebaza.es/la-ciudad/festejos/",
+    "cita": "para festejar la festividad patronal en honor a la Virgen de la Piedad",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://ayuntamientodebaza.es/2026/06/26/29675/",
+    "cita_fecha": "serán el 8 de septiembre, miércoles, Día de la Virgen de la Piedad",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   },
+   {
+    "fecha": "12-04",
+    "encontrada": true,
+    "texto": "Es Santa Bárbara, patrona de Baza por ser el día en que los Reyes Católicos tomaron la ciudad en 1489. La corporación municipal lleva su imagen a hombros hasta la Iglesia Mayor.",
+    "url": "https://ayuntamientodebaza.es/la-ciudad/festejos/",
+    "cita": "la imagen de Santa Bárbara es llevada a hombros por la corporación municipal",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://ayuntamientodebaza.es/2026/06/26/29675/",
+    "cita_fecha": "y el 4 de diciembre, Día de Santa Bárbara, patronas ambas de esta ciudad",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-mora-d-ebre": {
+  "municipio": "Móra d'Ebre",
+  "fiestas": [
+   {
+    "fecha": "01-18",
+    "encontrada": true,
+    "texto": "Es el lunes siguiente a Sant Antoni (17 de enero), que en 2027 cae en domingo. La Festa Major d'Hivern incluye la fiesta de la clotxa, pasacalles y bendición de cocas y animales.",
+    "url": "https://www.moradebre.cat/festa/festa-de-sant-antoni/",
+    "cita": "Sant Antoni és celebra el 17 de gener i és tal voltant d’aquest dia",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-27",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-sant-feliu-de-llobregat": {
+  "municipio": "Sant Feliu de Llobregat",
+  "fiestas": [
+   {
+    "fecha": "10-08",
+    "encontrada": true,
+    "texto": "Cae en la Festa de Tardor, que se celebra en torno al 12 de octubre, cerca de Sant Rarimi, copatrón de la ciudad. Hay correfoc y, el último día, pasacalles de las colles.",
+    "url": "https://www.santfeliu.cat/go.faces?xmid=38411",
+    "cita": "crear la Festa de Tardor (que se celebraria pels voltants del 12 d’octubre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "castilla-la-mancha-la-solana": {
+  "municipio": "La Solana",
+  "fiestas": [
+   {
+    "fecha": "01-25",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "07-26",
+    "encontrada": true,
+    "texto": "Es el día de Santa Ana, copatrona de la feria de Santiago y Santa Ana. En 2026, la Hermandad de San Isidro organizó concursos de arada y de maniobras con tractor y remolque.",
+    "url": "https://www.lasolana.es/los-concursos-agricolas-protagonizaron-el-dia-de-santa-ana/",
+    "cita": "en la mañana de este domingo, 26 de julio, día de la copatrona",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-figueres": {
+  "municipio": "Figueres",
+  "fiestas": [
+   {
+    "fecha": "05-03",
+    "encontrada": true,
+    "texto": "Es la Santa Creu, día grande de las Fires i Festes de Figueres. En su honor se hace desde 1941 un concurso de cruces de mayo con decoración floral.",
+    "url": "https://www.figueres.cat/actualitat/noticies/figueres-celebra-les-fires-i-festes-de-la-santa-creu-a-partir-daquest-divendres-24-dabril-amb-150-activitats",
+    "cita": "en honor a la festivitat de Santa Creu, cada 3 de maig",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "06-29",
+    "encontrada": true,
+    "texto": "Es Sant Pere, patrón de Figueres. Las fiestas incluyen oficio solemne, repique de campanas, castells y puertas abiertas en la Casa Natal Salvador Dalí.",
+    "url": "https://www.figueres.cat/actualitat/festes-de-sant-pere",
+    "cita": "el dilluns 29 de juny, les Festes de Sant Pere, patró de la ciutat",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-alpicat": {
+  "municipio": "Alpicat",
+  "fiestas": [
+   {
+    "fecha": "01-23",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "08-20",
+    "encontrada": true,
+    "texto": "Cae en la Festa Major de Sant Bartomeu, patrón de Alpicat, ligada al fin de semana más próximo al 24 de agosto. Hay actos musicales, folclóricos y pirotécnicos.",
+    "url": "https://www.alpicat.cat/el-municipi/fires-festes-i-activitats/festa-major-de-sant-bartomeu",
+    "cita": "que se celebra el cap de setmana més proper al 24 d’agost",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-lloret-de-mar": {
+  "municipio": "Lloret de Mar",
+  "fiestas": [
+   {
+    "fecha": "11-18",
+    "encontrada": true,
+    "texto": "Es Sant Romà, la fiesta mayor de noviembre de Lloret. En el programa de 2026, el día 18 hay misa solemne en la iglesia parroquial y sardanas a la salida.",
+    "url": "https://www.lloret.cat/sites/santroma/",
+    "cita": "Del 7 al 18 de novembre, Lloret celebra Sant Romà",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-pineda-de-mar": {
+  "municipio": "Pineda de Mar",
+  "fiestas": [
+   {
+    "fecha": "08-27",
+    "encontrada": true,
+    "texto": "Cae en la Festa Major de Pineda, una semana de actos por Sant Joan Baptista, cuyo día es el 29 de agosto. Empieza con ofrendas de las entidades al patrón y el encendido del campanario.",
+    "url": "https://patrimonicultural.diba.cat/element/festa-major-gran",
+    "cita": "una setmana plena d'activitats organitzades per les entitats i els veïns i veïnes",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "08-28",
+    "encontrada": true,
+    "texto": "Cae en la Festa Major de Pineda, víspera de Sant Joan Baptista, patrón de la villa. El día 29 hay oficio solemne y se bailan las danzas de Pineda en la plaza del Ayuntamiento.",
+    "url": "https://patrimonicultural.diba.cat/element/festa-major-gran",
+    "cita": "se celebra per Sant Joan Baptista, o Sant Joan Gros, el 29 d'agost",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no aparece"
+   }
+  ]
+ },
+ "cataluna-sant-quirze-del-valles": {
+  "municipio": "Sant Quirze del Vallès",
+  "fiestas": [
+   {
+    "fecha": "05-10",
+    "encontrada": true,
+    "texto": "Es el lunes del Aplec de la Salut, una de las dos fiestas locales de Sant Quirze del Vallès. El Ayuntamiento la presenta como una celebración muy arraigada en el calendario del municipio.",
+    "url": "https://www.santquirzevalles.cat/actualitat/noticies/consulta-els-dies-festius-i-inhabils-de-2026",
+    "cita": "el dilluns 11 de maig, coincidint amb l’Aplec de la Salut",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "09-06",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major, que se celebra el primer domingo de septiembre y tiene cuatro días principales. Hay concurso de bocadillos y se cierra con un castillo de fuegos.",
+    "url": "https://www.santquirzevalles.cat/temes/festa-major/",
+    "cita": "celebra la seva Festa Major el primer diumenge del mes de setembre",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "canarias-aguimes": {
+  "municipio": "Agüimes",
+  "fiestas": [
+   {
+    "fecha": "01-20",
+    "encontrada": true,
+    "texto": "Es el día de San Sebastián, con el que culminan las fiestas del mismo nombre en Agüimes. Se celebra la tradicional feria de ganado.",
+    "url": "https://aguimes.es/fiestas-de-san-sebastian-aguimes/",
+    "cita": "culminarán el próximo lunes, 20 de enero, día de San Sebastián y festivo local",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "02-11",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-sant-esteve-sesrovires": {
+  "municipio": "Sant Esteve Sesrovires",
+  "fiestas": [
+   {
+    "fecha": "03-25",
+    "encontrada": true,
+    "texto": "Es Jueves Santo, el jueves de Semana Santa. El Ayuntamiento lo incluye como una de las dos fiestas locales de Sant Esteve Sesrovires, junto con el viernes de la Fiesta Mayor.",
+    "url": "https://www.sesrovires.cat/el-municipi/coneix-sant-esteve/festes-i-fires",
+    "cita": "Dijous de Setmana Santa Divendres de Festa Major",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-30",
+    "encontrada": true,
+    "texto": "Es el viernes de la Fiesta Mayor, que se celebra el último fin de semana de julio. Hay pregón con espectáculo de fuego, pasacalles, gigantes, sardanas y baile de gala.",
+    "url": "https://www.sesrovires.cat/el-municipi/coneix-sant-esteve/festes-i-fires",
+    "cita": "divendres que correspongui a l'últim cap de setmana de juliol",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-molins-de-rei": {
+  "municipio": "Molins de Rei",
+  "fiestas": [
+   {
+    "fecha": "09-29",
+    "encontrada": true,
+    "texto": "Es el día de Sant Miquel, con el que acaba la Festa Major de Molins de Rei. El programa de 2026 la cerraba con habaneras y el tradicional castillo de fuegos.",
+    "url": "https://molinsderei.cat/molins-de-rei-presenta-el-programa-de-la-festa-major-de-sant-miquel-2026/",
+    "cita": "El dia de Sant Miquel, 29 de setembre, les activitats es realitzaran al",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://molinsderei.cat/calendarifestius/",
+    "cita_fecha": "29 de setembre, dimecres (Festa Local)",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-salou": {
+  "municipio": "Salou",
+  "fiestas": [
+   {
+    "fecha": "01-29",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   },
+   {
+    "fecha": "10-30",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-premia-de-mar": {
+  "municipio": "Premià de Mar",
+  "fiestas": [
+   {
+    "fecha": "02-08",
+    "encontrada": true,
+    "texto": "Es el lunes de Carnaval, que en Premià de Mar se celebra como «festa major petita», la fiesta mayor pequeña del municipio.",
+    "url": "https://premiademar.cat/32197",
+    "cita": "dilluns de Carnaval, festa major petita",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-12",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-sant-fruitos-de-bages": {
+  "municipio": "Sant Fruitós de Bages",
+  "fiestas": [
+   {
+    "fecha": "01-21",
+    "encontrada": true,
+    "texto": "Es la Festa Major d'Hivern, en el día de Sant Fruitós, patrón del municipio. Suele empezar con un desayuno de hermandad entre las entidades y el Ayuntamiento, y sigue con la misa en su honor.",
+    "url": "https://www.santfruitos.cat/actualitat/noticies/la-festa-major-dhivern-mante-els-actes-tradicionals-i-programa-espectacles-de-primer-nivell",
+    "cita": "coincidint amb la onomàstica del patró del municipi el diumenge 21 de gener",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   },
+   {
+    "fecha": "07-05",
+    "encontrada": true,
+    "texto": "Es el lunes de la Festa Major d'Estiu, último día de la fiesta y festivo en el municipio. El programa se cierra por la noche con un monólogo de humor.",
+    "url": "https://www.santfruitos.cat/actualitat/noticies/sant-fruitos-de-bages-es-vesteix-de-festa-major-del-27-de-juny-al-3-de-juliol",
+    "cita": "El dilluns 3 de juliol darrer dia de Festa Major, i festiu al municipi",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-valls": {
+  "municipio": "Valls",
+  "fiestas": [
+   {
+    "fecha": "06-25",
+    "encontrada": true,
+    "texto": "Es el último día de la Festa Major de Sant Joan. Los gigantes van del ayuntamiento a la iglesia del Lledó por el oficio del voto del pueblo.",
+    "url": "https://www.valls.cat/festa-major-sant-joan",
+    "cita": "El 25 de juny és l'últim dia de festa major",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.valls.cat/calendari-escolar-valls",
+    "cita_fecha": "2 de febrer del 2027 i 25 de juny del 2027",
+    "cita_vista": "sí",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "comunidad-valenciana-callosa-de-segura": {
+  "municipio": "Callosa de Segura",
+  "fiestas": [
+   {
+    "fecha": "04-05",
+    "encontrada": true,
+    "texto": "Es el día de San Vicente, que se celebra en lunes. Callosa de Segura también lo tuvo como fiesta local el lunes 20 de abril de 2020.",
+    "url": "http://documentacion.diputacionalicante.es/fiestas.asp",
+    "cita": "Callosa de Segura 20 de abril, lunes, día de San Vicente",
+    "fuente": "otra administracion",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   },
+   {
+    "fecha": "08-16",
+    "encontrada": false,
+    "texto": "",
+    "url": "",
+    "cita": "",
+    "fuente": "ninguna",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": ""
+   }
+  ]
+ },
+ "cataluna-ripollet": {
+  "municipio": "Ripollet",
+  "fiestas": [
+   {
+    "fecha": "08-30",
+    "encontrada": true,
+    "texto": "Cae en el lunes de la Festa Major, que se celebra el último fin de semana de agosto. Su origen es la fiesta del patrón de Ripollet, Sant Esteve.",
+    "url": "https://www.ripollet.cat/serveis/cultura/festa-major-ripollet",
+    "cita": "Sempre se celebra el darrer cap de setmana d'agost",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "coincide",
+    "url_fecha": "https://www.ripollet.cat/serveis/educacio/calendari-escolar-2023-2024",
+    "cita_fecha": "Dilluns 30 d'agost de 2027. Festa Major",
+    "cita_vista": "no aparece",
+    "fecha_vista": "sí"
+   }
+  ]
+ },
+ "cataluna-vilafranca-del-penedes": {
+  "municipio": "Vilafranca del Penedès",
+  "fiestas": [
+   {
+    "fecha": "08-31",
+    "encontrada": true,
+    "texto": "Es uno de los días de la Festa Major, dedicada a Sant Fèlix, patrón de la ciudad. En los pasacalles y procesiones participan dieciocho bailes folclóricos.",
+    "url": "https://cultura.vilafranca.cat/festes-i-tradicions/festa-major",
+    "cita": "Festa Major de Vilafranca té lloc durant els dies 29, 30 i 31 d'agost",
+    "fuente": "ayuntamiento",
+    "fecha_2027": "sin dato",
+    "url_fecha": "",
+    "cita_fecha": "",
+    "cita_vista": "no se pudo abrir"
+   }
+  ]
  }
 }
