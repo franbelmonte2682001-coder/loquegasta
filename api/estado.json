@@ -1,5 +1,9 @@
 {
- "cuando": "2026-12-28T19:48:18+00:00",
- "clave": false,
- "resultado": "falta la clave"
+ "cuando": "2026-12-28T19:56:22+00:00",
+ "clave": true,
+ "resultado": "hecho",
+ "gastado": 0.41,
+ "pedidos": 1,
+ "fuera_por_tope": 0,
+ "fallos": {}
 }
