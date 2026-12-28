@@ -1,0 +1,459 @@
+{
+ "termo": {
+  "aparato": "Termo eléctrico",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "Ariston",
+    "modelo": "PRO1 R 50 V",
+    "tamano": "50 l",
+    "clase": "C (perfil M)",
+    "consumo": "",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "1.500 W",
+    "url": "https://www.ariston.com/es-es/productos/termos-y-calentadores/electrico/pro1-r",
+    "cita": "Potencia 1.500 W 1.500 W 1.500 W 1.500 W 1.500 W",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Cointra",
+    "modelo": "TDD Plus 100 l",
+    "tamano": "100 litros (capacidad 90 l)",
+    "clase": "B (perfil M)",
+    "consumo": "",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "1.800 W",
+    "url": "https://www.cointra.es/catalogo/termos-electricos/tdd-plus/termo-electrico-100-litros-tdd-plus/",
+    "cita": "Potencia eléctrica 1.800 W",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   }
+  ]
+ },
+ "deshumidificador": {
+  "aparato": "Deshumidificador doméstico",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "De'Longhi",
+    "modelo": "DEXD214RF",
+    "tamano": "14 l/24 h",
+    "clase": "",
+    "consumo": "",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "300",
+    "url": "https://www.delonghi.com/es-es/deshumidificador-tasciugo-ariadry-multi-dex214rf/p/DEXD214RF",
+    "cita": "Potencia de entrada (W) 300 Frecuencia nominal 50 HzHz",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Orbegozo",
+    "modelo": "DH 2075",
+    "tamano": "20 L/Día",
+    "clase": "",
+    "consumo": "",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "420",
+    "url": "https://orbegozo.com/productos/hogar/deshumidificadores/deshumidificador-dh-2075/",
+    "cita": "Deshumidificación 20 L/Día (80% HR 30°C).- Potencia: 420 W.",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Olimpia Splendid",
+    "modelo": "Aquaria S1 24 P",
+    "tamano": "24 l/24h",
+    "clase": "",
+    "consumo": "",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "360",
+    "url": "https://www.olimpiasplendid.es/Downloadfile/ES_AquariaS1_24P",
+    "cita": "Potencia absorbida máxima en deshumidificación (1) W 360",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   }
+  ]
+ },
+ "secadora-bomba": {
+  "aparato": "Secadora con bomba de calor",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "Bosch",
+    "modelo": "WQG245D0ES",
+    "tamano": "9.0 kg",
+    "clase": "C",
+    "consumo": "110 kWh/100 ciclos",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "600 W",
+    "url": "https://media3.bosch-home.com/Documents/specsheet/es-ES/WQG245D0ES.pdf",
+    "cita": "Consumo de energía ponderado por 100 ciclos (UE 2017/1369): 110",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "AEG",
+    "modelo": "TR818A4OB",
+    "tamano": "8.0 kg",
+    "clase": "C",
+    "consumo": "97 kW/h por 100 ciclos",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "700 W",
+    "url": "https://www.aeg.com.es/laundry/laundry/dryers/heat-pump-dryer/tr818a4ob/",
+    "cita": "Consumo de energía ponderado en kW/h por 100 ciclos de lavado del programa eco 40-60 (EU 2017/1369): 97",
+    "cita_vista": "no se pudo abrir",
+    "modelo_visto": "no se pudo abrir"
+   },
+   {
+    "marca": "Samsung",
+    "modelo": "DV90HG56B5AEEC",
+    "tamano": "9 kg",
+    "clase": "B",
+    "consumo": "92 kWh (100 ciclos)",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.samsung.com/es/washers-and-dryers/dryers/dv5000h-9kg-white-dv90hg56b5aeec/",
+    "cita": "Consumo de energía (100 ciclos) 92 kWh",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "LG",
+    "modelo": "RC90V9AV3Q",
+    "tamano": "9kg",
+    "clase": "A+++ (Escala A+++ a D)",
+    "consumo": "194.0 kWh/año",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.lg.com/es/lavadoras-y-secadoras/secadoras/rc90v9av3q/",
+    "cita": "Consumo energético anual (kWh) 194.0 kWh/año",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   }
+  ]
+ },
+ "television": {
+  "aparato": "Televisión",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "Toshiba",
+    "modelo": "32WV3E63DG",
+    "tamano": "32\" / 80cm",
+    "clase": "E",
+    "consumo": "26 kWh / 1000h",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://toshiba-tv.com/es-es/smart-tvs/32wv3e63dg",
+    "cita": "Energy Consumption (kWh / 1000h) 26",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Philips",
+    "modelo": "48OLED911/12",
+    "tamano": "48 pulgadas",
+    "clase": "G",
+    "consumo": "66 kWh/1000 h",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.documents.philips.com/assets/20260529/b3ff62851ec5453cb02ab45900be9b06.pdf",
+    "cita": "Demanda de alimentación en modo de encendido para SDR: 66 kWh/1000 h",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Hisense",
+    "modelo": "75E7S PRO",
+    "tamano": "75 pulgadas",
+    "clase": "E",
+    "consumo": "107 kWh/1000h",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "200W",
+    "url": "https://www.hisense.es/wp-content/uploads/2026/03/Ficha-Tecnica-TV-Hisense-E7S-Pro-ES-1.pdf",
+    "cita": "Consumo SDR cada 1000h (Clasificación etiqueta energética) 0 107 kWh/1000h 0",
+    "cita_vista": "no se pudo abrir",
+    "modelo_visto": "no se pudo abrir"
+   }
+  ]
+ },
+ "secadora-sin-bomba": {
+  "aparato": "Secadora sin bomba de calor (condensación o evacuación)",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "Candy",
+    "modelo": "CSE C8LF-S",
+    "tamano": "8 kg",
+    "clase": "G",
+    "consumo": "3,07 kWh (consumo energético ponderado por ciclo)",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.candy-home.com/es_ES/products/31102384-cse-c8lf-s",
+    "cita": "Consumo energético ponderado por ciclo (kWh) | 3,07",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   }
+  ]
+ },
+ "aire-pared": {
+  "aparato": "Aire acondicionado de pared con bomba de calor (split 1x1)",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "Mitsubishi Electric",
+    "modelo": "MSZ-AY35VGK(P) / MUZ-AY35VG",
+    "tamano": "3,5 kW",
+    "clase": "Frío A+++ / Calor A++ (clima medio)",
+    "consumo": "Frío: 141 kWh/annum; calor (clima medio): 863 kWh/annum",
+    "seer": "8,7",
+    "scop": "4,7 (clima medio)",
+    "potencia_w": "",
+    "url": "https://erp.mitsubishielectric.eu/files/erp-docs/lot10/M-224.pdf",
+    "cita": "SEER 8,7 kWh/annum 141",
+    "cita_vista": "no aparece",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "LG",
+    "modelo": "H12S1DA",
+    "tamano": "3500 W (capacidad de enfriamiento nominal)",
+    "clase": "Frío A+++ / Calor A++",
+    "consumo": "",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "Frío: 890 W nominal; calor: 920 W nominal",
+    "url": "https://www.lg.com/es/aire-acondicionado-domestico/split-1x1/h12s1da/",
+    "cita": "Consumo de energía de enfriamiento Nominal/Min(W) 890 / 180",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   }
+  ]
+ },
+ "congelador": {
+  "aparato": "Congelador vertical y arcón",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "Haier",
+    "modelo": "HCE301E",
+    "tamano": "300 l",
+    "clase": "E",
+    "consumo": "209 (consumo energético anual; la página no indica la unidad)",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "110",
+    "url": "https://www.haier-europe.com/es_ES/products/37001503-hce301e",
+    "cita": "Consumo energético anual                                            | 209",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Cecotec",
+    "modelo": "02449_Bolero CoolMarket Chest 199 White E",
+    "tamano": "199 l",
+    "clase": "E",
+    "consumo": "200 kWh/a",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://cdn.cecotec.cloud/media/files/bolero-coolmarket-chest-199-white-e_productenergyinformation-0-spec_url_es.pdf",
+    "cita": "Consumo anual de energía (kWh/a) 200 Clase climática N, SN, T, ST",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   }
+  ]
+ },
+ "lavavajillas": {
+  "aparato": "Lavavajillas",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "Bosch",
+    "modelo": "SPS4EMI17E",
+    "tamano": "10 servicios",
+    "clase": "B",
+    "consumo": "51 kWh/100 ciclos",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.bosch-home.es/es/product/lavavajillas/libre-instalacion/45-cm/SPS4EMI17E",
+    "cita": "51 kWh/100 ciclos Consumo de energía del programa eco en kWH por ciclo",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Siemens",
+    "modelo": "SN25EI13CE",
+    "tamano": "14 cubiertos",
+    "clase": "A",
+    "consumo": "54 kWh/100 ciclos",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.siemens-home.bsh-group.com/es/es/product/lavavajillas/libre-instalacion/60-cm/SN25EI13CE",
+    "cita": "54 kWh/100 ciclos Consumo de energía del programa eco en kWH por ciclo",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Miele",
+    "modelo": "G 7600 SC AutoDos",
+    "tamano": "14 servicios",
+    "clase": "A",
+    "consumo": "54 kWh en 100 programas",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.miele.es/product/12419040/lavavajillas-de-libre-instalacion-g-7600-sc-autodos-acero-inoxidable-cleansteel",
+    "cita": "Consumo energético programa Eco en kWh en 100 programas 54",
+    "cita_vista": "no se pudo abrir",
+    "modelo_visto": "no se pudo abrir"
+   }
+  ]
+ },
+ "lavadora": {
+  "aparato": "Lavadora",
+  "consultado": "2026-12-28",
+  "modelos": []
+ },
+ "aire-portatil": {
+  "aparato": "Aire acondicionado portátil",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "Cecotec",
+    "modelo": "08167 ForceClima 12650 Style Heating",
+    "tamano": "3,50 kW",
+    "clase": "A (frío) / A (calor)",
+    "consumo": "1,346 kWh/60 min",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "1346",
+    "url": "https://cdn.cecotec.cloud/media/files/forceclima-12650-style-heating_productenergyinformation-0-spec_url_es.pdf",
+    "cita": "Consumo energético para equipos de conducto 1,346 único en refrigeración Q SD (kWh/60 min)",
+    "cita_vista": "no aparece",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Orbegozo",
+    "modelo": "ADR 97",
+    "tamano": "2250 frigorías/h",
+    "clase": "A",
+    "consumo": "",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "990",
+    "url": "https://orbegozo.com/productos/climatizacion/aire-acondicionado-portatil/aire-acondicionado-portatil-adr-97/",
+    "cita": "Consumo en frío: 990 W.- Consumo en calefacción: 1000 W.- Clase energética: A",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "De'Longhi",
+    "modelo": "PACES72YOUNG",
+    "tamano": "8 300 BTU/h",
+    "clase": "A",
+    "consumo": "",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "808",
+    "url": "https://www.delonghi.com/es-es/p/aires-acondicionados-portatiles-aire-acondicionado-portatil-pinguino-compact-pac-es72-young/PACES72YOUNG.html?pid=0151453006",
+    "cita": "Velocidad del ventilador 2 Potencia de entrada (W) 808 Frecuencia nominal 50",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   }
+  ]
+ },
+ "nevera": {
+  "aparato": "Nevera (combi, dos puertas, americana y pequeña)",
+  "consultado": "2026-12-28",
+  "modelos": [
+   {
+    "marca": "AEG",
+    "modelo": "RTB411E1AW",
+    "tamano": "107 l",
+    "clase": "E",
+    "consumo": "139 kWh/a",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "100",
+    "url": "https://www.aeg.com.es/kitchen/cooling/refrigerators/small-refrigerator/rtb411e1aw/",
+    "cita": "Consumo ponderado de energía en kilovatios hora por año (kWh/a) (EU) 2017/1369: 139",
+    "cita_vista": "no se pudo abrir",
+    "modelo_visto": "no se pudo abrir"
+   },
+   {
+    "marca": "Balay",
+    "modelo": "3KFE551WI",
+    "tamano": "305 l",
+    "clase": "E",
+    "consumo": "239 kWh/a",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.balay.es/es/product/frigorificos-y-congeladores/combi/3KFE551WI",
+    "cita": "239 kWh/a Volumen útil del frigorífico 216 l",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Bosch",
+    "modelo": "KGN392IDG",
+    "tamano": "368 l",
+    "clase": "D",
+    "consumo": "191 kWh/annum",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://media3.bosch-home.com/Documents/specsheet/es-ES/KGN392IDG.pdf",
+    "cita": "Promedio anual de consumo de energía (kWh/año)2: 191 kWh/annum",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "Samsung",
+    "modelo": "RS68A882CS9/EF",
+    "tamano": "635 ℓ",
+    "clase": "C",
+    "consumo": "225 kWh/año",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.samsung.com/es/business/refrigerators/side-by-side/rs8000nc--8-635l-silver-rs68a882cs9-ef/",
+    "cita": "Con un consumo anual de 225 kWh/año.",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   },
+   {
+    "marca": "LG",
+    "modelo": "GSLV70PZTD",
+    "tamano": "635 L",
+    "clase": "D",
+    "consumo": "280 kWh/año",
+    "seer": "",
+    "scop": "",
+    "potencia_w": "",
+    "url": "https://www.lg.com/es/frigorificos/frigorificos-americanos/gslv70pztd/",
+    "cita": "Consumo energético (kWh/año) 280",
+    "cita_vista": "sí",
+    "modelo_visto": "sí"
+   }
+  ]
+ }
+}
