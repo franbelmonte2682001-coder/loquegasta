@@ -3,7 +3,7 @@
 'use strict';
 const C=window.JUEGO,$=i=>document.getElementById(i),campo=$('lienzo'),orden=$('orden'),lado=$('lado'),NS='http://www.w3.org/2000/svg';
 const COL=['#ffc94d','#9ad46f','#ff9c86','#c6abef','#ffe45e','#86cbee','#f3b06b'],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const datos={};let m,svg,R,z,J,modo,turno=0,reto=null,lugar=C.lugares[0][0];
+const datos={};let m,svg,R,z,J,modo,turno=0,reto=null,aula=null,lugar=C.lugares[0][0];
 const h=(t,a,...k)=>{const e=document.createElement(t);for(const i in a||{})i.startsWith('on')?e[i]=a[i]:a[i]===false||a[i]==null||e.setAttribute(i,a[i]===true?'':a[i]);e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
 const s=(t,a)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);return e};
 const azar=n=>()=>{n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -30,7 +30,7 @@ const todo=()=>ve(m.w/2,m.h/2,e0);
 function enfoca(r){if(r.punto)return e>e0*1.02?todo():0;const l=Math.sqrt(r.a);if(l*e0>=26)return e>e0*1.02?todo():0;ve(r.x,r.y,Math.min(e0*5,Math.max(e0*1.6,34/l)))}
 /* en el mapa de relieve: triángulo, montañas; cuadrado, llanuras; punto, cabos */
 const MARCA={sierra:'M0 -9L10 7H-10Z',pico:'M0 -9L10 7H-10Z',llano:'M-7 -7H7V7H-7Z',cabo:'M0 -6A6 6 0 1 1 0 6A6 6 0 1 1 0 -6'};
-function monta(d){/* los botones de acercar, en la esquina de abajo que no tape nada */{const a=.17*d.w,h=100*d.w/355;const t=f=>d.regiones.filter(r=>r.n&&r.y>d.h-h&&f(r)).length;$('cerca').parentNode.classList.toggle('izq',t(r=>r.x>d.w-a)>t(r=>r.x<a))}m=d;R=m.regiones.filter(r=>r.n);svg=s('svg',{role:'group','aria-label':'Mapa mudo'});lapices();
+function monta(d){/* los botones de acercar, en la esquina de abajo que no tape nada */{const a=.17*d.w,h=100*d.w/355;const t=f=>d.regiones.filter(r=>r.n&&r.y>d.h-h&&f(r)).length;$('cerca').parentNode.classList.toggle('izq',!!d.aparte||t(r=>r.x>d.w-a)>t(r=>r.x<a))}m=d;R=m.regiones.filter(r=>r.n);svg=s('svg',{role:'group','aria-label':'Mapa mudo'});lapices();
   if(m.contexto)svg.append(s('path',{d:m.contexto,class:'cx'}));for(const b of m.marcos||[])svg.append(s('rect',{x:b[0],y:b[1],width:b[2],height:b[3],class:'mc'}));
   const a=s('g',{class:C.capas?'fi':''}),b=s('g',{class:C.capas?'pt':''}),c=s('g',{class:'nm'}),l=s('g',{class:'li'}),an=s('g',{class:'an2'}),re=s('g',{class:'re'});
   (m.relieve||[]).forEach(q=>re.append(s('path',{d:q})));for(const q of m.rios||[])if(typeof q=='string')l.append(s('path',{d:q,class:'pas'}));
@@ -72,10 +72,10 @@ const guarda=()=>'marca.'+lugar+'.'+modo+'.'+J.total,lee=k=>{try{return+localSto
 function gomets(){const n=J.total,k=J.hechos;return n>20?null:h('div',{class:'gom','aria-hidden':'true'},[...Array(n)].map((_,i)=>h('i',{class:k[i]||(i==k.length&&J.r?'y':'')})))}
 function cuenta(){return h('p',{class:'cta'},'Pregunta '+(J.total-J.cola.length)+' de '+J.total+(J.bien?'. Llevas '+J.bien+' bien':''))}
 function pon(...k){lado.replaceChildren(...k.filter(Boolean),pie())}
-function pie(){if(modo=='estudiar'||modo=='ruleta')return'';return h('div',{class:'pie'},boton('Empezar de nuevo',()=>{reto=null;empieza()},'txt'))}
+function pie(){if(modo=='estudiar'||modo=='ruleta')return'';return h('div',{class:'pie'},boton('Empezar de nuevo',()=>{reto=null;empieza()},'txt'),aula?.s!=null&&!C.dentro?boton('Jugar por libre',()=>{location.href=location.pathname},'txt'):null)}
 function empieza(l){turno++;limpia();quitaRuleta();if(!l)todo();
   if(modo=='estudiar')return estudia();if(modo=='ruleta')return sortea();
-  const n=reto?reto.n:+val('n')||999,sem=reto?reto.s:Math.floor(Math.random()*1e6),t=l||baraja(sirve(),azar(sem)).slice(0,n);
+  const n=reto?reto.n:aula?aula.n||999:+val('n')||999,sem=reto?reto.s:aula?.s??Math.floor(Math.random()*1e6),t=l||baraja(sirve(),azar(sem)).slice(0,n);
   J={cola:t,total:t.length,bien:0,hechos:[],mal:[],sem,n,suelta:!!l,r:null};
   if(modo=='senalar'||modo=='colocar')for(const r of R)r.p.setAttribute('tabindex',0);
   modo=='colocar'?coloca():sigue()}
@@ -89,7 +89,7 @@ function sigue(){J.r=J.cola.shift();J.fallo=0;turno++;if(!J.r)return fin();const
   const ve=baraja(C.capas?R.filter(q=>q!=r&&q.tipo==r.tipo):(r.v||[]).map(n=>R.find(q=>q.n==n)).filter(q=>q&&txt(q))).slice(0,C.capas?3:2),ot=baraja(sirve().filter(q=>q!=r&&!ve.includes(q))),op=baraja([r,...ve,...ot].filter((q,i,l)=>l.findIndex(z=>txt(z)==txt(q))==i).slice(0,4));
   const g=h('div',{class:'ops'},op.map(q=>{const x=boton(txt(q),()=>{for(const y of g.children){y.disabled=true;if(y.q==r)y.classList.add('bien')}if(q!=r)x.classList.add('mal');responde(q==r,deCap?'Es '+cap(r)+', capital de ':'Es ',r)},'op');x.q=q;return x}));
   pon(cuenta(),gomets(),g,reta())}
-function reta(){return reto?h('p',{class:'nota'},'Te han retado: '+reto.b+' de '+J.total+'. A ver si lo superas.'):null}
+function reta(){return aula?.s!=null?h('p',{class:'nota'},'Tarea '+aula.s+'. Toda la clase tiene estas mismas preguntas.'):reto?h('p',{class:'nota'},'Te han retado: '+reto.b+' de '+J.total+'. A ver si lo superas.'):null}
 /* fin de una pregunta de test o de escribir */
 function responde(ok,t,r,extra){J.hechos.push(ok?'b':'f');if(ok){J.bien++;clase(r,'ok')}else{J.mal.push(r);clase(r,'mal')}rotula(r,1);J.r=null;
   di(ok?'¡Bien! ':'No. ',t,b(t=='Es '?conEl(r):r.nombre),extra||'');turno++;if(ok)return luego(()=>{r.fijo=0;sigue()},extra?1900:1100);avanza(r)}
@@ -113,10 +113,13 @@ function fin(){todo();const t='',k=guarda(),an=lee(k);di(t+'Has acertado ',b(J.b
   if(!J.suelta){if(reto)n=J.bien>reto.b?'Has superado el reto, que estaba en '+reto.b+'.':J.bien==reto.b?'Empate: el reto estaba en '+reto.b+'.':'El reto estaba en '+reto.b+'. Prueba otra vez.';
     else if(an)n=J.bien>an?'Es tu mejor marca. Antes tenías '+an+'.':'Tu mejor marca es '+an+' de '+J.total+'.';if(J.bien>an)try{localStorage.setItem(k,J.bien)}catch(_){}}
   const f=J.mal;pon(h('div',{class:'not','aria-hidden':'true'},b(J.bien+'/'+J.total),NOTA(J.bien/J.total*10)),gomets(),n&&h('p',{class:'nota'},n),f.length?h('div',{class:'rep'},h('p',{},'Para repasar:'),h('ul',{},f.map(r=>h('li',{},b(r.nombre),modo=='capitales'?' '+cap(r):'')))):null,
-    f.length?boton('Repetir solo los fallos',()=>{reto=null;empieza(baraja(f))},'si'):boton('Jugar otra vez',()=>{reto=null;empieza()},'si'),J.suelta?null:boton('Retar a alguien',manda))}
-function manda(v){const x=v.currentTarget,u=location.origin+location.pathname+'#reto='+[modo,J.n,J.sem,J.bien,...C.capas?[C.lugares.findIndex(q=>q[0]==lugar)]:[]].join('.'),t='He acertado '+J.bien+' de '+J.total+' en «'+C.nombre+'». Te tocan las mismas preguntas. ¿Me superas?';
+    f.length?boton('Repetir solo los fallos',()=>{reto=null;empieza(baraja(f))},'si'):boton('Jugar otra vez',()=>{reto=null;empieza()},'si'),J.suelta?null:aula?.s!=null?boton('Copiar mi resultado',resultado):boton('Retar a alguien',manda))}
+/* tarea de clase: la nota la copia cada uno y se la manda a su profe */
+function resultado(v){copia('Tarea '+aula.s+', '+C.nombre+' ('+C.juegos[modo]+'): '+J.bien+' de '+J.total+' a la primera.',v.currentTarget,'Copiado, pégalo donde te diga tu profe')}
+function copia(t,x,ok){const mal=()=>{const i=h('input',{class:'cop',readonly:true,value:t,'aria-label':'Copia este texto'});x.replaceWith(i);i.select()};try{navigator.clipboard.writeText(t).then(()=>x.textContent=ok,mal)}catch(_){mal()}}
+function manda(v){const x=v.currentTarget,u=location.origin+location.pathname.replace('/insertar/','/juegos/')+'#reto='+[modo,J.n,J.sem,J.bien,...C.capas?[C.lugares.findIndex(q=>q[0]==lugar)]:[]].join('.'),t='He acertado '+J.bien+' de '+J.total+' en «'+C.nombre+'». Te tocan las mismas preguntas. ¿Me superas?';
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)return navigator.share({text:t,url:u}).catch(()=>{});
-  navigator.clipboard.writeText(t+' '+u).then(()=>x.textContent='Enlace copiado, pégalo donde quieras',()=>prompt('Copia el enlace',u))}
+  copia(t+' '+u,x,'Enlace copiado, pégalo donde quieras')}
 
 /* ---- colocar los nombres ---- */
 let coge=null;
@@ -125,9 +128,9 @@ function bandeja(){if(!J.quedan.length){turno++;di('¡Bien! Todos colocados.');p
   di(J.mano?['¿Dónde está ',b(J.mano.nombre),'?']:'Arrastra cada nombre a su sitio, o tócalo y luego toca el mapa.');
   pon(h('p',{class:'cta'},J.total-J.quedan.length+' de '+J.total+' colocados'),gomets(),h('div',{class:'ban'},v.map(r=>{const x=boton(r.nombre,()=>{J.mano=J.mano==r?null:r;bandeja()},'fich');x.setAttribute('aria-pressed',J.mano==r);x.onpointerdown=v=>agarra(v,r,x);return x})),reta())}
 function agarra(v,r,x){const o=[v.clientX,v.clientY],sube=v.pointerType=='mouse'?0:34;let f=null,so=null;x.setPointerCapture(v.pointerId);
-  const mueve=q=>{if(!f){if(Math.hypot(q.clientX-o[0],q.clientY-o[1])<8)return;f=h('div',{class:'vuela'},r.nombre);document.body.append(f);x.classList.add('va')}
+  const mueve=q=>{if(!f){if(Math.hypot(q.clientX-o[0],q.clientY-o[1])<8)return;f=h('div',{class:'vuela'},r.nombre);document.body.append(f);x.classList.add('va');/* entre dos países pegados cuenta el que se lleva en la mano */J.mano=r}
     f.style.transform='translate('+q.clientX+'px,'+(q.clientY-sube)+'px) translate(-50%,-100%)';const t=toca(q.clientX,q.clientY-sube);if(t!=so){if(so&&so.p.getAttribute('class')=='z so')clase(so);so=t;if(t&&t.p.getAttribute('class')=='z ')clase(t,'so')}};
-  const acaba=q=>{x.onpointermove=x.onpointerup=x.onpointercancel=null;if(!f)return;f.remove();x.classList.remove('va');if(so&&so.p.getAttribute('class')=='z so')clase(so);coge=1;setTimeout(()=>coge=null,60);if(q.type=='pointerup'&&so){J.mano=r;deja(so)}};
+  const acaba=q=>{x.onpointermove=x.onpointerup=x.onpointercancel=null;if(!f)return;f.remove();x.classList.remove('va');if(so&&so.p.getAttribute('class')=='z so')clase(so);coge=1;setTimeout(()=>coge=null,60);if(q.type=='pointerup'&&so)deja(so);else J.mano=null};
   x.onpointermove=mueve;x.onpointerup=acaba;x.onpointercancel=acaba}
 lado.addEventListener('click',v=>{if(coge){v.stopPropagation();v.preventDefault()}},true);
 function deja(r){const q=J.mano;if(!q)return J.quedan?.length&&di('Primero elige un nombre de la lista.');
@@ -164,10 +167,13 @@ function situa(r){if(!S?.r)return;const q=S.r;if(r==q){S.puestos++;if(!S.fallo)S
 
 /* ---- arranque ---- */
 function cambia(x,sinHash){modo=x;const i=$('m-'+x);if(i)i.checked=true;if($('cuantas'))$('cuantas').hidden=x=='estudiar'||x=='ruleta';if($('sorteo'))$('sorteo').hidden=x!='ruleta';if(!sinHash)history.replaceState(null,'',x=='senalar'||C.mundo?location.pathname:'#'+x);empieza();
-  if(!sinHash&&innerWidth<921){const y=orden.getBoundingClientRect();if(y.top>innerHeight*.4||y.top<0)orden.scrollIntoView({block:'start',behavior:quieto?'auto':'smooth'})}}
+  if(!sinHash&&!C.dentro&&innerWidth<921){const y=orden.getBoundingClientRect();if(y.top>innerHeight*.4||y.top<0)orden.scrollIntoView({block:'start',behavior:quieto?'auto':'smooth'})}}
 document.addEventListener('change',v=>{const n=v.target.name;if(!m)return;if(n=='modo'){reto=null;cambia(v.target.value)}if(n=='n'){reto=null;empieza()}if(n=='que'){limpia();sortea()}if(n=='lugar'){reto=null;carga(v.target.value)}});
 function carga(id){lugar=id;const l=id=='todo'?C.lugares.slice(1).map(q=>q[0]):[id];di('Cargando el mapa…');turno++;return Promise.all(l.map(trae)).then(d=>{if(lugar!=id)return;monta(d[0]);cambia(modo,1)}).catch(x=>{console.error(x);di('No se ha podido cargar el mapa. Mira la conexión y recarga la página.')})}
 const q=location.hash.match(/^#reto=(\w+)\.(\d+)\.(\d+)\.(\d+)(?:\.(\d))?$/),a=location.hash.slice(1);modo=C.modos[0];
 if(q&&C.modos.includes(q[1])&&!/estudiar|ruleta/.test(q[1])){modo=q[1];reto={n:+q[2],s:+q[3],b:+q[4]};const i=$('n-'+(q[2]>99?0:q[2]));if(i)i.checked=true;const L=q[5]&&C.lugares[q[5]];if(L){lugar=L[0];$('lugar-'+lugar).checked=true}}else if(C.modos.includes(a))modo=a;
-carga(lugar);addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(C.modos.includes(x)&&x!=modo){reto=null;cambia(x,1)}});
+/* #tarea=modo.preguntas.número: las mismas para toda la clase. #solo=modo.preguntas: ese juego, con preguntas distintas cada vez */
+const cl=location.hash.match(/^#(?:tarea|solo)=(\w+)\.(\d+)(?:\.(\d+))?(?:_(\d))?$/);
+if(cl&&C.modos.includes(cl[1])){modo=cl[1];aula={n:+cl[2],s:/^#tarea/.test(location.hash)&&!/estudiar|ruleta/.test(modo)&&cl[3]!=null?+cl[3]:null};document.body.classList.add('aula');const L=cl[4]&&C.lugares[cl[4]];if(L){lugar=L[0];const i=$('lugar-'+lugar);if(i)i.checked=true}}
+carga(lugar);addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(/^(tarea|solo|reto)=/.test(x))return location.reload();if(C.modos.includes(x)&&x!=modo){reto=null;cambia(x,1)}});
 })();
