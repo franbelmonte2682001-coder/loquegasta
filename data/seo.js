@@ -104,8 +104,7 @@ module.exports = {
     hervidor: [['aparatos/cafetera/', 'Lo que gasta una cafetera']],
     calefactor: [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
-    'manta-electrica': [['comparar/manta-electrica-o-radiador/', 'Manta eléctrica o radiador']],
-    'emisor-termico': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['potencia/', '¿Saltará la luz?']],
+    'emisor-termico': [['comparar/emisor-termico-o-radiador-de-aceite/', 'Emisor o radiador de aceite'], ['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['potencia/', '¿Saltará la luz?']],
     'estufa-de-pellets': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'estufa-de-butano': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'calefaccion-de-gas': [['comparar/termo-electrico-o-calentador-de-gas/', 'Termo o calentador de gas'], ['aparatos/calefaccion-de-gasoil/', 'Lo que gasta la de gasoil'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
@@ -114,11 +113,6 @@ module.exports = {
     'aire-acondicionado': [['frigorias/', '¿Cuántas frigorías necesito?'], ['aparatos/aire-acondicionado-portatil/', 'Aire portátil']],
     'pellets-o-aire-acondicionado': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco']],
     'estufa-de-butano-o-radiador-electrico': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['radiador-1000-1500-2000-w/', 'Radiadores por vatios']],
-    'lavadora-o-secadora': [['comparar/lavadora-o-lavavajillas/', 'Lavadora o lavavajillas']],
-    'lavavajillas-o-lavar-a-mano': [['comparar/lavadora-o-lavavajillas/', 'Lavadora o lavavajillas']],
-    'nevera-o-congelador': [['comparar/nevera-no-frost-o-ciclica/', 'No Frost o cíclica']],
-    'brasero-o-radiador-de-aceite': [['comparar/manta-electrica-o-radiador/', 'Manta eléctrica o radiador']],
-    'acumuladores-o-emisores-termicos': [['comparar/emisor-termico-o-radiador-de-aceite/', 'Emisor o radiador de aceite']],
-    'calefactor-o-radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['comparar/emisor-termico-o-radiador-de-aceite/', 'Emisor o radiador de aceite']]
+    'calefactor-o-radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios']]
   }
 };
