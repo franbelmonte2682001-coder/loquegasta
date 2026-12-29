@@ -57,6 +57,11 @@ module.exports = {
     'bombilla-led-o-halogena': ['#cuadro', '¿Y toda tu casa? Suma tus aparatos'],
     'suelo-radiante-o-radiadores': ['comparar/aerotermia-o-aire-acondicionado/', '¿Aerotermia o solo aire acondicionado?'],
     'horno-o-vitroceramica': ['potencia/', '¿Puedo encender los dos a la vez?'],
+    'emisor-termico-o-radiador-de-aceite': ['potencia/', '¿Cuántos puedo encender a la vez?'],
+    'manta-electrica-o-radiador': ['comparar/brasero-o-radiador-de-aceite/', '¿Y un brasero en el salón?'],
+    'lavadora-o-lavavajillas': ['potencia/', '¿Puedo poner los dos a la vez?'],
+    'nevera-no-frost-o-ciclica': ['aparatos/nevera/', '¿Cuánto gasta la tuya al mes?'],
+    'plancha-o-centro-de-planchado': ['aparatos/plancha/', '¿Cuánto gasta tu plancha al mes?'],
     'ventilador-o-calefactor': ['aparatos/calefactor/', '¿Cuánto gasta el calefactor al mes?'],
     'bomba-de-calor': ['comparar/calefaccion-de-gas-o-aire-acondicionado/', '¿Gasta menos que la calefacción de gas?'],
     vitroceramica: ['comparar/horno-o-vitroceramica/', '¿Y el horno, gasta más?'],
@@ -99,6 +104,7 @@ module.exports = {
     hervidor: [['aparatos/cafetera/', 'Lo que gasta una cafetera']],
     calefactor: [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
+    'manta-electrica': [['comparar/manta-electrica-o-radiador/', 'Manta eléctrica o radiador']],
     'emisor-termico': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['potencia/', '¿Saltará la luz?']],
     'estufa-de-pellets': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
     'estufa-de-butano': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['calefaccion-mas-barata/', 'La calefacción más barata']],
@@ -108,6 +114,11 @@ module.exports = {
     'aire-acondicionado': [['frigorias/', '¿Cuántas frigorías necesito?'], ['aparatos/aire-acondicionado-portatil/', 'Aire portátil']],
     'pellets-o-aire-acondicionado': [['cuanto-dura-un-saco-de-pellets/', 'Lo que dura un saco']],
     'estufa-de-butano-o-radiador-electrico': [['cuanto-dura-una-bombona-de-butano/', 'Lo que dura una bombona'], ['radiador-1000-1500-2000-w/', 'Radiadores por vatios']],
-    'calefactor-o-radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios']]
+    'lavadora-o-secadora': [['comparar/lavadora-o-lavavajillas/', 'Lavadora o lavavajillas']],
+    'lavavajillas-o-lavar-a-mano': [['comparar/lavadora-o-lavavajillas/', 'Lavadora o lavavajillas']],
+    'nevera-o-congelador': [['comparar/nevera-no-frost-o-ciclica/', 'No Frost o cíclica']],
+    'brasero-o-radiador-de-aceite': [['comparar/manta-electrica-o-radiador/', 'Manta eléctrica o radiador']],
+    'acumuladores-o-emisores-termicos': [['comparar/emisor-termico-o-radiador-de-aceite/', 'Emisor o radiador de aceite']],
+    'calefactor-o-radiador-de-aceite': [['radiador-1000-1500-2000-w/', 'Tabla por vatios'], ['comparar/emisor-termico-o-radiador-de-aceite/', 'Emisor o radiador de aceite']]
   }
 };
