@@ -5,7 +5,7 @@ if(C.d)m=C.d;
 function trae(){return m?Promise.resolve(m):fetch(C.datos).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(d){return m=d})}
 function val(n,d){var i=panel.querySelector('input[name='+n+']:checked');return i?i.value:d}
 function op(){var o={titulo:C.titulo,credito:C.credito,marca:C.marca,ver:val('ver','mudo'),color:val('color','blanco'),idioma:val('idioma','es'),sale:val('sale','todo')};
-  ['capitales','municipios','contorno','islas','comunidades','mar'].forEach(function(k){o[k]=!!($(k)&&$(k).checked)});if(o.color=='pintar')o.pinta=pinta;return o}
+  ['capitales','municipios','contorno','islas','comunidades','mar','silueta','iberica','vecinos'].forEach(function(k){o[k]=!!($(k)&&$(k).checked)});if(o.color=='pintar')o.pinta=pinta;return o}
 function hojas(){var o=op(),h=[Hoja.hoja(m,o)];if(o.ver=='numeros'){h.push(Hoja.lista(m,o));h.push(Hoja.lista(m,o,1))}return h}
 function dibuja(){return trae().then(function(){var o=op();if(juego)o={titulo:C.titulo,credito:C.credito,marca:C.marca,ficha:false,pinta:juego.pinta,mar:o.mar};
   var con=document.activeElement&&caja.contains(document.activeElement)&&document.activeElement.getAttribute('data-r'),vivo=juego||o.color=='pintar';
@@ -39,19 +39,19 @@ function nombre(x){var v=val('ver','mudo');return'mapa-'+C.base+(v=='mudo'?'':'-
 if(C.d){['baja','imprime','foto'].forEach(function(i){$(i).addEventListener('click',function(e){e.stopImmediatePropagation();avisa('En esta vista de prueba no se puede imprimir ni descargar. En la web sí.')},true)})}
 $('baja').onclick=function(){hazPDF().then(function(b){guarda(b,nombre('pdf'))}).catch(falla)};
 function falla(){avisa('No se ha podido preparar. Mira si tienes conexión y vuelve a intentarlo.')}
-function llena(pa){$('impreso').innerHTML=m?hojas().map(function(h){return Hoja.aSVG(h,m)}).join(''):caja.innerHTML;var v=m?{width:m.w,height:m.h}:caja.querySelector('img')||{width:297,height:210},s=$('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+pa+' '+(v.width>v.height?'landscape':'portrait')+';margin:0}'}
+function llena(pa){var va=+(/^x(\d)$/.exec(pa)||[])[1]||0;$('impreso').innerHTML=m?hojas().map(function(h){return va?Hoja.junta(h,m,va):Hoja.aSVG(h,m)}).join(''):caja.innerHTML;var v=m?{width:m.w,height:m.h}:caja.querySelector('img')||{width:297,height:210},s=$('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+(va?'A4':pa)+' '+(v.width>v.height==(va!=2)?'landscape':'portrait')+';margin:0}'}
 /* Ctrl+P sin pasar por el botón */
 addEventListener('beforeprint',function(){llena(val('papel','A4').replace(/^mural.*/,'A4'))});
 /* si el navegador no abre la impresora (pasa dentro de otras aplicaciones del móvil), el PDF hace el mismo servicio */
 var ha=0;addEventListener('beforeprint',function(){ha=1});
-function hecho(){var o=op();if(val('papel','A4')!='A4'||o.capitales||o.municipios||o.contorno||o.islas||o.comunidades||o.mar||!/^(blanco|relieve)$/.test(o.color)||o.idioma!='es'||m.sitios&&o.color!='relieve'||o.sale!='todo')return null;return'../'.repeat(C.datos.split('../').length-1)+'pdf/mapa-mudo-'+C.base+{mudo:'',nombres:'-con-nombres',numeros:'-numerado',capitales:'-con-capitales'}[o.ver]+'.pdf'}
+function hecho(){var o=op();if(val('papel','A4')!='A4'||o.capitales||o.municipios||o.contorno||o.islas||o.comunidades||o.mar||o.silueta||o.iberica||o.vecinos||!/^(blanco|relieve)$/.test(o.color)||o.idioma!='es'||m.sitios&&o.color!='relieve'||o.sale!='todo')return null;return'../'.repeat(C.datos.split('../').length-1)+'pdf/mapa-mudo-'+C.base+{mudo:'',nombres:'-con-nombres',numeros:'-numerado',capitales:'-con-capitales'}[o.ver]+'.pdf'}
 function ayuda(b){var a=$('ayuda');a.hidden=ha&&!matchMedia('(pointer:coarse)').matches;if(a.hidden)return;var h=hecho(),x=document.createElement('a');x.href=h||'#';x.textContent='abre el PDF';if(h)x.target='_blank';else x.onclick=function(e){e.preventDefault();$('baja').click()};a.textContent='¿No ha salido la impresora? Entonces ';a.appendChild(x);a.appendChild(document.createTextNode(' e imprímelo desde ahí.'));b.after(a)}
 function imprime(b){var pa=val('papel','A4');trae().then(function(){
   if(/^mural/.test(pa)){hazPDF().then(function(b){guarda(b,nombre('pdf'))}).catch(falla);return}
   llena(pa);ha=0;print();setTimeout(function(){ayuda(b)},300)}).catch(falla)}
 $('imprime').onclick=$('imprime2').onclick=function(){imprime(this)};$('baja2').onclick=function(){$('baja').click()};
 /* los de «Listos para imprimir» marcan sus opciones y salen a la impresora */
-var LISTO={'-con-nombres':['ver-nombres'],'-numerado':['ver-numeros'],'-con-capitales':['ver-capitales'],'-comunidades':['comunidades'],'-comunidades-colores':['ver-nombres','color-comunidades','mar'],'-gris':['color-gris'],'-solo-rios':['sale-rios'],'-solo-rios-numerado':['sale-rios','ver-numeros'],'-solo-montanas':['sale-tierra'],'-solo-montanas-numerado':['sale-tierra','ver-numeros'],'-colores':['ver-nombres','color-colores','mar'],'-municipios':['municipios'],'-contorno':['contorno'],'-islas':['islas']};
+var LISTO={'-con-nombres':['ver-nombres'],'-numerado':['ver-numeros'],'-con-capitales':['ver-capitales'],'-comunidades':['comunidades'],'-comunidades-colores':['ver-nombres','color-comunidades','mar'],'-gris':['color-gris'],'-sin-relieve':['color-blanco'],'-solo-espana':['silueta'],'-con-mares-y-vecinos':['vecinos','mar'],'-peninsula-iberica':['iberica'],'-cuatro':['papel-x4'],'-solo-rios':['sale-rios'],'-solo-rios-numerado':['sale-rios','ver-numeros'],'-solo-montanas':['sale-tierra'],'-solo-montanas-numerado':['sale-tierra','ver-numeros'],'-colores':['ver-nombres','color-colores','mar'],'-municipios':['municipios'],'-contorno':['contorno'],'-islas':['islas']};
 [].forEach.call(document.querySelectorAll('[data-k]'),function(b){b.onclick=function(){if(juego)acaba();panel.reset();(LISTO[b.getAttribute('data-k')]||[]).forEach(function(i){if($(i))$(i).checked=true});rotulo();dibuja();imprime(b)}});
 /* la barra de abajo del móvil se quita cuando el botón grande ya está a la vista */
 if(window.IntersectionObserver)new IntersectionObserver(function(e){document.querySelector('.barra').classList.toggle('fu',e[0].isIntersecting)}).observe($('imprime'));

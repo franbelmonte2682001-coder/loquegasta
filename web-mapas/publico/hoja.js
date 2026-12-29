@@ -54,7 +54,10 @@ function filtra(m,o){if(!m.sitios||!/^(rios|tierra)$/.test(o.sale||''))return m;
 
 /* Hoja completa. Devuelve {w,h,l:[…]} */
 function hoja(m,o){
-  o=Object.assign({},o);m=filtra(m,o);if(o.islas&&m.islas){o.contorno=1;o.ver='mudo'}o.ver=o.ver||'mudo';var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],ox=100,oy=ap?250:260,g=(o.grosor||1)*(m.linea||1);
+  o=Object.assign({},o);m=filtra(m,o);
+  /* el contorno de España: sin vecinos, o la península entera con Portugal */
+  if(o.iberica&&m.iberica){o.titulo='Península ibérica';o.silueta=0;m=Object.assign({},m,{contexto:'',marcos:[],regiones:m.iberica.map(function(d,i){return{id:'P'+i,d:d,x:null}})})}
+  if(o.silueta)o.sincontexto=1;if(o.silueta||o.iberica)o.mar=0;if(o.islas&&m.islas){o.contorno=1;o.ver='mudo'}o.ver=o.ver||'mudo';var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],ox=100,oy=ap?250:260,g=(o.grosor||1)*(m.linea||1);
   function mueve(l){l.forEach(function(e){e.dx=ox;e.dy=oy;e.k=m.id});return l}
   var A=[];
   if(o.mar)A.push({t:'r',x:0,y:0,w:m.w,h:m.h,re:MAR});
@@ -70,11 +73,12 @@ function hoja(m,o){
   }else{
   var cx=m.contexto&&!o.sincontexto?[{t:'p',d:m.contexto,re:'#f1f1ef',c:'#b9b9b6',w:1.6,corta:1}]:[],mc=m.marcos.map(function(b){return{t:'r',x:b[0],y:b[1],w:b[2],h:b[3],c:'#777',w2:2.4,re:o.mar?MAR:'#fff'}});
   /* m.aparte: los recuadros enseñan también a los vecinos */(m.aparte?mc.concat(cx,mc.map(function(e){return{t:'r',x:e.x,y:e.y,w:e.w,h:e.h,c:e.c,w2:e.w2}})):cx.concat(mc)).forEach(function(e){A.push(e)});
-  m.regiones.forEach(function(r){var k=o.pinta&&o.pinta[r.id];var re=k||(o.color=='colores'&&r.c!=null&&!r.terr?COL[r.c%7]:o.color=='comunidades'&&r.cc!=null?COL[r.cc%7]:r.suave||r.terr?'#f1f1ef':'#ffffff');A.push({t:'p',d:r.d,re:re,c:o.contorno?(re=='#ffffff'?'#ffffff':re):r.suave?'#b9b9b6':'#222',w:(r.suave?1.6:3.2)*g,id:r.id,corta:1})});}
+  m.regiones.forEach(function(r){var k=o.pinta&&o.pinta[r.id];var re=k||(o.color=='colores'&&r.c!=null&&!r.terr?COL[r.c%7]:o.color=='comunidades'&&r.cc!=null?COL[r.cc%7]:r.suave||r.terr&&r.id!='C'?'#f1f1ef':'#ffffff');A.push({t:'p',d:r.d,re:re,c:o.contorno?(re=='#ffffff'?'#ffffff':re):r.suave?'#b9b9b6':'#222',w:(r.suave?1.6:3.2)*g,id:r.id,corta:1})});}
   if(m.borde)A.push({t:'p',d:m.borde,c:'#222',w:4.5});
   if(o.municipios&&m.municipios){A.push({t:'p',d:m.municipios,c:'#8a8a86',w:1.5*g});m.regiones.forEach(function(r){A.push({t:'p',d:r.d,c:'#222',w:4*g})})}
   if(m.comus&&(o.comunidades||o.color=='comunidades'))A.push({t:'p',d:m.comus,c:'#111',w:9*g});
   if(m.rios)m.rios.forEach(function(r){A.push({t:'p',d:r.d,c:'#2b7db0',w:5*g})});
+  if(o.vecinos&&m.vecinos)m.vecinos.concat(m.agua.map(function(a){return[a.nombre,m.vx&&m.vx[a.l]||a.x,a.y,34,1]})).forEach(function(v){if(o.iberica&&!v[4]&&v[0]!='Portugal'||o.silueta&&!v[4])return;var ls=v[4]&&ancho(v[0],34)>280?parte(v[0]):[v[0]];ls.forEach(function(s,i){A.push({t:'x',x:v[1],y:v[2]+(i-(ls.length-1)/2)*37+12,s:s,z:v[3],al:'c',c:v[4]?'#2f6f97':'#555',f:v[4]?'i':'n',halo:1})})});
   var fuera=rotulos(m,o,A);L=L.concat(mueve(A));
   // cabecera y pie
   if(o.titulo)L.push({t:'x',x:100,y:165,s:o.titulo,z:58,al:'i',c:'#111',f:'b'});
@@ -114,6 +118,10 @@ function dentro(H){var s='',ab=null;
 function r1(v){return Math.round(v*10)/10}
 function aSVG(H,m,x){var id=typeof document=='undefined'?m.id:m.id+'-'+(++NC);H.l.forEach(function(e){e.k=id});return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+H.w+' '+H.h+'" font-family="Helvetica,Arial,sans-serif" stroke-linejoin="round"'+(x||'')+'><defs><clipPath id="k'+id+'"><rect width="'+m.w+'" height="'+m.h+'"/></clipPath><style>.h{paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-opacity:.75}</style></defs><rect width="'+H.w+'" height="'+H.h+'" fill="#fff"/>'+dentro(H)+'</svg>'}
 
+/* varios mapas en un folio: 2 (con el folio girado) o 4. Devuelve dónde va cada uno y su escala */
+function reparte(H,n){var g=n==2,w=g?H.h:H.w,h=g?H.w:H.h,q=g?Math.SQRT1_2:.5,p=[];for(var i=0;i<n;i++)p.push(H.w>H.h?(g?[0,i*h/2]:[i%2*w/2,(i>>1)*h/2]):(g?[i*w/2,0]:[i%2*w/2,(i>>1)*h/2]));return{w:w,h:h,q:q,p:p,c:g?(H.w>H.h?[[0,h/2,w,h/2]]:[[w/2,0,w/2,h]]):[[0,h/2,w,h/2],[w/2,0,w/2,h]]}}
+function junta(H,m,n,x){var R=reparte(H,n);return'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+R.w+' '+R.h+'"'+(x||'')+'>'+R.p.map(function(p){return'<g font-family="Helvetica,Arial,sans-serif" stroke-linejoin="round" transform="translate('+r1(p[0])+' '+r1(p[1])+') scale('+R.q+')">'+aSVG(H,m).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')+'</g>'}).join('')+R.c.map(function(c){return'<line x1="'+c[0]+'" y1="'+c[1]+'" x2="'+c[2]+'" y2="'+c[3]+'" stroke="#999" stroke-width="2" stroke-dasharray="14 14"/>'}).join('')+'</svg>'}
+
 /* ---------- PDF ---------- */
 var CP={0x2019:0x92,0x2018:0x91,0x201c:0x93,0x201d:0x94,0x2013:0x96,0x2014:0x97,0x2026:0x85,0x20ac:0x80,0x160:0x8a,0x161:0x9a,0x17d:0x8e,0x17e:0x9e,0x152:0x8c,0x153:0x9c};
 function cod(s){var o='';for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);if(CP[c])c=CP[c];else if(c>255){var b=s[i].normalize('NFD').charCodeAt(0);c=b<256?b:63}o+=c==40||c==41||c==92?'\\'+String.fromCharCode(c):String.fromCharCode(c)}return o}
@@ -129,8 +137,8 @@ function aPDF(hojas,m,op){op=op||{};var K=72/254,ob=[],pag=[];function mete(s){o
   mete('');mete('');['Helvetica','Helvetica-Bold','Times-Italic'].forEach(function(f){mete('<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>')});
   hojas.forEach(function(H,ih){var c=trazo(H,H.m||m),flt='';if(op.comprime){c=op.comprime(c);flt='/Filter/FlateDecode'}
     var fx=mete('<</Type/XObject/Subtype/Form/BBox[0 0 '+H.w+' '+H.h+']/Resources<</Font<</F1 3 0 R/F2 4 0 R/F3 5 0 R>>>>'+flt+'/Length '+c.length+'>>\nstream\n'+c+'\nendstream');
-    var n=ih==0&&/^mural/.test(op.papel||'')?Math.sqrt(+op.papel.slice(5)):1,esc_=op.papel=='A3'?Math.SQRT2:1,pw=H.w*K*esc_,ph=H.h*K*esc_;
-    for(var f=0;f<n;f++)for(var k=0;k<n;k++){var s;if(n==1)s='q '+(K*esc_)+' 0 0 '+(-K*esc_)+' 0 '+ph+' cm /M Do Q';
+    var n=ih==0&&/^mural/.test(op.papel||'')?Math.sqrt(+op.papel.slice(5)):1,esc_=op.papel=='A3'?Math.SQRT2:1,pw=H.w*K*esc_,ph=H.h*K*esc_,va=/^x[24]$/.test(op.papel||'')?reparte(H,+op.papel[1]):null;if(va){pw=va.w*K;ph=va.h*K}
+    for(var f=0;f<n;f++)for(var k=0;k<n;k++){var s;if(va)s='q '+K+' 0 0 '+(-K)+' 0 '+ph+' cm '+va.p.map(function(p){return'q '+va.q+' 0 0 '+va.q+' '+r1(p[0])+' '+r1(p[1])+' cm /M Do Q '}).join('')+'0.6 G 2 w [14 14] 0 d '+va.c.map(function(c){return c[0]+' '+c[1]+' m '+c[2]+' '+c[3]+' l S '}).join('')+'Q';else if(n==1)s='q '+(K*esc_)+' 0 0 '+(-K*esc_)+' 0 '+ph+' cm /M Do Q';
       else{ // cada folio enseña su trozo; 8 mm de margen blanco y 6 mm que se repiten para pegar
         var mg=80,so=60,uw=H.w-2*mg,uh=H.h-2*mg,tw=n*uw-(n-1)*so,th=n*uh-(n-1)*so,q=Math.min(tw/(H.w-120),th/(H.h-120)),x0=k*(uw-so),y0=f*(uh-so);
         s='q '+K+' 0 0 '+(-K)+' 0 '+ph+' cm q '+mg+' '+mg+' '+uw+' '+uh+' re W n q '+q+' 0 0 '+q+' '+(mg-x0-60*q)+' '+(mg-y0-60*q)+' cm /M Do Q Q 0.6 G 1.5 w '+(k?mg+so+' 20 m '+(mg+so)+' 70 l S ':'')+(f?'20 '+(mg+so)+' m 70 '+(mg+so)+' l S ':'')+'BT /F1 22 Tf 1 0 0 -1 '+mg+' '+(H.h-35)+' Tm 0.45 g ('+cod('Folio '+(f*n+k+1)+' de '+n*n+(k||f?'. Monta este folio sobre el anterior hasta las rayitas.':'.'))+') Tj ET Q'}
@@ -140,6 +148,6 @@ function aPDF(hojas,m,op){op=op||{};var K=72/254,ob=[],pag=[];function mete(s){o
   var s='%PDF-1.5\n%\xe2\xe3\xcf\xd3\n',pos=[];ob.forEach(function(b,i){pos.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});var x=s.length;s+='xref\n0 '+(ob.length+1)+'\n0000000000 65535 f \n'+pos.map(function(p){return('000000000'+p).slice(-10)+' 00000 n \n'}).join('')+'trailer\n<</Size '+(ob.length+1)+'/Root 1 0 R/Info '+inf+' 0 R>>\nstartxref\n'+x+'\n%%EOF';
   return s}
 function aBytes(s){var b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i)&255;return b}
-var API={hoja:hoja,lista:lista,aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,COL:COL,ALTO:ALTO,tipo:tipo};
+var API={hoja:hoja,junta:junta,lista:lista,aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,COL:COL,ALTO:ALTO,tipo:tipo};
 if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Hoja=API;
 })(this);
