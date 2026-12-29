@@ -44,6 +44,8 @@ ent.addEventListener('compositionend',()=>{componiendo=false;ent.dataset.muerta=
 ent.addEventListener('keydown',e=>{if(e.key=='Dead'){ent.dataset.muerta=1;guia(P.texto[P.val.length])}if(e.key=='Enter')e.preventDefault()});
 ent.addEventListener('paste',e=>e.preventDefault());ent.addEventListener('drop',e=>e.preventDefault());
 ent.addEventListener('focus',()=>caja.classList.add('dentro'));ent.addEventListener('blur',()=>caja.classList.remove('dentro'));
+// al abrirse el teclado del móvil, sube el texto para que no quede tapado
+window.visualViewport?.addEventListener('resize',()=>{if(!caja.classList.contains('dentro')||visualViewport.height>600)return;const t=txt.getBoundingClientRect().top-visualViewport.offsetTop;if(t<0||t>visualViewport.height*.4)scrollBy(0,t-16)});
 pant.addEventListener('click',()=>{if(!fin)ent.focus({preventScroll:true})});
 function paso(){if(seg&&performance.now()-P.t0>=seg*1000)acaba();else cuenta()}
 function acaba(){if(fin)return;fin=true;clearInterval(reloj);const d=P.datos(seg?seg*1000:0);ent.disabled=true;caja.classList.add('acabado');cuenta();$('.v-p',caja).textContent=d.ppm;guia();
