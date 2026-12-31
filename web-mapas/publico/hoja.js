@@ -7,9 +7,9 @@ function ancho(s,t){var a=0,b=s.normalize('NFD');for(var i=0;i<b.length;i++){var
 var COL=['#ffcf74','#b1de8b','#ffaa99','#cdb8f2','#fff07d','#9bd8ef','#e3c39b'];
 var MAR='#dcecf5';
 /* mapas físicos: un tono por altura (0, 200, 500, 1.000 y 2.000 m) */
-var ALTO={relieve:['#d5e6bb','#f1ecb8','#f5d897','#e3b177','#bd8656'],gris:['#ffffff','#ececec','#d8d8d8','#bcbcbc','#949494']};
-var TIPO={sierra:'montañas',llano:'meseta, valle o llanura',pico:'pico',cabo:'cabo','río':'río'};
-function tipo(r){return r.va?'río, al '+r.va:TIPO[r.tipo]}
+var ALTO={relieve:['#d5e6bb','#f1ecb8','#f5d897','#e3b177','#bd8656','#8f5a35'],gris:['#ffffff','#ececec','#d8d8d8','#bcbcbc','#949494','#6b6b6b']};
+var TIPO={sierra:'montañas',llano:'meseta, valle o llanura',pico:'pico',cabo:'cabo','río':'río',lago:'lago'};
+function tipo(r){return r.va?'río, al '+r.va:/^(Gran )?Desierto/.test(r.nombre)?'desierto':TIPO[r.tipo]}
 function parte(s){var p=s.split(' ');if(p.length<2)return null;var m=null;for(var i=1;i<p.length;i++){var a=p.slice(0,i).join(' '),b=p.slice(i).join(' '),w=Math.max(ancho(a,1),ancho(b,1));if(!m||w<m.w)m={w:w,l:[a,b]}}return m.l}
 
 /* las capitales con su punto; la comunidad que tiene dos sedes lleva las dos */
@@ -24,7 +24,7 @@ function rotulos(m,o,L){
   if(o.capitales||o.ver=='capitales')m.regiones.forEach(function(r){(r.cap||[]).forEach(function(c){L.push({t:'c',x:c[0],y:c[1],r:7,re:'#c0271d'});puestos.push([c[0]-10,c[1]-10,c[0]+10,c[1]+10])})});
   if(o.ver!='mudo'&&m.agua&&!m.sinagua)m.agua.forEach(function(a){var ls=o.ver!='numeros'?(ancho(a.nombre,34)>330?parte(a.nombre)||[a.nombre]:[a.nombre]):[a.l];var w=Math.max.apply(0,ls.map(function(s){return ancho(s,34)}));puestos.push(caja(a.x,a.y,w,ls.length*37));escribe(ls,a.x,a.y,34,{c:'#2f6f97',f:'i'})});
   if(o.ver=='mudo')return fuera;
-  var R=o.ver=='capitales'?ciudades(m):m.sitios?m.sitios.map(function(r){var g=r.tipo=='sierra'||r.tipo=='llano';return{n:r.n,nombre:r.nombre,x:r.x,y:r.y,w:g?330:0,h:120,a:r.tipo=='sierra'?3:g?2:1,rio:g?0:1,tipo:r.tipo,tmax:m.linea?31:35}}):m.rios?m.rios.map(function(r){return{n:r.n,nombre:r.nombre,x:r.x,y:r.y,w:0,h:0,a:r.largo,rio:1}}):m.regiones.slice();
+  var R=o.ver=='capitales'?ciudades(m):m.sitios?m.sitios.map(function(r){var g=r.tipo=='sierra'||r.tipo=='llano';return{n:r.n,nombre:r.nombre,x:r.x,y:r.y,w:g?330:0,h:120,a:r.tipo=='sierra'?3:g?2:1,rio:g?0:1,tipo:r.tipo,rumbo:r.rumbo,tmax:m.linea?31:35}}):m.rios?m.rios.map(function(r){return{n:r.n,nombre:r.nombre,x:r.x,y:r.y,w:0,h:0,a:r.largo,rio:1}}):m.regiones.slice();
   if(m.rios&&o.ver=='nombres')m.regiones.forEach(function(r){});
   R.sort(function(a,b){return b.a-a.a});
   R.forEach(function(r){
@@ -69,7 +69,8 @@ function hoja(m,o){
     m.regiones.forEach(function(r){if(m.marcos.length&&r.terr)A.push({t:'p',d:r.d,re:T[0],c:T[0],w:.5,corta:1})});
     m.relieve.forEach(function(d,i){A.push({t:'p',d:d,re:T[i+1],c:T[i+1],w:.5,corta:1})});
     A.push({t:'p',d:m.contexto,c:'#77776c',w:1.6,corta:1});
-    m.regiones.forEach(function(r){A.push({t:'p',d:r.d,c:fino?'#66665c':'#222',w:fino?1.8:3.2,corta:1})});
+    m.regiones.forEach(function(r){A.push({t:'p',d:r.d,c:fino?'#66665c':'#222',w:fino?1.8:3.2*(m.linea||1),corta:1})});
+    if(m.lagos)A.push({t:'p',d:m.lagos,re:o.mar?MAR:o.color=='gris'?'#fff':'#cfe3ee',c:'#2b7db0',w:1.6,corta:1});
   }else{
   var cx=m.contexto&&!o.sincontexto?[{t:'p',d:m.contexto,re:'#f1f1ef',c:'#b9b9b6',w:1.6,corta:1}]:[],mc=m.marcos.map(function(b){return{t:'r',x:b[0],y:b[1],w:b[2],h:b[3],c:'#777',w2:2.4,re:o.mar?MAR:'#fff'}});
   /* m.aparte: los recuadros enseñan también a los vecinos */(m.aparte?mc.concat(cx,mc.map(function(e){return{t:'r',x:e.x,y:e.y,w:e.w,h:e.h,c:e.c,w2:e.w2}})):cx.concat(mc)).forEach(function(e){A.push(e)});
@@ -77,14 +78,14 @@ function hoja(m,o){
   if(m.borde)A.push({t:'p',d:m.borde,c:'#222',w:4.5});
   if(o.municipios&&m.municipios){A.push({t:'p',d:m.municipios,c:'#8a8a86',w:1.5*g});m.regiones.forEach(function(r){A.push({t:'p',d:r.d,c:'#222',w:4*g})})}
   if(m.comus&&(o.comunidades||o.color=='comunidades'))A.push({t:'p',d:m.comus,c:'#111',w:9*g});
-  if(m.rios)m.rios.forEach(function(r){A.push({t:'p',d:r.d,c:'#2b7db0',w:5*g})});
+  if(m.rios)m.rios.forEach(function(r){A.push({t:'p',d:r.d,c:'#2b7db0',w:Math.max(3.4,5*g),corta:1})});
   if(o.vecinos&&m.vecinos)m.vecinos.concat(m.agua.map(function(a){return[a.nombre,m.vx&&m.vx[a.l]||a.x,a.y,34,1]})).forEach(function(v){if(o.iberica&&!v[4]&&v[0]!='Portugal'||o.silueta&&!v[4])return;var ls=v[4]&&ancho(v[0],34)>280?parte(v[0]):[v[0]];ls.forEach(function(s,i){A.push({t:'x',x:v[1],y:v[2]+(i-(ls.length-1)/2)*37+12,s:s,z:v[3],al:'c',c:v[4]?'#2f6f97':'#555',f:v[4]?'i':'n',halo:1})})});
   var fuera=rotulos(m,o,A);L=L.concat(mueve(A));
   // cabecera y pie
   if(o.titulo)L.push({t:'x',x:100,y:165,s:o.titulo,z:58,al:'i',c:'#111',f:'b'});
   if(o.ficha!==false){var x0=ap?1870:1100;if(o.titulo&&ancho(o.titulo,58)>x0-160&&!ap){L.push({t:'x',x:100,y:235,s:'Nombre',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:225,y1:240,x2:1450,y2:240,w:2,c:'#777'},{t:'x',x:1490,y:235,s:'Fecha',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:1595,y1:240,x2:w-100,y2:240,w:2,c:'#777'})}
     else L.push({t:'x',x:x0,y:165,s:'Nombre',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:x0+125,y1:170,x2:w-420,y2:170,w:2,c:'#777'},{t:'x',x:w-390,y:165,s:'Fecha',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:w-290,y1:170,x2:w-100,y2:170,w:2,c:'#777'})}
-  if(T){var lx=w/2-330;['0','200','500','1.000','2.000 m'].forEach(function(t,i){L.push({t:'r',x:lx+i*150,y:h-88,w:44,h:30,re:T[i],c:'#777',w2:1.5},{t:'x',x:lx+i*150+52,y:h-64,s:t,z:24,al:'i',c:'#333',f:'n'})})}
+  if(T){var ley=['0','200','500','1.000','2.000 m'];if(m.relieve.length>4)ley[4]='2.000',ley.push('4.000 m');var lx=w/2-(ley.length>5?405:330);ley.forEach(function(t,i){L.push({t:'r',x:lx+i*150,y:h-88,w:44,h:30,re:T[i],c:'#777',w2:1.5},{t:'x',x:lx+i*150+52,y:h-64,s:t,z:24,al:'i',c:'#333',f:'n'})})}
   if(o.islas&&m.islas)m.islas.forEach(function(i){L.push({t:'x',x:ox+i[1],y:oy+i[2],s:i[0],z:i[3],al:'c',c:'#111',f:'n',halo:1})});
   L.push({t:'x',x:100,y:h-62,s:o.credito||'',z:20,al:'i',c:'#777',f:'n'},{t:'x',x:w-100,y:h-62,s:o.marca||'',z:24,al:'d',c:'#444',f:'b'});
   return{w:w,h:h,l:L,fuera:fuera}}

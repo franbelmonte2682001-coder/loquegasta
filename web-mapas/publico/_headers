@@ -58,16 +58,22 @@
   Link: <https://mapasparaimprimir.com/espana/la-rioja/>; rel="canonical"
 /pdf/mapa-mudo-mundo-paises*
   Link: <https://mapasparaimprimir.com/mundo/paises/>; rel="canonical"
+/pdf/mapa-mudo-mundo-fisico*
+  Link: <https://mapasparaimprimir.com/mundo/fisico/>; rel="canonical"
 /pdf/mapa-mudo-mundo-continentes*
   Link: <https://mapasparaimprimir.com/mundo/continentes/>; rel="canonical"
 /pdf/mapa-mudo-europa-paises*
   Link: <https://mapasparaimprimir.com/europa/paises/>; rel="canonical"
 /pdf/mapa-mudo-europa-fisico*
   Link: <https://mapasparaimprimir.com/europa/fisico/>; rel="canonical"
+/pdf/mapa-mudo-europa-rios*
+  Link: <https://mapasparaimprimir.com/europa/rios/>; rel="canonical"
 /pdf/mapa-mudo-europa-union-europea*
   Link: <https://mapasparaimprimir.com/europa/union-europea/>; rel="canonical"
 /pdf/mapa-mudo-america-paises*
   Link: <https://mapasparaimprimir.com/america/paises/>; rel="canonical"
+/pdf/mapa-mudo-america-fisico*
+  Link: <https://mapasparaimprimir.com/america/fisico/>; rel="canonical"
 /pdf/mapa-mudo-america-sur*
   Link: <https://mapasparaimprimir.com/america/sur/>; rel="canonical"
 /pdf/mapa-mudo-america-central-y-caribe*
@@ -76,8 +82,12 @@
   Link: <https://mapasparaimprimir.com/mundo/paises-hispanohablantes/>; rel="canonical"
 /pdf/mapa-mudo-africa-paises*
   Link: <https://mapasparaimprimir.com/africa/paises/>; rel="canonical"
+/pdf/mapa-mudo-africa-fisico*
+  Link: <https://mapasparaimprimir.com/africa/fisico/>; rel="canonical"
 /pdf/mapa-mudo-asia-paises*
   Link: <https://mapasparaimprimir.com/asia/paises/>; rel="canonical"
+/pdf/mapa-mudo-asia-fisico*
+  Link: <https://mapasparaimprimir.com/asia/fisico/>; rel="canonical"
 /pdf/mapa-mudo-oceania-paises*
   Link: <https://mapasparaimprimir.com/oceania/paises/>; rel="canonical"
 /pdf/mapa-mudo-mexico-estados*
