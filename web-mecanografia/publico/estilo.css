@@ -99,3 +99,4 @@ footer{background:var(--azul2);margin-top:0}footer .an{max-width:1500px}
 @media print{body{background:#fff;color:#000;padding:0}.dip{outline:0}}
 @media print{.cab,footer,.nop{display:none!important}.dip{margin:0 auto;page-break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 landscape;margin:15mm}}
 *{font-variant-ligatures:none!important}@media(max-width:480px){td,th{font-size:15px;overflow-wrap:break-word}}
+.marco{padding-bottom:0}.marco .credito{margin:0;padding:10px clamp(16px,3vw,40px);font-size:15px}.marco .maquina h1{font-size:2rem}@media(max-width:760px){.marco .zona-teclado,.marco .dedo,.marco .de-tec{display:none}}
