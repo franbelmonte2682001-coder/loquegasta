@@ -31,7 +31,9 @@ function trazo(H){var s='1 j 1 J\n';H.l.forEach(function(e){
 function aPDF(hojas,op){op=op||{};var K=72/254,ob=['',''],pag=[];function mete(s){ob.push(s);return ob.length}
   ['Helvetica','Helvetica-Bold'].forEach(function(f){mete('<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>')});
   hojas.forEach(function(H){var ph=H.h*K,c='q '+K.toFixed(6)+' 0 0 '+(-K).toFixed(6)+' 0 '+ph.toFixed(2)+' cm\n'+trazo(H)+'Q',f='';if(op.comprime){c=op.comprime(c);f='/Filter/FlateDecode'}
-    var st=mete('<</Length '+c.length+f+'>>\nstream\n'+c+'\nendstream');pag.push(mete('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+(H.w*K).toFixed(2)+' '+ph.toFixed(2)+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+st+' 0 R>>'))});
+    /* el nombre de la web, abajo, se puede pulsar en el PDF */
+    var w=(H.l||[]).filter(function(x){return x.s=='hojasparaimprimir.com'})[0],an='';if(w)an='/Annots['+mete('<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect['+[(w.x-ancho(w.s,w.z)-12)*K,(H.h-w.y-22)*K,(w.x+12)*K,(H.h-w.y+w.z+14)*K].map(function(v){return v.toFixed(2)}).join(' ')+']/A<</S/URI/URI(https://hojasparaimprimir.com/'+(op.enlace||'')+')>>>>')+' 0 R]';
+    var st=mete('<</Length '+c.length+f+'>>\nstream\n'+c+'\nendstream');pag.push(mete('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+(H.w*K).toFixed(2)+' '+ph.toFixed(2)+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+st+' 0 R'+an+'>>'))});
   ob[0]='<</Type/Catalog/Pages 2 0 R/Lang(es)/ViewerPreferences<</DisplayDocTitle true/PrintScaling/None>>>>';ob[1]='<</Type/Pages/Count '+pag.length+'/Kids['+pag.map(function(p){return p+' 0 R'}).join(' ')+']>>';
   var inf=mete('<</Title('+cod(op.titulo||'Hojas')+')/Creator(Hojas para imprimir)>>'),s='%PDF-1.5\n%\xe2\xe3\xcf\xd3\n',pos=[];
   ob.forEach(function(b,i){pos.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});var x=s.length;

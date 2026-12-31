@@ -23,6 +23,7 @@ p{margin:0}a{color:inherit;text-underline-offset:3px}
 .cab nav{flex:1;display:flex}
 .cab nav a{flex:1 0 auto;display:flex;align-items:center;justify-content:center;min-height:52px;padding:0 10px;text-decoration:none;border-left:2px solid var(--tinta);font-weight:700;white-space:nowrap}
 .cab nav a:hover,.cab nav a[aria-current]{background:var(--t)}
+@media(max-width:1140px){.cab .an{display:block}.cab .marca{min-height:46px;padding:0 14px}.cab nav{overflow-x:auto;scrollbar-width:none;border-top:2px solid var(--tinta)}.cab nav a:first-child{border-left:0}}
 /* página de una hoja */
 .taller{max-width:none;display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;gap:20px 70px;padding:28px 34px 56px 30px;background:linear-gradient(90deg,#fff 380px,var(--tinta) 380px,var(--tinta) 383px,transparent 383px)}
 .taller h1{grid-column:2;grid-row:1;width:100%;max-width:640px;margin:0 auto}

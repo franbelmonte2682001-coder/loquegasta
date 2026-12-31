@@ -13,7 +13,7 @@ function L(x1,y1,x2,y2,g,c){return{t:'l',x1:x1,y1:y1,x2:x2,y2:y2,g:g,c:c||TINTA}
 /* título y, si se pide, nombre y fecha. Devuelve dónde empieza lo demás */
 function cabeza(l,o,w){var y=150,z=62,t=o.titulo||'';if(t){while(H.ancho(t,z,1)>w-220&&z>30)z-=2;l.push(X(w/2,y+20,t,z,'c',1));y+=75}
   if(o.nombre){l.push(X(110,y+30,'Nombre',30),L(235,y+34,w-640,y+34,2,GRIS),X(w-600,y+30,'Fecha',30),L(w-500,y+34,w-110,y+34,2,GRIS));y+=85}return y}
-function pie(l,o,w,h,t){l.push(X(110,h-70,t||'',24,null,0,'#666'),X(w-110,h-70,'Hojas para imprimir',24,'d',0,'#666'))}
+function pie(l,o,w,h,t){l.push(X(110,h-70,t||'',24,null,0,'#666'),X(w-110,h-70,'hojasparaimprimir.com',24,'d',0,'#666'))}
 
 /* ---------- SOPA DE LETRAS ---------- */
 function limpia(s){return s.toUpperCase().replace(/Ñ/g,'\u0001').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0001/g,'Ñ').replace(/[^A-ZÑ]/g,'')}
