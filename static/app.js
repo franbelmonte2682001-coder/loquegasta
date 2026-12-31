@@ -258,4 +258,12 @@
     $$('.lista li').forEach(l => { const ok = n(l.textContent + ' ' + (l.dataset.b || '')).includes(t); l.hidden = !ok; l.style.display = ok ? '' : 'none'; h += ok });
     $$('.grupo').forEach(g => g.hidden = !$$('li', g).some(l => !l.hidden)); $('#nada').hidden = h > 0;
   });
+
+  // Quien nos lee desde América no paga en euros: se le ofrece la calculadora en su moneda.
+  const mo = $('#moneda'), sitio = $('.duelo, .calc');
+  if (mo && sitio && !$('#mon')) try {
+    if (/^America\//.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) {
+      const p = document.createElement('p'), a = document.createElement('a'); p.className = 'w sigue'; a.href = mo.href; a.textContent = '¿No pagas en euros? Haz la cuenta en tu moneda'; p.append(a); (sitio.closest('.cab') || sitio).after(p);
+    }
+  } catch {}
 }
