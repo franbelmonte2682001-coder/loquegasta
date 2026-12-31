@@ -63,6 +63,8 @@ module.exports = {
     'nevera-no-frost-o-ciclica': ['aparatos/nevera/', '¿Cuánto gasta la tuya al mes?'],
     'plancha-o-centro-de-planchado': ['aparatos/plancha/', '¿Cuánto gasta tu plancha al mes?'],
     'nevera-o-television': ['comparar/television-u-ordenador/', '¿Y la tele o el ordenador?'],
+    'termo-de-50-o-80-litros': ['comparar/termo-encendido-o-apagado/', '¿Lo apago por la noche?'],
+    'lavavajillas-eco-o-normal': ['comparar/lavavajillas-o-lavar-a-mano/', '¿Y lavar a mano?'],
     'termo-encendido-o-apagado': ['comparar/termo-electrico-o-calentador-de-gas/', '¿Saldría mejor un calentador de gas?'],
     'aire-acondicionado-encendido-o-apagado': ['comparar/ventilador-o-aire-acondicionado/', '¿Y si pones solo el ventilador?'],
     'lavar-en-frio-o-en-caliente': ['comparar/lavadora-o-secadora/', '¿Y la secadora, gasta más?'],
