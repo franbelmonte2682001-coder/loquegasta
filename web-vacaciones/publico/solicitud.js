@@ -50,5 +50,10 @@
     if (!validos(d.tramos).length) { di('Pon antes el primer y el último día.'); caja.querySelector('input').focus(); return; }
     try { navigator.clipboard.writeText(texto(d)).then(() => di('Copiado. Pégalo en un correo o en WhatsApp.'), () => di('Tu navegador no deja copiar. Prueba a imprimirla.')); } catch (e) { di('Tu navegador no deja copiar. Prueba a imprimirla.'); }
   });
+  // Ejemplos: el botón copia el texto que tiene al lado.
+  document.querySelectorAll('[data-copia]').forEach(b => b.addEventListener('click', () => {
+    const di = (t, ok) => { $('#copia-n').textContent = t; if (ok) { b.textContent = 'Copiado'; setTimeout(() => { b.textContent = 'Copiar'; }, 2000); } }, mal = () => di('Tu navegador no deja copiar. Marca el texto y cópialo a mano.');
+    try { navigator.clipboard.writeText($('#' + b.dataset.copia).textContent).then(() => di('Copiado. Cambia los nombres y las fechas antes de enviarlo.', 1), mal); } catch (e) { mal(); }
+  }));
   pinta();
 })();

@@ -8,6 +8,12 @@
   Cache-Control: public, max-age=31536000, immutable
 /*.pdf
   X-Robots-Tag: noindex
+/cuadrante-vacaciones-2027.xlsx
+  Link: <https://repartevacaciones.com/cuadrante-vacaciones-2027-excel>; rel="canonical"
+/cuadrante-vacaciones-2027-40-personas.xlsx
+  Link: <https://repartevacaciones.com/cuadrante-vacaciones-2027-excel>; rel="canonical"
+/solicitud-de-vacaciones.docx
+  Link: <https://repartevacaciones.com/solicitud-de-vacaciones>; rel="canonical"
 /abrir
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'
 /pedir

@@ -211,3 +211,6 @@ button.renglon:hover .cual{background:#ecd097}
 @media(max-width:700px){[data-vista=portada] header.banda,.guia header.banda{padding-bottom:28px}[data-vista=portada] main.ancho,.guia main.ancho{margin-top:54px}.marca{min-height:60px;font-size:20px}.sigue a{min-height:84px;font-size:20px}header.banda::after{background-size:130px 24px;height:24px}.pestanas a{padding-inline:14px}[data-vista=portada] .muro>.lado{order:-1}.pared .renglon .cual{font-size:15px}}
 @media print{header.banda::after{display:none}}
 @container(max-width:760px){.pega{font-size:15px;line-height:15px;padding:0 5px;background:var(--c)}.pega.corta{font-size:0;padding:0}.renglon .cual{font-size:15px;padding-block:6px}}
+.ejemplo{display:grid;grid-template-columns:320px minmax(0,1fr);gap:12px 56px;padding:28px 0;border-top:1px solid rgb(11 49 64/.25);align-items:start}.textos h2+.ejemplo{margin-top:20px}.ejemplo h3{font-size:20px;line-height:1.25}.ejemplo h3+p{margin:4px 0 16px}.carta{background:var(--papel);border-radius:4px;box-shadow:var(--sombra);padding:20px 24px;max-width:620px;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:1000px){.ejemplo{grid-template-columns:minmax(0,1fr)}.carta{padding:16px}}
+.fiestas.avisa th{color:#b80f1d;width:45%;font-weight:600;vertical-align:top}.fiestas.avisa td{width:auto;font-weight:400;border-right:0}
