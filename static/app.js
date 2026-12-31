@@ -119,26 +119,39 @@
     });
   }
 
-  const cu = $('#cuadro');
-  if (cu) {
-    const filas = $$('.cir', cu), pr = $('#n-precio'), est = lee('cuadro', null);
-    pr.value = precio;
-    if (est) filas.forEach(r => { const s = est[r.dataset.s]; if (s) $('.pal', r).checked = !!s[0] });
-    function suma() {
-      let t = 0; const g = {};
-      filas.forEach(r => {
-        const on = $('.pal', r).checked, e = r.dataset.kwh * precio;
-        g[r.dataset.s] = [on ? 1 : 0]; r.classList.toggle('on', on); $('output', r).innerHTML = L.pre(e); if (on) t += e;
-      });
-      $('.tambor').textContent = L.eur(t); $('#leido').textContent = L.eur(t) + ' al mes';
-      return g;
-    }
-    suma();
-    cu.addEventListener('change', () => guarda('cuadro', suma()));
-    pr.addEventListener('input', () => { const x = parseFloat(pr.value); if (x >= .01 && x <= 2) { precio = x; guarda('precio', x); suma() } });
-    pr.addEventListener('change', () => pr.value = precio);
-    $('#apaga').addEventListener('click', () => { filas.forEach(r => $('.pal', r).checked = false); guarda('cuadro', suma()) });
+  // Buscador de la portada: el precio sale en la propia lista.
+  const que = $('#que');
+  if (que) {
+    const D = JSON.parse($('#que-d').textContent), ul = $('#que-r'), no = $('#que-no');
+    const n = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), limpia = s => ' ' + n(s).replace(/[^a-z0-9.]+/g, ' ').replace(/\bgastan?\b/g, ''), T = D.map(x => [limpia(x.n).trim(), limpia(x.n + ' ' + x.b)]);
+    const fin = location.protocol === 'file:' ? 'index.html' : '';
+    const p = () => {
+      const t = n(que.value.trim()).split(/\s+/).filter(x => x && !['cuanto', 'gasta', 'consume', 'que', 'mas', 'menos', 'un', 'una', 'el', 'la', 'de', 'o', 'u', 'y', 'en'].includes(x)).map(x => x.length > 4 ? x.replace(/(es|s)$/, '') : x);
+      const h = !t.length ? [] : D.map((x, i) => [x, t.every(k => T[i][1].includes(' ' + k)) ? (x.q || x.e ? 0 : 4) + (T[i][0].startsWith(t[0]) ? 0 : T[i][0].includes(t[0]) ? 1 : 2) : 99]).filter(x => x[1] < 99).sort((a, b) => a[1] - b[1]).slice(0, 7);
+      ul.replaceChildren(...h.map(([x]) => { const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'); a.href = x.r + fin; s.textContent = x.n; a.append(s); if (x.q || x.e) { const b = document.createElement('b'); b.textContent = L.eur(x.q ? x.q * precio : x.e) + ' al mes'; a.append(b) } li.append(a); return li }));
+      ul.hidden = !h.length; no.hidden = !t.length || !!h.length;
+    };
+    que.addEventListener('input', p); p();
+    que.addEventListener('keydown', e => { const a = $('a', ul); if (e.key === 'Enter' && a) location.href = a.href });
   }
+
+  // Elige dos aparatos: cuál cuesta más al mes.
+  const vs = $('#versus');
+  if (vs) {
+    const G = JSON.parse(vs.dataset.g), [a, b] = $$('select', vs), l = $('#vs-l'), raiz = l.href.replace(/(comparar\/[^/]+|aparatos\/[^/]+)\/(index\.html)?$/, ''), fin = /index\.html$/.test(l.href) ? 'index.html' : '';
+    const p = () => {
+      const [x, y] = [a, b].map(s => { const o = s.selectedOptions[0], d = o.dataset; return { s: s.value, el: d.el, r: d.r, v: d.q ? d.q * precio : +d.e } }), [c, m] = x.v >= y.v ? [x, y] : [y, x], g = G[[x.s, y.s].sort().join('|')];
+      const pl = /^(las|los) /.test(c.el), igual = x.s === y.s;
+      $('#vs-t').textContent = igual ? 'Elige dos distintos' : c.v < m.v * 1.05 ? 'Casi lo mismo' : `Gasta${pl ? 'n' : ''} más ${c.el}`;
+      $('#vs-p').textContent = igual ? '' : `${L.eur(c.v)} al mes, frente a ${L.eur(m.v)}, con un uso normal.`;
+      l.href = raiz + (g ? `comparar/${g[0]}/` : c.r) + fin; l.textContent = g ? 'Hacer la cuenta con mis horas' : 'Ver la cuenta'; l.parentNode.hidden = igual;
+    };
+    vs.addEventListener('change', p); p();
+  }
+
+  // Un enlace a algo plegado lo abre.
+  const abre = () => { const e = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), d = e && (e.closest('details') || $('details', e)); if (d) { d.open = true; e.scrollIntoView() } };
+  addEventListener('hashchange', abre); abre();
 
   // El precio de la luz se escribe una vez: la calculadora de dos y las barras se avisan.
   const alCambiar = [], ponPrecio = (x, yo) => { precio = x; guarda('precio', x); enModelos(); alCambiar.forEach(f => f(yo)) };
@@ -179,14 +192,14 @@
   if (ba) {
     const v = JSON.parse(ba.dataset.v), pr = $('#b-precio'), filas = $$('.barra', ba);
     const p = yo => {
-      if (yo !== pr) pr.value = precio;
+      if (pr && yo !== pr) pr.value = precio;
       const c = v.map(([k, fijo]) => k * precio + fijo), m = Math.max(...c);
       filas.forEach((r, i) => { const t = L.num(c[i] * 100); $('i', r).style.width = (c[i] / m * 100).toFixed(1) + '%'; $('b', r).textContent = c[i] < 1 ? t + (t === '1' ? ' ct.' : ' cts.') : L.eur(c[i]) });
       $('#b-nota').textContent = precio === .2 ? '' : 'Lo de arriba está calculado a 0,20 €.';
     };
     alCambiar.push(p); p();
-    pr.addEventListener('input', () => { const x = parseFloat(pr.value); if (x >= .01 && x <= 2) ponPrecio(x, pr) });
-    pr.addEventListener('change', () => pr.value = precio);
+    if (pr) pr.addEventListener('input', () => { const x = parseFloat(pr.value); if (x >= .01 && x <= 2) ponPrecio(x, pr) });
+    if (pr) pr.addEventListener('change', () => pr.value = precio);
   }
 
   const fr = $('#frig');
@@ -242,6 +255,11 @@
         $('b', li).textContent = x == null ? (w ? 'No puede' : '') : L.dura(x);
         $('em', li).textContent = no ? `Pides ${L.num(m)} W de golpe` : nev && e.w < 600 ? 'Puede no arrancar la nevera' : '';
       });
+      // La respuesta: la más ligera que puede con todo y llega a las horas pedidas.
+      const pide = +$('#e-horas').value, cual = w ? M.filter(e => h[e.s] != null && h[e.s] >= pide && !(nev && e.w < 600)).sort((x, y) => x.kg - y.kg)[0] : 0;
+      $('#e-pre').textContent = cual ? 'La más ligera que te vale' : w ? 'Con lo que has marcado' : 'Para empezar';
+      $('#e-cual').textContent = cual ? cual.n : w ? 'Ninguna de las 10 llega' : 'Marca algún aparato';
+      $('#e-dato').textContent = cual ? `Aguanta ${L.dura(h[cual.s])} y pesa ${kg(cual.kg)}.` : w ? 'Quita algún aparato o pide menos horas.' : '';
       const a = M.find(e => e.s === $('#e-a').value), b = M.find(e => e.s === $('#e-b').value);
       $$('tbody tr', $('#e-contra')).forEach(r => {
         const x = DATO[r.dataset.k](a, h[a.s]), y = DATO[r.dataset.k](b, h[b.s]), g = (x[1] - y[1]) * x[2];
@@ -249,7 +267,7 @@
       });
     };
     bat.addEventListener('change', () => { guarda('bat', cajas.filter(c => c.checked).map(c => c.id)); p() });
-    otro.addEventListener('input', p); $('#e-contra').addEventListener('change', p); p();
+    otro.addEventListener('input', p); $('#e-horas').addEventListener('change', p); $('#e-contra').addEventListener('change', p); p();
   }
 
   const b = $('#busca');
