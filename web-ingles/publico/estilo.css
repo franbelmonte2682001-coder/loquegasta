@@ -66,3 +66,7 @@ footer{border-left:1px solid #1f4a43;background:var(--tinta);color:#fff;margin-t
 .carta p{white-space:pre-line}@media(max-width:600px){.mando b{display:none}}
 
 .pre{margin:0;padding:0;list-style:none}.pre li{border-top:1px solid var(--linea);padding:9px 0;font-weight:600}.pre small{display:block;font-size:15px;font-weight:400;color:var(--gris)}
+
+/* 31 dic 2026: el boli rojo, solo para los fallos. Lo acertado se explica en tinta. */
+.bien .nota{color:var(--tinta)}.ok-r{color:#14633a;font-weight:800}.pts{color:var(--tinta)}
+.avisa{padding-block:18px 28px;margin-block:0}
