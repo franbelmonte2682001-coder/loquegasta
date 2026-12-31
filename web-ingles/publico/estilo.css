@@ -70,3 +70,9 @@ footer{border-left:1px solid #1f4a43;background:var(--tinta);color:#fff;margin-t
 /* 31 dic 2026: el boli rojo, solo para los fallos. Lo acertado se explica en tinta. */
 .bien .nota{color:var(--tinta)}.ok-r{color:#14633a;font-weight:800}.pts{color:var(--tinta)}
 .avisa{padding-block:18px 28px;margin-block:0}
+
+/* buscador de sedes y de quién lo acepta */
+.busca{margin-bottom:20px}.busca label{display:block;margin-bottom:6px;font-size:1.15rem}.busca input{font:600 1.2rem/1.3 Overpass,sans-serif;color:var(--tinta);width:100%;max-width:26em;min-height:54px;padding:8px 20px;border:2px solid var(--tinta);border-radius:27px;background:#fff}.busca p{margin:10px 0 0}
+.meses th{font-weight:700}.meses small{display:block;font-weight:400;color:var(--gris)}.meses td{width:6.4em;padding-right:6px;vertical-align:middle}.meses .hay{font-weight:700}.meses .hay:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sub);margin-right:7px}.meses .nohay{color:var(--gris)}
+.fil{border-top:1px solid var(--linea);padding:14px 0}.fil h2{font-size:1.2rem;margin:0 0 6px}.fil p{margin:0 0 4px}.fil[hidden]{display:none}@media(min-width:760px){.fil:not([hidden]){display:grid;grid-template-columns:13em 1fr;gap:20px}}
+@media(max-width:520px){.meses td{width:4.1em;font-size:15px}.meses .hay:before{display:none}}
