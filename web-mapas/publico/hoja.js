@@ -48,6 +48,11 @@ function rotulos(m,o,L){
   });
   return fuera}
 
+/* examen: unos cuantos al azar y con los números barajados. que: lista de los elegidos */
+function examen(m,o,que){m=filtra(m,o);var k=m.sitios?'sitios':m.rios?'rios':'regiones',x={agua:null};x[k]=m[k].map(function(r){return Object.assign({},r,{n:que.indexOf(r.nombre)+1||null})}).sort(function(a,b){return(a.n||0)-(b.n||0)});return Object.assign({},m,x)}
+function sorteo(m,o,cuantos,azar){m=filtra(m,o);var l=(m.sitios||m.rios||m.regiones).filter(function(r){return r.n});if(l.length>120)l=l.slice().sort(function(a,b){return b.a-a.a}).slice(0,110);l=l.map(function(r){return r.nombre});
+  for(var i=l.length-1;i>0;i--){var j=Math.floor(azar()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}return l.length<2*cuantos?[l.slice(0,cuantos),l.slice(-cuantos)]:[l.slice(0,cuantos),l.slice(cuantos,2*cuantos)]}
+
 /* mapa físico con solo una parte: los ríos, o las montañas y llanuras. Los números vuelven a empezar en el 1 */
 function filtra(m,o){if(!m.sitios||!/^(rios|tierra)$/.test(o.sale||''))return m;var agua=o.sale=='rios';
   return Object.assign({},m,{rios:agua?m.rios:[],sitios:m.sitios.filter(function(r){return agua?r.va:/^(sierra|llano|pico)$/.test(r.tipo)}).map(function(r,i){return Object.assign({},r,{n:i+1})})})}
@@ -93,7 +98,7 @@ function hoja(m,o){
 /* Hoja con la lista: renglones para escribir o soluciones */
 function lista(m,o,sol){
   m=filtra(m,o);
-  var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],F=m.sitios?m.sitios:m.rios?m.rios:m.regiones.filter(function(r){return r.n});
+  var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],F=(m.sitios||m.rios||m.regiones).filter(function(r){return r.n});
   var it=F.map(function(r){return{n:String(r.n),a:o.idioma&&o.idioma!='es'&&r.otros?r.otros[o.idioma]||r.nombre:r.nombre,b:m.sitios?tipo(r):m.rios?r.va:r.capital}});
   if(m.agua)m.agua.forEach(function(a){it.push({n:a.l,a:a.nombre,b:''})});
   L.push({t:'x',x:100,y:165,s:(o.titulo||'')+(sol?': soluciones':''),z:50,al:'i',c:'#111',f:'b'});
@@ -149,6 +154,6 @@ function aPDF(hojas,m,op){op=op||{};var K=72/254,ob=[],pag=[];function mete(s){o
   var s='%PDF-1.5\n%\xe2\xe3\xcf\xd3\n',pos=[];ob.forEach(function(b,i){pos.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});var x=s.length;s+='xref\n0 '+(ob.length+1)+'\n0000000000 65535 f \n'+pos.map(function(p){return('000000000'+p).slice(-10)+' 00000 n \n'}).join('')+'trailer\n<</Size '+(ob.length+1)+'/Root 1 0 R/Info '+inf+' 0 R>>\nstartxref\n'+x+'\n%%EOF';
   return s}
 function aBytes(s){var b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i)&255;return b}
-var API={hoja:hoja,junta:junta,lista:lista,aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,COL:COL,ALTO:ALTO,tipo:tipo};
+var API={hoja:hoja,examen:examen,sorteo:sorteo,junta:junta,lista:lista,aSVG:aSVG,aPDF:aPDF,aBytes:aBytes,ancho:ancho,COL:COL,ALTO:ALTO,tipo:tipo};
 if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Hoja=API;
 })(this);
