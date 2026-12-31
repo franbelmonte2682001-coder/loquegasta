@@ -152,6 +152,7 @@ form#comprueba{margin-top:24px}#comprueba h2{font-size:22px}.fila{display:flex;f
 .grupo{padding:44px 0 0}.grupo:last-child{padding-bottom:56px}
 .grupo h2{display:table;background:var(--t);border:3px solid var(--tinta);border-bottom:0;padding:9px 16px}.grupo h2 a{text-decoration:none}.grupo h2 a:hover{text-decoration:underline}
 .texto{max-width:44em;padding-top:36px;padding-bottom:64px}.texto h1{margin-bottom:20px}.texto h2{margin:32px 0 8px}.texto p+p{margin-top:12px}
+.fallo{padding:0 0 28px;font-size:16px}.fallo .an{display:block}
 footer{background:var(--tinta);color:#fff;padding:28px 0 36px}footer :focus-visible{outline-color:#fff!important}
 footer .an{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}footer a{display:inline-block;padding:6px 0;margin-left:0;margin-right:20px}
 #impreso{display:none}
