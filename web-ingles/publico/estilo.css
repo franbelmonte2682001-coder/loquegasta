@@ -64,3 +64,5 @@ footer{border-left:1px solid #1f4a43;background:var(--tinta);color:#fff;margin-t
 @media print{body{display:block}header,footer,.mando,.cor,.borr,.fin .b{display:none}.exa{background:#fff}}
 @media(prefers-reduced-motion:no-preference){.nota:not([hidden]){animation:n .28s ease-out}@keyframes n{from{opacity:0;transform:translateY(-4px)}}}
 .carta p{white-space:pre-line}@media(max-width:600px){.mando b{display:none}}
+
+.pre{margin:0;padding:0;list-style:none}.pre li{border-top:1px solid var(--linea);padding:9px 0;font-weight:600}.pre small{display:block;font-size:15px;font-weight:400;color:var(--gris)}
