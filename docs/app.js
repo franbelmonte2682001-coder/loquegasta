@@ -167,7 +167,13 @@
       $('#d-gana').textContent = L.veredicto(o, na, nb, v); $('#d-emp').textContent = L.empatan(o);
     };
     du.addEventListener('input', e => { const x = parseFloat(e.target.value); if (e.target === pr) { if (x >= .01 && x <= 2) ponPrecio(x, pr) } else p() });
-    du.addEventListener('change', e => { const i = e.target; if (i === pr) i.value = precio; else { i.value = lim(i.value, +i.min, +i.max, +i.defaultValue); p() } });
+    // Un plato de ejemplo pone sus minutos y su fuerza; si luego se cambian a mano, pasa a «Otra cosa».
+    const pla = $('#d-plato');
+    if (pla) {
+      pla.addEventListener('change', () => { if (!pla.value) return; JSON.parse(pla.value).forEach(([m, f], i) => { $('[data-k=min]', lados[i]).value = m; $('[data-k=f]', lados[i]).value = f }); p() });
+      lados.forEach(l => l.addEventListener('input', e => { if (e.target.dataset.k !== 'w') pla.value = '' }));
+    }
+    du.addEventListener('change', e => { const i = e.target; if (i === pla) return; if (i === pr) i.value = precio; else { i.value = lim(i.value, +i.min, +i.max, +i.defaultValue); p() } });
     alCambiar.push(p); p();
   }
 
