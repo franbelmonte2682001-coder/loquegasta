@@ -88,6 +88,7 @@ function hoja(m,o){
   if(m.borde)A.push({t:'p',d:m.borde,c:'#222',w:4.5});
   if(o.municipios&&m.municipios){A.push({t:'p',d:m.municipios,c:'#8a8a86',w:1.5*g});m.regiones.forEach(function(r){A.push({t:'p',d:r.d,c:'#222',w:4*g})})}
   if(m.comus&&(o.comunidades||o.color=='comunidades'))A.push({t:'p',d:m.comus,c:'#111',w:9*g});
+  if(m.cauces&&!o.sincauces)A.push({t:'p',d:m.cauces,c:'#2b7db0',w:4.4*g,corta:1});
   if(m.rios)m.rios.forEach(function(r){A.push({t:'p',d:r.d,c:'#2b7db0',w:Math.max(3.4,5*g),corta:1})});
   if(o.vecinos&&m.vecinos)m.vecinos.concat(m.agua.map(function(a){return[a.nombre,m.vx&&m.vx[a.l]||a.x,a.y,34,1]})).forEach(function(v){if(o.iberica&&!v[4]&&v[0]!='Portugal'||o.silueta&&!v[4])return;var ls=v[4]&&ancho(v[0],34)>280?parte(v[0]):[v[0]];ls.forEach(function(s,i){A.push({t:'x',x:v[1],y:v[2]+(i-(ls.length-1)/2)*37+12,s:s,z:v[3],al:'c',c:v[4]?'#2f6f97':'#555',f:v[4]?'i':'n',halo:1})})});
   var fuera=rotulos(m,o,A);L=L.concat(mueve(A));
@@ -96,6 +97,8 @@ function hoja(m,o){
   if(o.ficha!==false){var x0=ap?1870:1100;if(o.titulo&&ancho(o.titulo,58)>x0-160&&!ap){L.push({t:'x',x:100,y:235,s:'Nombre',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:225,y1:240,x2:1450,y2:240,w:2,c:'#777'},{t:'x',x:1490,y:235,s:'Fecha',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:1595,y1:240,x2:w-100,y2:240,w:2,c:'#777'})}
     else L.push({t:'x',x:x0,y:165,s:'Nombre',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:x0+125,y1:170,x2:w-420,y2:170,w:2,c:'#777'},{t:'x',x:w-390,y:165,s:'Fecha',z:32,al:'i',c:'#333',f:'n'},{t:'l',x1:w-290,y1:170,x2:w-100,y2:170,w:2,c:'#777'})}
   if(T){var ley=['0','200','500','1.000','2.000 m'];if(m.relieve.length>4)ley[4]='2.000',ley.push('4.000 m');if(m.hielo)ley.push('hielo');var le=m.hielo?140:150,lx=w/2-(m.hielo?ap?490:372:ley.length>5?ap?405:375:330);ley.forEach(function(t,i){if(t=='hielo')lx+=28;L.push({t:'r',x:lx+i*le,y:h-88,w:44,h:30,re:t=='hielo'?'#fff':T[i],c:'#777',w2:1.5},{t:'x',x:lx+i*le+52,y:h-64,s:t,z:24,al:'i',c:'#333',f:'n'})})}
+  /* vertientes: la leyenda, con renglones si el mapa va mudo */
+  if(m.vert&&o.color=='comunidades'&&!o.pinta)m.vert.forEach(function(v,i){var x=w-1010,y=h-330+i*62;L.push({t:'r',x:x,y:y,w:58,h:40,re:COL[v[1]],c:'#555',w2:1.5});if(o.ver=='mudo'||o.ver=='numeros')L.push({t:'l',x1:x+80,y1:y+38,x2:x+520,y2:y+38,w:2,c:'#777'});else L.push({t:'x',x:x+80,y:y+32,s:'Vertiente '+v[0].toLowerCase(),z:36,al:'i',c:'#111',f:'n'})});
   if(o.islas&&m.islas)m.islas.forEach(function(i){L.push({t:'x',x:ox+i[1],y:oy+i[2],s:i[0],z:i[3],al:'c',c:'#111',f:'n',halo:1})});
   L.push({t:'x',x:100,y:h-62,s:o.credito||'',z:20,al:'i',c:'#777',f:'n'},{t:'x',x:w-100,y:h-62,s:o.marca||'',z:24,al:'d',c:'#444',f:'b'});
   return{w:w,h:h,l:L,fuera:fuera}}
@@ -104,7 +107,7 @@ function hoja(m,o){
 function lista(m,o,sol){
   m=filtra(m,o);
   var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],F=(m.sitios||m.rios||m.regiones).filter(function(r){return r.n});
-  var it=F.map(function(r){return{n:String(r.n),a:o.idioma&&o.idioma!='es'&&r.otros?r.otros[o.idioma]||r.nombre:r.nombre,b:m.sitios?tipo(r):m.rios?r.va:r.capital}});
+  var it=F.map(function(r){return{n:String(r.n),a:o.idioma&&o.idioma!='es'&&r.otros?r.otros[o.idioma]||r.nombre:r.nombre,b:m.sitios?tipo(r):m.rios?r.va:m.vert?'vertiente '+r.ca.toLowerCase():r.capital}});
   if(m.agua)m.agua.forEach(function(a){it.push({n:a.l,a:a.nombre,b:''})});
   L.push({t:'x',x:100,y:165,s:(o.titulo||'')+(sol?': soluciones':''),z:50,al:'i',c:'#111',f:'b'});
   var y0=290,dis=h-y0-130,cols=ap?3:2;while(Math.ceil(it.length/cols)*(sol?42:62)>dis&&cols<6)cols++;
