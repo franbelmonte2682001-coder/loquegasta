@@ -101,3 +101,5 @@ footer{background:var(--azul2);margin-top:0}footer .an{max-width:1500px}
 *{font-variant-ligatures:none!important}@media(max-width:480px){td,th{font-size:15px;overflow-wrap:break-word}}
 .marco{padding-bottom:0}.marco .credito{margin:0;padding:10px clamp(16px,3vw,40px);font-size:15px}.marco .maquina h1{font-size:2rem}@media(max-width:760px){.marco .zona-teclado,.marco .dedo,.marco .de-tec{display:none}}
 #sin{margin-bottom:26px}
+
+.reco{width:100%;border-collapse:collapse}.reco th,.reco td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid #5fe3ee55}.reco th{font-weight:500;white-space:nowrap;color:#ffee32}.reco+.nota,.pals{margin-top:12px}
