@@ -40,11 +40,9 @@
     const t = caja.firstElementChild.cloneNode(true); t.querySelectorAll('input').forEach(i => { i.value = ''; i.removeAttribute('min'); });
     caja.append(t); $('#otro').hidden = caja.children.length >= MAX; t.querySelector('input').focus();
   });
-  $('#imprime-sol').addEventListener('click', () => {
-    const d = lee(), antes = document.title; $('#hoja').innerHTML = hoja(d);
-    // El navegador propone el título como nombre del PDF.
-    document.title = 'Solicitud de vacaciones' + (d.nombre ? ' de ' + d.nombre : ''); addEventListener('afterprint', () => { document.title = antes; }, { once: true }); print();
-  });
+  // Con el botón o con Ctrl+P sale la solicitud. El navegador propone el título como nombre del PDF.
+  const titulo = document.title, prepara = () => { const d = lee(); document.body.classList.add('con-hoja'); $('#hoja').innerHTML = hoja(d); document.title = 'Solicitud de vacaciones' + (d.nombre ? ' de ' + d.nombre : ''); };
+  addEventListener('beforeprint', prepara); addEventListener('afterprint', () => { document.title = titulo; }); $('#imprime-sol').addEventListener('click', () => { prepara(); print(); });
   $('#copia-sol').addEventListener('click', () => {
     const d = lee(), di = t => { nota.textContent = t; };
     if (!validos(d.tramos).length) { di('Pon antes el primer y el último día.'); caja.querySelector('input').focus(); return; }

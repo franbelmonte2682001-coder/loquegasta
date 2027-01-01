@@ -65,8 +65,8 @@
     e.preventDefault(); act = (act + (e.key === 'ArrowDown' ? 1 : -1) + sug.length) % sug.length; [...ul.children].forEach((o, k) => o.setAttribute('aria-selected', k === act)); inp.setAttribute('aria-activedescendant', 'lu-' + act); ul.children[act].scrollIntoView({ block: 'nearest' });
   });
   ['quienes', 'lineas', 'que'].forEach(i => $('#' + i).addEventListener('input', pinta)); f.addEventListener('submit', e => e.preventDefault());
-  $('#imprime-c').addEventListener('click', () => {
-    const antes = document.title; $('#hoja').className = 'laminas'; $('#hoja').innerHTML = hojas.join(''); document.title = `Cuadrante de vacaciones ${ANIO}${lugar === TODA ? '' : ', ' + inp.value}`; addEventListener('afterprint', () => { document.title = antes; }, { once: true }); print();
-  });
+  // Vale igual el botón que el menú del navegador o Ctrl+P. El título es el nombre que se propone para el PDF.
+  const titulo = document.title, prepara = () => { document.body.classList.add('con-hoja'); $('#hoja').className = 'laminas'; $('#hoja').innerHTML = hojas.join(''); document.title = `Cuadrante de vacaciones ${ANIO}${lugar === TODA ? '' : ', ' + inp.value}`; };
+  addEventListener('beforeprint', prepara); addEventListener('afterprint', () => { document.title = titulo; }); $('#imprime-c').addEventListener('click', () => { prepara(); print(); });
   pinta();
 })();

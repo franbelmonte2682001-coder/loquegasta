@@ -35,6 +35,8 @@
   }
   n.addEventListener('input', pinta); m.addEventListener('change', pinta);
   $('#copiar').addEventListener('click', () => { const di = t => { nota.textContent = t; }; try { navigator.clipboard.writeText(texto(lee(n.value), +m.value)).then(() => di('Copiado. Pégalo en el grupo.'), () => di('Tu navegador no deja copiar. Prueba a imprimirlo.')); } catch (e) { di('Tu navegador no deja copiar. Prueba a imprimirlo.'); } });
-  $('#imprimir').addEventListener('click', () => { $('#hoja').innerHTML = '<h1>Turnos de verano</h1>' + tabla(lee(n.value), +m.value, true); print(); });
+  // Con el botón o con Ctrl+P sale la tabla. Si no hay tabla, se imprime la página.
+  const prepara = () => { const hay = !botones[1].disabled; document.body.classList.toggle('con-hoja', hay); $('#hoja').innerHTML = hay ? '<h1>Turnos de verano</h1>' + tabla(lee(n.value), +m.value, true) : ''; };
+  addEventListener('beforeprint', prepara); $('#imprimir').addEventListener('click', () => { prepara(); print(); });
   $('#turnos-f').addEventListener('submit', e => e.preventDefault()); pinta();
 })();

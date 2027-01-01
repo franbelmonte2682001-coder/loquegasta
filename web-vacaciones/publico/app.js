@@ -609,7 +609,11 @@ const guardaPido = () => tienda.pon(cajon('pido'), E.pide);
 const responde = (p, v) => { const t = S.t.find(x => x.i === p.q); t.av = ((t.av ? t.av + ' ' : '') + mayus(`${v} ${rango(p.a, p.b)}.`)).slice(0, 300); };
 const per = b => S.p.find(p => p.i === b.dataset.p), persona = q => S.t.find(t => t.i === q);
 const marca = qs => { S.t.forEach(t => { if (qs.includes(t.i)) { t.mv = sello10(); if (t.av) delete t.av; else delete t.re; } }); guarda(); pinta(); };
-const imprime = h => { $('#hoja').innerHTML = h; print(); };
+// Con Ctrl+P, sin botón, sale el año para colgar; en las pantallas sin calendario, la página tal cual.
+let pedida = false;
+const ponHoja = h => { $('#hoja').innerHTML = h; document.body.classList.toggle('con-hoja', !!h); }, imprime = h => { ponHoja(h); pedida = true; print(); };
+const anual = () => `<div class="colgar"><h1>Vacaciones ${S.y}${S.n ? ' · ' + esc(S.n) : ''}</h1>${pared({ quieto: true, todo: true })}</div>`;
+addEventListener('beforeprint', () => { if (!pedida) ponHoja(!JUEGO && S && S.t.length && (vista === 'jefe' && !S.nuevo || vista === 'lectura') ? anual() : ''); pedida = false; });
 const saludo = t => `Hola, ${t.n}. Elige aquí tus vacaciones de ${S.y} y mándame los días:`;
 // Manda los enlaces personales uno detrás de otro: al mandar o saltar uno sale el siguiente.
 function siguiente(ids, total, saltado) {
@@ -678,7 +682,7 @@ const H = {
     baja(`vacaciones-${S.y}.csv`, '\ufeff' + l.map(x => x.map(c).join(';')).join('\r\n'), 'text/csv');
   },
   hoja() { imprime(hoja()); },
-  cuelga() { imprime(`<div class="colgar"><h1>Vacaciones ${S.y}${S.n ? ' · ' + esc(S.n) : ''}</h1>${pared({ quieto: true, todo: true })}</div>`); },
+  cuelga() { imprime(anual()); },
   festivos: ventanaFestivos,
   'abre-dia'(b) { const w = +b.dataset.w; if (S.w.length === 1 && S.w[0] === w) return avisa('Tiene que quedar al menos un día abierto.'); cambiaReglas({ w: S.w.includes(w) ? S.w.filter(x => x !== w) : [...S.w, w].sort() }); },
   soy(b) { const t = E.g.find(x => x.i === b.dataset.q); tienda.pon('-soy-' + E.id, t.i); soy(t); pinta(); scrollTo(0, 0); },
