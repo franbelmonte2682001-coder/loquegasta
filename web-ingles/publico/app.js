@@ -69,6 +69,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // --- buscar en una tabla o lista
 const llano=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 $$('[data-filtra]').forEach(i=>{const f=$$('#'+i.dataset.filtra+' :is(tbody tr,.fil)'),n=$('[role=status]',i.parentNode),t=f.map(x=>llano((x.className=='cerca'?'':x.textContent+' ')+(x.dataset.k||''))),p=()=>{const q=llano(i.value.trim());let v=0;f.forEach((x,k)=>{const si=t[k].includes(q)&&(q.length>2||x.className!='cerca');x.hidden=!si;v+=si});n.hidden=!!v;n.textContent=v?'':i.dataset.nada};i.addEventListener('input',p);p()});
+// --- último día para examinarse según la fecha de entrega
+{const f=$('#entrega');if(f){const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,hoy=new Date;hoy.setHours(12,0,0,0);
+const resta=(d,t,n)=>{d=new Date(d);if(t=='s')d.setDate(d.getDate()-7*n);else while(n){const w=d.getDay();d.setDate(d.getDate()-1);if(w&&w!=6)n--}while(d.getDay()==0)d.setDate(d.getDate()-1);return d};
+const p=()=>{const [a,m,d]=f.value.split('-').map(Number),ok=a>2000&&d;$('#cuenta-dias').hidden=!ok;$$('.plazos [data-p]').forEach(c=>{const s=$('strong',c);s.hidden=!ok;if(!ok)return;const [t,n]=c.dataset.p.split(','),r=resta(new Date(a,m-1,d,12),t,+n),tarde=r<=hoy;s.textContent=tarde?'Ya no llegas':r.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',...(r.getFullYear()!=hoy.getFullYear()&&{year:'numeric'})});c.classList.toggle('tarde',tarde)})};
+f.min=iso(hoy);const e=new Date(hoy);e.setDate(e.getDate()+45);f.value=iso(e);f.addEventListener('input',p);p()}}
 // --- textos: contador y borrador guardado en el aparato
 $$('.esc textarea').forEach(t=>{const x=t.closest('.esc'),k='si-'+D.id+'-'+t.id,p=()=>{const n=pal(t.value),c=$('.cuenta',x);c.textContent=n+(n==1?' palabra':' palabras');c.classList.toggle('ok',n>=+x.dataset.min&&n<=+x.dataset.max)};t.value=mem.get(k)||'';t.addEventListener('input',()=>{mem.set(k,t.value);p()});p()});
 $$('[data-res]').forEach(x=>{const r=mem.get('si-r-'+x.dataset.res),n=mem.get('si-n-'+x.dataset.res+'-t');if(n)x.textContent='parte 4: '+n;if(r)x.textContent=`${r[0]} de ${r[1]}`});

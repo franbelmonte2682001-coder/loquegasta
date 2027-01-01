@@ -80,3 +80,5 @@ footer{border-left:1px solid #1f4a43;background:var(--tinta);color:#fff;margin-t
 .meses .cerca td{width:auto;padding:4px 0 16px;line-height:1.5;color:var(--tinta)}.meses tr:has(+.cerca:not([hidden])) :is(th,td){border-bottom:0}.meses .cerca th{vertical-align:top}
 .vara{border-top:1px solid var(--linea);padding-top:8px;margin-top:10px}.vara .ops{flex-direction:column;align-items:flex-start}.vara .ops label{border-radius:14px;max-width:44em}.vara .q{border:0}
 .minis{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,24px);max-width:820px}.minis img{display:block;width:100%;height:auto;border-radius:6px}
+/* Aptis o Cambridge */
+.plazos td strong{display:block;font-weight:800;font-size:1.15rem;line-height:1.25}.plazos td strong[hidden]{display:none}.plazos td span{font-size:.95rem}.plazos .tarde strong{color:var(--rojo)}.busca input[type=date]{max-width:13em;width:100%}
