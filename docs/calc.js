@@ -83,6 +83,8 @@
   }
   const veredicto = (o, na, nb, v) => !o.gana ? 'Gastan lo mismo.' : v ? `${o.gana === 'a' ? v[1] : v[0]} ${eur(o.dif)} más.` : `Con ${o.gana === 'a' ? na : nb} ahorras ${eur(o.dif)} al mes.`;
   const empatan = o => o.empate && o.empate < 5 ? `Empatan con la luz a ${n2.format(o.empate)} € por kWh.` : '';
-  const api = { casa, frente, veredicto, empatan, deLuz, horas, dura, calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
+  // Apagar la luz o dejarla: el precio de la bombilla (e) se reparte entre los encendidos (c) y las horas (h) que aguanta.
+  const bombilla = ({ w, e, c, h }, p) => { const enc = e / c, hora = w / 1000 * p + e / h; return { enc, hora, min: enc / hora * 60 } };
+  const api = { bombilla, casa, frente, veredicto, empatan, deLuz, horas, dura, calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
   if (typeof module !== 'undefined') module.exports = api; else g.LQG = api;
 })(this);

@@ -294,3 +294,4 @@ h1{font-size:38px}h2{font-size:27px}
 #mc-l .uso{grid-column:1/-1;font-size:15px;display:flex;gap:8px;align-items:center;min-height:24px}#mc-l .uso input{width:78px;min-height:44px;font:700 17px Asap,Arial,sans-serif;padding:0 8px;border:1px solid #767676}
 .mc-t{margin:16px 0 0;font-size:18px}@media(max-width:800px){#micasa{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cd.plato{grid-column:1/-1}.cd.plato select{width:100%}}
+.zl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;max-width:520px}.zl select{width:100%;max-width:190px}

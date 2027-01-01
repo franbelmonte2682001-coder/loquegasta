@@ -102,6 +102,8 @@ module.exports = {
   },
   // aparato → [ruta, texto]
   ENLACES: {
+    'luces-de-navidad': [['apagar-la-luz-o-dejarla-encendida/', '¿Apago la luz o la dejo?']],
+    'bombilla-led': [['apagar-la-luz-o-dejarla-encendida/', '¿Apago la luz o la dejo?']],
     'deshumidificador': [['precio-de-la-luz/', 'A cuánto pagas tú la luz']],
     'secadora': [['precio-de-la-luz/', 'A cuánto pagas tú la luz']],
     'manta-electrica': [['comparar/bolsa-de-agua-o-manta-electrica/', 'Bolsa de agua o manta eléctrica']],

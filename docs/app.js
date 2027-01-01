@@ -194,6 +194,23 @@
     alCambiar.push(p); p();
   }
 
+  // ¿Apago la luz o la dejo? Al cambiar el tipo se ponen sus datos de ejemplo.
+  const zl = $('#apaga-luz');
+  if (zl) {
+    const B = JSON.parse(zl.dataset.b), z = k => { const i = $('#z-' + k); return lim(i.value, +i.min, +i.max, +i.defaultValue) }, pr = $('#z-p'), ti = $('#z-t');
+    const p = yo => {
+      if (yo !== pr) pr.value = precio;
+      const o = L.bombilla({ w: z('w'), e: z('e'), c: z('c'), h: z('h') }, precio), f = z('f'), si = f > o.min, a = 365 * z('v') * z('n') * (o.hora * f / 60 - o.enc);
+      const m = o.min < 1 ? 'menos de 1 minuto' : L.num(Math.round(o.min * 2) / 2) + (Math.round(o.min * 2) === 2 ? ' minuto' : ' minutos');
+      $('#z-que').textContent = si ? 'Apágala' : 'Déjala';
+      $('#z-por b').textContent = m; $('#z-ano').textContent = L.eur(Math.abs(a));
+    };
+    const tipo = () => { ['w', 'e', 'c', 'h'].forEach((k, i) => $('#z-' + k).value = B[ti.value][i + 1]) };
+    zl.addEventListener('input', e => { const x = parseFloat(pr.value); if (e.target === ti) { tipo(); p() } else if (e.target === pr) { if (x >= .01 && x <= 2) ponPrecio(x, pr) } else p() });
+    zl.addEventListener('change', e => { const i = e.target; if (i === pr) i.value = precio; else if (i.min) { i.value = lim(i.value, +i.min, +i.max, +i.defaultValue); p() } });
+    alCambiar.push(p); tipo(); p();
+  }
+
   const ba = $('#barras');
   if (ba) {
     const v = JSON.parse(ba.dataset.v), pr = $('#b-precio'), filas = $$('.barra', ba);
