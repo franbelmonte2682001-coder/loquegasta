@@ -106,7 +106,7 @@ form#comprueba{margin-top:24px}#comprueba h2{font-size:22px}.fila{display:flex;f
 #sigue{grid-column:1;margin:0;font-size:17px;background:var(--claro);color:var(--tinta);padding:12px 14px}#sigue a{display:block;color:inherit;font-weight:700;padding:5px 0}
 .cta{border-collapse:collapse;margin:0 0 14px;font-size:34px;line-height:1.2;background:#fff}.cta td{width:42px;padding:2px 0;text-align:center}.cta .ll td{font-size:20px;color:#b3261e;font-weight:700;height:26px}.cta .re td{border-top:3px solid var(--tinta);font-weight:700}
 .truco{margin-top:32px;max-width:40em}.truco .rueda{margin:0 0 16px}.truco h2{margin-bottom:12px}
-.fig{border-collapse:collapse;margin:0 0 12px;border:3px solid var(--tinta);width:100%;max-width:450px;table-layout:fixed}.fig td{border:1px solid #9a919f;height:44px;padding:0;text-align:center;font-size:21px}.fig td:nth-child(3n){border-right:3px solid var(--tinta)}.fig i{font-style:normal;font-size:14px;color:var(--gris)}.fig .si{background:var(--rosa);font-weight:700}.fig .pa{background:#cfeaf9}
+.fig{border-collapse:collapse;margin:0 0 12px;border:3px solid var(--tinta);width:100%;max-width:450px;table-layout:fixed}.fig td{border:1px solid #9a919f;height:44px;padding:0;text-align:center;font-size:21px}.fig td:nth-child(3n){border-right:3px solid var(--tinta)}.fig i{font-style:normal;font-size:14px;color:var(--tinta)}.fig .si{background:var(--rosa);font-weight:700}.fig .pa{background:#cfeaf9}
 /* página de un tema */
 .junta{padding-top:26px;padding-bottom:36px}.intro{font-size:20px;margin:10px 0 20px;max-width:34em}
 .junta form{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end;margin-bottom:18px}.junta select{min-width:150px}.junta .c{min-height:46px}
