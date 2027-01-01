@@ -91,6 +91,13 @@
       cg.addEventListener('input', p); nums.pg.addEventListener('input', p); p();
       $('#g-usa').addEventListener('click', () => { pon('kw', +(kwh() * nums.ren.value / 100).toFixed(1)); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) });
     }
+    const ci = $('#cinta');
+    if (ci) {
+      const km = $('#k-k'), d = () => { const [v, w] = $('#k-r').value.split(',').map(Number), k = lim(km.value, +km.min, +km.max, 5); return { k, w, min: k / v * 60 } };
+      const p = () => { const { k, w, min } = d(); $('#k-res').textContent = `${L.num(k)} km cuestan ${L.eur(w / 1000 * min / 60 * precio)}.`; $('#k-min').textContent = `${L.num(Math.round(min))} minutos a ${L.num(w)} W` };
+      ci.addEventListener('input', p); km.addEventListener('change', () => km.value = d().k); nums.precio.addEventListener('input', p); p();
+      $('#k-usa').addEventListener('click', () => { const { w, min } = d(); pon('w', w); pon('min', Math.min(240, Math.round(min))); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) });
+    }
     const cv = $('#conv');
     if (cv) {
       const [V, I, W] = ['v', 'a', 'w'].map(k => $('#c-' + k)), n = x => Math.max(0, parseFloat(x.value) || 0), r = x => +x.toFixed(2);

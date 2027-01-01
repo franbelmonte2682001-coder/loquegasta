@@ -295,3 +295,4 @@ h1{font-size:38px}h2{font-size:27px}
 .mc-t{margin:16px 0 0;font-size:18px}@media(max-width:800px){#micasa{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.cd.plato{grid-column:1/-1}.cd.plato select{width:100%}}
 .zl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;max-width:520px}.zl select{width:100%;max-width:190px}
+@media(max-width:560px){#cinta .comun{grid-template-columns:1.5fr 1fr}}

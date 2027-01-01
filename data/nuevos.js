@@ -93,9 +93,9 @@ module.exports = [
 
 { s: 'cinta-de-correr', n: 'Cinta de correr', a: 'una cinta de correr', g: 'ocio', mod: 'usos', b: 'andar gimnasio eliptica bicicleta estatica', d: { w: 700, min: 40, n: 3 },
   tit: 'Cuánto consume una cinta de correr por hora y al mes',
-  clave: `Cuarenta minutos corriendo, ${e(.7 * 40 / 60)}. Tres días por semana, ${e(.7 * 40 / 60 * 3 * SEM)} al mes.`,
+  desc: `Una hora de cinta cuesta ${e(.7)} corriendo y ${e(.3)} andando, con la luz a 0,20 €. Mira lo que sale cada kilómetro y cuánto es al mes.`,
+  clave: `Una hora corriendo cuesta ${e(.7)}; andando, ${e(.3)}. El número grande son 40 minutos corriendo.`,
   tabla: [['Andando, 300 W', { w: 300 }], ['Trotando, 500 W', { w: 500 }], ['Corriendo, 700 W', { w: 700 }], ['Corriendo cuesta arriba, 1.000 W', { w: 1000 }]], tt: 'según el ritmo',
-  x: { h: 'Según lo que entrenes', p: 'A 700 W, tres días por semana.', cab: ['Cada sesión', 'Cuesta', 'Al mes', 'Al año'], filas: [20, 30, 45, 60].map(m => [m + ' minutos', e(.7 * m / 60), e(.7 * m / 60 * 3 * SEM), e(.7 * m / 60 * 156)]) },
   t: [['Los caballos del motor asustan de más', `Un motor de 2 CV son ${num(2 * 735.5)} W. Eso es apretando al máximo: andando pide bastante menos, y sube con tu peso, la velocidad y la cuesta.`],
       ['La banda seca gasta más', 'Si roza, el motor tiene que tirar más. Mira en el manual cada cuánto se engrasa la tuya: alarga su vida y pide menos luz.']],
   f: [['¿Y una bici estática o una elíptica?', 'Casi nada. Las mueves tú: la luz solo enciende la pantalla y el freno, y muchas van a pilas.'], ['¿Sale más cara que el gimnasio?', `De luz, no: media hora diaria durante un año son ${e(.35 * 365)}. Lo caro es comprarla.`]] }
