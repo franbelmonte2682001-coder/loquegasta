@@ -38,6 +38,8 @@
   Link: <https://mapasparaimprimir.com/europa/paises/>; rel="canonical"
 /pdf/mapa-mudo-europa-fisico*
   Link: <https://mapasparaimprimir.com/europa/fisico/>; rel="canonical"
+/pdf/mapa-mudo-america-norte*
+  Link: <https://mapasparaimprimir.com/america/norte/>; rel="canonical"
 /pdf/mapa-mudo-africa-paises*
   Link: <https://mapasparaimprimir.com/africa/paises/>; rel="canonical"
 /pdf/mapa-mudo-africa-fisico*
@@ -98,6 +100,9 @@
   Link: <https://mapasparaimprimir.com/portugal/distritos/>; rel="canonical"
 /pdf/mapa-mudo-europa-union-europea*
   Link: <https://mapasparaimprimir.com/europa/union-europea/>; rel="canonical"
+/pdf/mapa-mudo-america-norte-fisico*
+  ! Link
+  Link: <https://mapasparaimprimir.com/america/norte-fisico/>; rel="canonical"
 /pdf/mapa-mudo-argentina-provincias*
   Link: <https://mapasparaimprimir.com/argentina/provincias/>; rel="canonical"
 /pdf/mapa-mudo-bolivia-departamentos*
