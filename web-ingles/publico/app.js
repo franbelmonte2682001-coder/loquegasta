@@ -62,7 +62,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(a=='cero'){if(AQUI)mem.del(AQUI);location.reload()}});
 // --- buscar en una tabla o lista
 const llano=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-$$('[data-filtra]').forEach(i=>{const f=$$('#'+i.dataset.filtra+' :is(tbody tr,.fil)'),n=$('[role=status]',i.parentNode),t=f.map(x=>llano(x.textContent+' '+(x.dataset.k||''))),p=()=>{const q=llano(i.value.trim());let v=0;f.forEach((x,k)=>{const si=t[k].includes(q);x.hidden=!si;v+=si});n.hidden=!!v;n.textContent=v?'':i.dataset.nada};i.addEventListener('input',p);p()});
+$$('[data-filtra]').forEach(i=>{const f=$$('#'+i.dataset.filtra+' :is(tbody tr,.fil)'),n=$('[role=status]',i.parentNode),t=f.map(x=>llano((x.className=='cerca'?'':x.textContent+' ')+(x.dataset.k||''))),p=()=>{const q=llano(i.value.trim());let v=0;f.forEach((x,k)=>{const si=t[k].includes(q)&&(q.length>2||x.className!='cerca');x.hidden=!si;v+=si});n.hidden=!!v;n.textContent=v?'':i.dataset.nada};i.addEventListener('input',p);p()});
 // --- textos: contador y borrador guardado en el aparato
 $$('.esc textarea').forEach(t=>{const x=t.closest('.esc'),k='si-'+D.id+'-'+t.id,p=()=>{const n=pal(t.value),c=$('.cuenta',x);c.textContent=n+(n==1?' palabra':' palabras');c.classList.toggle('ok',n>=+x.dataset.min&&n<=+x.dataset.max)};t.value=mem.get(k)||'';t.addEventListener('input',()=>{mem.set(k,t.value);p()});p()});
 $$('[data-res]').forEach(x=>{const r=mem.get('si-r-'+x.dataset.res);if(r)x.textContent=`${r[0]} de ${r[1]}`});

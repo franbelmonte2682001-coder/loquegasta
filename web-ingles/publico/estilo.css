@@ -76,3 +76,5 @@ footer{border-left:1px solid #1f4a43;background:var(--tinta);color:#fff;margin-t
 .meses th{font-weight:700}.meses small{display:block;font-weight:400;color:var(--gris)}.meses td{width:6.4em;padding-right:6px;vertical-align:middle}.meses .hay{font-weight:700}.meses .hay:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sub);margin-right:7px}.meses .nohay{color:var(--gris)}
 .fil{border-top:1px solid var(--linea);padding:14px 0}.fil h2{font-size:1.2rem;margin:0 0 6px}.fil p{margin:0 0 4px}.fil[hidden]{display:none}@media(min-width:760px){.fil:not([hidden]){display:grid;grid-template-columns:13em 1fr;gap:20px}}
 @media(max-width:520px){.meses td{width:4.1em;font-size:15px}.meses .hay:before{display:none}}
+
+.meses .cerca td{width:auto;padding:4px 0 16px;line-height:1.5;color:var(--tinta)}.meses tr:has(+.cerca:not([hidden])) :is(th,td){border-bottom:0}.meses .cerca th{vertical-align:top}
