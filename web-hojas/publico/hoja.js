@@ -11,9 +11,13 @@ function renglones(s,t,max,b){var o=[],l='';s.split(' ').forEach(function(p){var
 /* copia unas piezas a otra escala y sitio (para las soluciones pequeñas) */
 function encaja(l,k,x,y){return l.map(function(e){var n=Object.assign({},e);['x','x1','x2'].forEach(function(p){if(p in n)n[p]=n[p]*k+x});['y','y1','y2'].forEach(function(p){if(p in n)n[p]=n[p]*k+y});['w','h','z','g'].forEach(function(p){if(p in n)n[p]=n[p]*k});if(n.xs)n.xs=n.xs.map(function(v){return v*k+x});if(n.p)n.p=n.p.map(function(q){return q.map(function(v,i){return v*k+(i%2?y:x)})});return n})}
 /* piezas: x texto · f fila de letras centradas · l línea · r rectángulo · p trazos [[x,y,x,y…],…] */
-function aSVG(H,x){var s='';H.l.forEach(function(e){
+/* dibujos de animales (dibujos.js): uno por hoja en el SVG y uno por documento en el PDF, y luego se repiten */
+function dibujo(k){return(raiz.DIBUJOS||require('./dibujos.js')).d[k]}
+function claves(l){var v={};l.forEach(function(e){if(e.t=='g')v[e.k]=1});return Object.keys(v)}
+function aSVG(H,x){var s=claves(H.l).map(function(k){return'<path id="d-'+k+'" d="'+dibujo(k)+'"/>'}).join('');if(s)s='<defs>'+s+'</defs>';H.l.forEach(function(e){
   if(e.t=='x')s+='<text x="'+r1(e.x)+'" y="'+r1(e.y)+'" font-size="'+r1(e.z)+'"'+(e.al=='c'?' text-anchor="middle"':e.al=='d'?' text-anchor="end"':'')+(e.b?' font-weight="700"':'')+(e.c&&e.c!='#111'?' fill="'+e.c+'"':'')+'>'+esc(e.s)+'</text>';
   else if(e.t=='f')s+='<text text-anchor="middle" x="'+e.xs.map(r1).join(' ')+'" y="'+r1(e.y)+'" font-size="'+r1(e.z)+'"'+(e.b?' font-weight="700"':'')+'>'+esc(e.s)+'</text>';
+  else if(e.t=='g')s+='<use href="#d-'+e.k+'" transform="translate('+r1(e.x)+' '+r1(e.y)+') scale('+Math.round(e.z/.3)/1000+')"/>';
   else if(e.t=='l')s+='<path d="M'+r1(e.x1)+' '+r1(e.y1)+'L'+r1(e.x2)+' '+r1(e.y2)+'" stroke="'+e.c+'" stroke-width="'+r1(e.g)+'"/>';
   else if(e.t=='r')s+='<rect x="'+r1(e.x)+'" y="'+r1(e.y)+'" width="'+r1(e.w)+'" height="'+r1(e.h)+'" fill="'+(e.re||'none')+'"'+(e.c?' stroke="'+e.c+'" stroke-width="'+r1(e.g)+'"':'')+'/>';
   else if(e.t=='p')s+='<path d="'+e.p.map(function(q){var d='';for(var i=0;i<q.length;i+=2)d+=(i?'L':'M')+r1(q[i])+' '+r1(q[i+1]);return d}).join('')+'" fill="none" stroke="'+e.c+'" stroke-width="'+r1(e.g)+'"/>'});
@@ -25,15 +29,19 @@ function trazo(H){var s='1 j 1 J\n';H.l.forEach(function(e){
   function pinta(t,x){s+='BT /'+(e.b?'F2':'F1')+' '+r1(e.z)+' Tf '+rgb(e.c||'#111')+' rg 1 0 0 -1 '+r1(x)+' '+r1(e.y)+' Tm ('+cod(t)+') Tj ET\n'}
   if(e.t=='x'){var a=e.al?ancho(e.s,e.z,e.b):0;pinta(e.s,e.x-(e.al=='c'?a/2:a))}
   else if(e.t=='f')e.xs.forEach(function(x,i){pinta(e.s[i],x-ancho(e.s[i],e.z,e.b)/2)});
+  else if(e.t=='g')s+='q '+rgb('#111')+' rg '+(e.z/300).toFixed(4)+' 0 0 '+(e.z/300).toFixed(4)+' '+r1(e.x)+' '+r1(e.y)+' cm /D'+e.k+' Do Q\n';
   else if(e.t=='l')s+=rgb(e.c)+' RG '+r1(e.g)+' w '+r1(e.x1)+' '+r1(e.y1)+' m '+r1(e.x2)+' '+r1(e.y2)+' l S\n';
   else if(e.t=='r')s+=(e.re?rgb(e.re)+' rg ':'')+(e.c?rgb(e.c)+' RG '+r1(e.g)+' w ':'')+r1(e.x)+' '+r1(e.y)+' '+r1(e.w)+' '+r1(e.h)+' re '+(e.re&&e.c?'B':e.re?'f':'S')+'\n';
   else if(e.t=='p'){s+=rgb(e.c)+' RG '+r1(e.g)+' w ';e.p.forEach(function(q){for(var i=0;i<q.length;i+=2)s+=r1(q[i])+' '+r1(q[i+1])+(i?' l ':' m ')});s+='S\n'}});return s}
+function trazos(k){var o='',x=0,y=0,x0=0,y0=0;dibujo(k).replace(/([Mlqcz])([^Mlqcz]*)/g,function(_,c,n){var v=(n.match(/-?\d+/g)||[]).map(Number),p=function(i){return[x+v[i],y+v[i+1]]},q=function(a){return r1(a[0])+' '+r1(a[1])+' '},a,b,f;
+  if(c=='z'){o+='h\n';x=x0;y=y0}else if(c=='M'){x=x0=v[0];y=y0=v[1];o+=q([x,y])+'m\n'}else{f=p(v.length-2);if(c=='l')o+=q(f)+'l\n';else{a=p(0);b=p(2);if(c=='q'){b=[f[0]+2*(a[0]-f[0])/3,f[1]+2*(a[1]-f[1])/3];a=[x+2*(a[0]-x)/3,y+2*(a[1]-y)/3]}o+=q(a)+q(b)+q(f)+'c\n'}x=f[0];y=f[1]}});return o+'f'}
 function aPDF(hojas,op){op=op||{};var K=72/254,ob=['',''],pag=[];function mete(s){ob.push(s);return ob.length}
   ['Helvetica','Helvetica-Bold'].forEach(function(f){mete('<</Type/Font/Subtype/Type1/BaseFont/'+f+'/Encoding/WinAnsiEncoding>>')});
+  var dib={};hojas.forEach(function(H){claves(H.l).forEach(function(k){if(dib[k])return;var c=trazos(k),f='';if(op.comprime){c=op.comprime(c);f='/Filter/FlateDecode'}dib[k]=mete('<</Type/XObject/Subtype/Form/BBox[-2 -2 302 302]/Length '+c.length+f+'>>\nstream\n'+c+'\nendstream')})});
   hojas.forEach(function(H){var ph=H.h*K,c='q '+K.toFixed(6)+' 0 0 '+(-K).toFixed(6)+' 0 '+ph.toFixed(2)+' cm\n'+trazo(H)+'Q',f='';if(op.comprime){c=op.comprime(c);f='/Filter/FlateDecode'}
     /* el nombre de la web, abajo, se puede pulsar en el PDF */
     var w=(H.l||[]).filter(function(x){return x.s=='hojasparaimprimir.com'})[0],an='';if(w)an='/Annots['+mete('<</Type/Annot/Subtype/Link/Border[0 0 0]/Rect['+[(w.x-ancho(w.s,w.z)-12)*K,(H.h-w.y-22)*K,(w.x+12)*K,(H.h-w.y+w.z+14)*K].map(function(v){return v.toFixed(2)}).join(' ')+']/A<</S/URI/URI(https://hojasparaimprimir.com/'+(op.enlace||'')+')>>>>')+' 0 R]';
-    var st=mete('<</Length '+c.length+f+'>>\nstream\n'+c+'\nendstream');pag.push(mete('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+(H.w*K).toFixed(2)+' '+ph.toFixed(2)+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents '+st+' 0 R'+an+'>>'))});
+    var st=mete('<</Length '+c.length+f+'>>\nstream\n'+c+'\nendstream');pag.push(mete('<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+(H.w*K).toFixed(2)+' '+ph.toFixed(2)+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>'+(function(q){return q.length?'/XObject<<'+q.map(function(k){return'/D'+k+' '+dib[k]+' 0 R'}).join('')+'>>':''})(claves(H.l))+'>>/Contents '+st+' 0 R'+an+'>>'))});
   ob[0]='<</Type/Catalog/Pages 2 0 R/Lang(es)/ViewerPreferences<</DisplayDocTitle true/PrintScaling/None>>>>';ob[1]='<</Type/Pages/Count '+pag.length+'/Kids['+pag.map(function(p){return p+' 0 R'}).join(' ')+']>>';
   var inf=mete('<</Title('+cod(op.titulo||'Hojas')+')/Creator(Hojas para imprimir)>>'),s='%PDF-1.5\n%\xe2\xe3\xcf\xd3\n',pos=[];
   ob.forEach(function(b,i){pos.push(s.length);s+=(i+1)+' 0 obj\n'+b+'\nendobj\n'});var x=s.length;
