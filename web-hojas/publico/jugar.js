@@ -3,10 +3,10 @@
 'use strict';
 var ROT=['#ffd84a','#a5e08f','#93d5f5','#f8b0c8','#f9bf85'];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-function pinta(r,o){var d=r.dato,n=d.n,s='',pis=o.modo=='pistas';
+function pinta(r,o){var d=r.dato,n=d.n,s='',pis=o.modo=='pistas',hu=o.modo=='hueco',J=raiz.Juegos||hu&&require('./juegos.js');
   for(var y=0;y<n;y++){var xs=[];for(var x=0;x<n;x++)xs.push(x*10+5);s+='<text x="'+xs.join(' ')+'" y="'+(y*10+7.4)+'">'+d.g.slice(y*n,y*n+n).join('')+'</text>'}
   return'<div class="marcha"><b id="van">0 de '+d.puestas.length+'</b><span id="crono">0:00</span></div><div class="reja"><svg id="reja" viewBox="0 0 '+n*10+' '+n*10+'" style="--n:'+n+'" tabindex="0" role="application" aria-label="Cuadrícula de letras. Muévete con las flechas y pulsa Intro en la primera letra y en la última de cada palabra."><g id="marcas"></g><path id="trazo"/><g text-anchor="middle" font-size="7">'+s+'</g><rect id="cursor" width="10" height="10" hidden/></svg></div>'+
-  '<p id="dice" role="status">Pasa el dedo o el ratón por la palabra. También vale tocar la primera letra y la última.</p><ul id="busca"'+(pis?' class="pis"':'')+'>'+d.puestas.map(function(p){return'<li>'+(pis?esc(p.e.p)+' ('+p.e.w.length+') <b></b>':esc(p.e.v))+'</li>'}).join('')+'</ul>'+
+  '<p id="dice" role="status">Pasa el dedo o el ratón por la palabra. También vale tocar la primera letra y la última.</p><ul id="busca"'+(pis?' class="pis"':'')+'>'+d.puestas.map(function(p){return'<li>'+(pis?esc(p.e.p)+' ('+p.e.w.length+') <b></b>':hu?esc(J.hueco(o.tema,p.e.v).toLowerCase())+' <b></b>':esc(p.e.v))+'</li>'}).join('')+'</ul>'+
   '<div class="ayuda"><button type="button" id="pista">Dame una pista</button><button type="button" id="envia">Enviar esta sopa</button></div>'}
 var quita=null;
 /* c: la caja · r: la hoja creada · al: {envia, otra} */
@@ -39,7 +39,7 @@ function empieza(c,r,o,al){
   R.onpointercancel=function(){baja=null;enseña(ini)};
   R.onkeydown=function(e){var m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){cur=[Math.max(0,Math.min(n-1,cur[0]+m[0])),Math.max(0,Math.min(n-1,cur[1]+m[1]))]}else if(e.key=='Enter'||e.key==' '){if(!c.classList.contains('fin'))toque(cur.slice())}else return;e.preventDefault();K.removeAttribute('hidden');K.setAttribute('x',cur[0]*10);K.setAttribute('y',cur[1]*10)};
   q('pista').onclick=function(){var f=d.puestas.map(function(p,i){return i}).filter(function(i){return!hechas[i]}),i=f[Math.floor(Math.random()*f.length)],p=d.puestas[i],m=document.createElementNS('http://www.w3.org/2000/svg','circle');pistas++;corre=true;m.setAttribute('cx',p.s[0]*10+5);m.setAttribute('cy',p.s[1]*10+5);m.setAttribute('r',4.6);R.appendChild(m);setTimeout(function(){m.remove()},4000);
-    if(menuda())R.parentNode.scrollLeft=(p.s[0]+.5)/n*R.getBoundingClientRect().width-R.parentNode.clientWidth/2;dice((o.modo=='pistas'?'Una palabra de '+p.e.w.length+' letras':p.e.v)+' empieza en el círculo.')};
+    if(menuda())R.parentNode.scrollLeft=(p.s[0]+.5)/n*R.getBoundingClientRect().width-R.parentNode.clientWidth/2;dice((o.modo=='pistas'||o.modo=='hueco'?'Una palabra de '+p.e.w.length+' letras':p.e.v)+' empieza en el círculo.')};
   q('envia').onclick=function(){al.envia(dice)}}
 var API={pinta:pinta,empieza:empieza,para:function(){if(quita)quita();quita=null}};
 if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Jugar=API;

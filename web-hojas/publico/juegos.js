@@ -46,15 +46,16 @@ function sopa(o,rnd){
   puestas.sort(function(a,b){return a.e.v.localeCompare(b.e.v,'es')});
   /* dibujo */
   var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],y0=cabeza(l,o,pw)+30,an=pw-220,G=o.letra=='grande',bloque=[],alto;
+  var di=o.modo=='hueco'?function(p,i){return(i+1)+'. '+hueco(o.tema,p.e.v)}:function(p){return p.e.v.toUpperCase()};
   if(o.modo=='pistas'){var z=G?44:38;for(;;){var cw=(an-60)/2,cols=[[],[]],alt=[0,0];puestas.forEach(function(p,i){var rs=H.renglones((i+1)+'. '+p.e.p+' ('+p.e.w.length+')',z,cw);var c=i<Math.ceil(puestas.length/2)?0:1;rs.forEach(function(s,j){cols[c].push([s,alt[c]+j*z*1.25])});alt[c]+=rs.length*z*1.25+z*.3});alto=Math.max(alt[0],alt[1]);if(alto<ph*.4||z<22)break;z-=2}
     bloque=[];cols.forEach(function(c,i){c.forEach(function(s){bloque.push(X(110+i*(cw+60),s[1]+z,s[0],z))})})}
-  else{var z2=G?48:puestas.length>60?29:puestas.length>30?33:puestas.length>22?38:44,may=Math.max.apply(0,puestas.map(function(p){return H.ancho(p.e.v.toUpperCase(),z2)}).concat(1)),nc=Math.max(1,Math.min(puestas.length>60?6:G?3:4,Math.floor(an/(may+30)))),fil=Math.ceil(puestas.length/nc),paso=z2*1.42;alto=fil*paso;puestas.forEach(function(p,i){bloque.push(X(110+Math.floor(i/fil)*(an/nc),(i%fil)*paso+z2,p.e.v.toUpperCase(),z2))})}
+  else{var z2=G?48:puestas.length>60?29:puestas.length>30?33:puestas.length>22?38:44,may=Math.max.apply(0,puestas.map(function(p,i){return H.ancho(di(p,i),z2)}).concat(1)),nc=Math.max(1,Math.min(puestas.length>60?6:G?3:4,Math.floor(an/(may+30)))),fil=Math.ceil(puestas.length/nc),paso=z2*1.42;alto=fil*paso;puestas.forEach(function(p,i){bloque.push(X(110+Math.floor(i/fil)*(an/nc),(i%fil)*paso+z2,di(p,i),z2))})}
   var sit=ph-150-y0-alto-70,cel=Math.min(an/n,sit/n,G?170:120),lado=cel*n,gx=(pw-lado)/2,gy=y0+Math.max(0,(sit-lado)/3),letra=[];
   for(var f=0;f<n;f++){var xs=[];for(var c=0;c<n;c++)xs.push(gx+(c+.5)*cel);letra.push({t:'f',xs:xs,y:gy+(f+.5)*cel+cel*.22,z:cel*.64,s:g.slice(f*n,f*n+n).join('')})}
   l=l.concat([R(gx-12,gy-12,lado+24,lado+24,5)],letra,H.encaja(bloque,1,0,gy+lado+70));pie(l,o,pw,ph,o.cod);
   var cap=puestas.map(function(p){var s=p.s,a=DIR[s[2]],k=p.e.w.length-1;return L(gx+(s[0]+.5)*cel,gy+(s[1]+.5)*cel,gx+(s[0]+a[0]*k+.5)*cel,gy+(s[1]+a[1]*k+.5)*cel,cel*.72,'#cfcfcf')});
   var sol=[R(gx-12,gy-12,lado+24,lado+24,5)].concat(cap,letra);
-  return{l:l,sol:H.encaja(sol,1,-gx+12,-gy+12),sw:lado+24,sh:lado+24,resp:o.modo=='pistas'?puestas.map(function(p,i){return(i+1)+'. '+p.e.v}):null,dato:{n:n,g:g,puestas:puestas,pedidas:cuantas}}}
+  return{l:l,sol:H.encaja(sol,1,-gx+12,-gy+12),sw:lado+24,sh:lado+24,resp:o.modo=='pistas'||o.modo=='hueco'?puestas.map(function(p,i){return(i+1)+'. '+p.e.v}):null,dato:{n:n,g:g,puestas:puestas,pedidas:cuantas}}}
 
 /* ---------- BINGO ---------- */
 function carton90(rnd){for(;;){var c=[1,1,1,1,1,1,1,1,1],q=6;while(q){var i=rnd.n(9);if(c[i]<3){c[i]++;q--}}
@@ -71,7 +72,7 @@ function bingo(o,rnd,nh,mem){
     var A=ch-34-cab-bing,ce=o.clase=='90'?[cw/9,A/3]:[Math.min(cw/cs,A/fs),0];if(!ce[1])ce[1]=ce[0];var gw=ce[0]*cs,gx=x+(cw-gw)/2,gy=y+cab+bing;
     if(o.titulo){var tz=cols==2?46:52;while(H.ancho(o.titulo,tz,1)>cw)tz-=2;l.push(X(x+cw/2,y+50,o.titulo,tz,'c',1))}
     if(bing)'BINGO'.split('').forEach(function(s,c){l.push({t:'r',x:gx+c*ce[0],y:gy-bing,w:ce[0],h:bing,re:TINTA,c:TINTA,g:3},X(gx+(c+.5)*ce[0],gy-bing*.27,s,bing*.7,'c',1,'#ffffff'))});
-    g.forEach(function(f,r){for(var c=0;c<cs;c++){var v=f[c];if(v==null)l.push({t:'r',x:gx+c*ce[0],y:gy+r*ce[1],w:ce[0],h:ce[1],re:'#dedede',c:TINTA,g:3});else{l.push(R(gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],3));if(v=='*')encasilla(l,'LIBRE',gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],ce[0]*.24,1);else encasilla(l,v,gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],Math.min(ce[0],ce[1])*(typeof v=='number'||String(v).length<3?.56:.3),1)}}});
+    g.forEach(function(f,r){for(var c=0;c<cs;c++){var v=f[c];if(v==null)l.push({t:'r',x:gx+c*ce[0],y:gy+r*ce[1],w:ce[0],h:ce[1],re:'#dedede',c:TINTA,g:3});else{l.push(R(gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],3));if(v=='*')encasilla(l,'LIBRE',gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],ce[0]*.24,1);else encasilla(l,v,gx+c*ce[0],gy+r*ce[1],ce[0],ce[1],Math.min(ce[0],ce[1])*(v>100?.45:typeof v=='number'||String(v).length<3?.56:.3),1)}}});
     l.push(R(gx,gy,gw,ce[1]*fs,8),X(gx,gy+ce[1]*fs+30,'Cartón '+(k+1),22,null,0,'#666'))}
   pie(l,o,pw,ph,o.cod);return{l:l,cartones:mem.usados,dato:gs}}
 /* fichas para recortar y cantar */
@@ -191,6 +192,9 @@ function crucigrama(o,rnd){var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],y0
   ['Horizontales','Verticales'].forEach(function(t,d){var x=110+d*(col+70),y=gy+C.h*c+50+m.z;l.push(X(x,y,t,m.z,null,1));y+=m.z*.5;m.ls[d].forEach(function(r){y+=m.z*(r[1]?1.18:1.4);l.push(X(x+(r[1]?m.z*1.1:0),y,r[0],m.z*(r[1]?.98:1)))})});
   pie(l,o,pw,ph,o.cod);return{l:l,sol:H.encaja(sol,1,-gx+4,-gy+4),sw:C.w*c+8,sh:C.h*c+8,dato:{puestas:C.P,pedidas:W.length,g:C.g,z:m.z,c:c}}}
 
+/* la letra que hay que decidir, cambiada por una raya */
+var HUECO={bv:/[BV]/g,gj:/[GJ](?=[EIÉÍ])/g,lly:/LL|Y/g,h:/^H?/,mn:/[MN](?=[PBVF])/g};
+function hueco(t,v){return v.toUpperCase().replace(HUECO[t],'__')}
 var HACE={crucigrama:crucigrama,refranes:refranes,sopa:sopa,bingo:bingo,sudoku:sudoku,laberinto:laberinto,cuentas:cuentas,papel:papel};
 var CONSOL={crucigrama:1,refranes:1,sopa:1,sudoku:1,laberinto:1,cuentas:1};
 /* cuántas hojas salen de lo pedido */
@@ -203,14 +207,14 @@ function lee(t){var v={};return(t||'').split(/[\n,;]+/).map(function(s){var i=s.
 function prepara(T,o,PAL){o=Object.assign({},o);
   if(T=='sopa'){if(o.tema=='mias')o.crea=1;if(o.tam){o.lado={p:9,m:12,g:15}[o.tam];o.cuantas={p:8,m:12,g:18}[o.tam]}
     if(o.crea){o.lista=lee(o.palabras).filter(function(e){return limpia(e[0]).length>2});o.propias=1;o.cuantas=60;var le=0,ma=0;o.lista.forEach(function(e){var k=limpia(e[0]).length;le+=k;ma=Math.max(ma,k)});o.lado=Math.min(30,Math.max(9,ma+1,Math.ceil(Math.sqrt(le*2))));if(o.modo=='pistas'&&!o.lista.some(function(e){return e[1]}))o.modo='palabras'}
-    else if(o.tema=='todo'){o.lista=[];'animales frutas cuerpo naturaleza cocina casa deportes musica viajes oficios'.split(' ').forEach(function(k){o.lista=o.lista.concat(PAL[k].l)});if(!o.titulo)o.titulo=o.tam?'Sopa de letras':'100 palabras'}
+    else if(o.tema=='todo'){if(o.mide)o.lado={10:11,15:13,20:15,30:18,50:22}[o.cuantas];o.lista=[];'animales frutas cuerpo naturaleza cocina casa deportes musica viajes oficios'.split(' ').forEach(function(k){o.lista=o.lista.concat(PAL[k].l)});if(!o.titulo)o.titulo=o.tam?'Sopa de letras':o.cuantas+' palabras'}
     else{o.lista=PAL[o.tema].l;if(!o.titulo)o.titulo=PAL[o.tema].n}
     if(o.corta)o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=o.corta});
     if(o.letra=='grande'&&!o.crea){o.lado=Math.min(o.lado,12);o.cuantas=Math.min(o.cuantas,12);o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=10})}}
   if(T=='crucigrama'){o.lista=o.crea?lee(o.palabras).filter(function(e){return limpia(e[0]).length>1}):PAL[o.tema].l;o.propias=!!o.crea;if(o.crea)o.cuantas=60}
   if(T=='refranes')o.lista=PAL.refranes.l;
-  if(T=='bingo'&&o.clase=='lista'){if(o.base=='propias')o.lista=lee(o.palabras);else o.lista=PAL[o.base].l;}
+  if(T=='bingo'&&o.clase=='lista'){if(o.base=='propias')o.lista=lee(o.palabras);else if(o.base=='hasta'){o.lista=[];for(var q=1;q<=o.hasta;q++)o.lista.push([q,String(q)]);while(o.lado>2&&o.lado*o.lado>o.hasta*.62)o.lado--;if(!o.titulo)o.titulo='Bingo del 1 al '+o.hasta}else o.lista=PAL[o.base].l;}
   return o}
-var API={prepara:prepara,una:una,total:total,soluciones:soluciones,bombo:bombo,CONSOL:CONSOL,PAPEL:PAPEL,limpia:limpia,azar:azar,nivel:nivel,dureza:dureza,unSudoku:unSudoku,semilla:semilla,resuelve:resuelve,tb:tb,busca:busca,DIR:DIR,FEAS:FEAS,llevadas:llevadas,prestadas:prestadas};
+var API={hueco:hueco,prepara:prepara,una:una,total:total,soluciones:soluciones,bombo:bombo,CONSOL:CONSOL,PAPEL:PAPEL,limpia:limpia,azar:azar,nivel:nivel,dureza:dureza,unSudoku:unSudoku,semilla:semilla,resuelve:resuelve,tb:tb,busca:busca,DIR:DIR,FEAS:FEAS,llevadas:llevadas,prestadas:prestadas};
 if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Juegos=API;
 })(this);
