@@ -395,7 +395,7 @@ function portada() {
   const q = sello === 'si' && f ? `${mayus(textoMal(f).replace('faltarán', 'faltan'))}` : sello || !mal ? '' : `Si aceptas, ${textoMal(mal)}`;
   return `<div class="muro"><div>${pared({ quieto: true })}<p class="clave">En rosa, los festivos. A rayas, lo que falta por contestar.</p></div><div class="lado">${papel(p, q, { sello })}</div></div>
   <section class="precio"><p class="grande">${CONF.pago ? '' : 'Ahora es gratis. Más adelante, '}<b>${CONF.precio} € al año</b> para todo el equipo.</p><p>Si sois menos de ${CONF.desde}, ${CONF.pago ? '' : 'tendréis '}${CONF.meses} meses de prueba sin tarjeta.${CONF.pago ? '' : ' Lo avisaremos aquí antes de cobrar nada.'}</p></section>
-  <p class="sigue"><a href="/cuadrante-vacaciones-2027-excel">Plantilla de vacaciones 2027 en Excel y PDF, gratis</a><a href="/repartir-vacaciones-agosto">Cómo repartir agosto por turnos</a><a href="/solicitud-de-vacaciones">Solicitud de vacaciones para rellenar</a></p>`;
+  <p class="sigue"><a href="/cuadrante-vacaciones-2027-excel">Plantilla de vacaciones 2027 en Excel y PDF, gratis</a><a href="/cuadrante-vacaciones-para-imprimir">Cuadrante de vacaciones para imprimir</a><a href="/repartir-vacaciones-agosto">Cómo repartir agosto por turnos</a><a href="/solicitud-de-vacaciones">Solicitud de vacaciones para rellenar</a></p>`;
 }
 // Las dos formas de pedir los días. Con el enlace propio nadie puede pedir por otro sin querer; con el del grupo cada uno dice quién es.
 const porPedir = () => S.t.filter(t => !t.mv && !t.re && !t.av).map(t => t.i);
@@ -587,7 +587,7 @@ function ventanaFestivos() {
 async function carga() {
   if (LUGARES) return LUGARES;
   const r = await fetch('lugares.json'); if (!r.ok) throw new Error(r.status);
-  const l = (await r.json()).map(([n, c, id, p, f]) => ({ n, c, id, p, f, b: norm(n) })), base = Object.fromEntries(l.filter(x => x.id).map(x => [x.id, x]));
+  const l = (await r.json()).map(([n, c, id, p, f, otro]) => ({ n, c, id, p, f, b: norm(n), o: norm(otro || '') })), base = Object.fromEntries(l.filter(x => x.id).map(x => [x.id, x]));
   l.forEach(x => { x.todos = () => ({ ...(x.p ? base[x.p].f : {}), ...x.f }); });
   return LUGARES = l;
 }
@@ -597,8 +597,8 @@ async function sugiere() {
   const inp = $('#a-l'), q = norm(inp.value.trim()); if (q.length < 2) return cierraSug();
   let l; try { l = await carga(); } catch { return avisa('No se han podido cargar los municipios. Prueba otra vez.'); }
   if (norm(inp.value.trim()) !== q) return;
-  const peso = x => x.b === q ? 0 : x.b.startsWith(q) ? 1 : 2;
-  sug = l.filter(x => x.b.includes(q)).sort((a, b) => peso(a) - peso(b) || a.b.length - b.b.length).slice(0, 8); act = -1;
+  const peso = x => x.b === q || x.o === q ? 0 : x.b.startsWith(q) || x.o.startsWith(q) ? 1 : 2; // o: el nombre en castellano, si es otro
+  sug = l.filter(x => x.b.includes(q) || x.o.includes(q)).sort((a, b) => peso(a) - peso(b) || a.b.length - b.b.length).slice(0, 8); act = -1;
   const u = $('#a-ls'); u.hidden = false; inp.setAttribute('aria-expanded', 'true');
   u.innerHTML = sug.map((x, k) => `<li role="option" id="sg-${k}" data-s="${k}" aria-selected="false">${esc(x.n)} <small>${esc(x.c || 'toda la comunidad')}</small></li>`).join('') || '<li class="nota">No está en la lista. Elige tu comunidad y añade las fiestas locales a mano.</li>';
 }
