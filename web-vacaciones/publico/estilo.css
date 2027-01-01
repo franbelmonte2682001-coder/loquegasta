@@ -214,3 +214,5 @@ button.renglon:hover .cual{background:#ecd097}
 .ejemplo{display:grid;grid-template-columns:320px minmax(0,1fr);gap:12px 56px;padding:28px 0;border-top:1px solid rgb(11 49 64/.25);align-items:start}.textos h2+.ejemplo{margin-top:20px}.ejemplo h3{font-size:20px;line-height:1.25}.ejemplo h3+p{margin:4px 0 16px}.carta{background:var(--papel);border-radius:4px;box-shadow:var(--sombra);padding:20px 24px;max-width:620px;white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:1000px){.ejemplo{grid-template-columns:minmax(0,1fr)}.carta{padding:16px}}
 .fiestas.avisa th{color:#b80f1d;width:45%;font-weight:600;vertical-align:top}.fiestas.avisa td{width:auto;font-weight:400;border-right:0}
+.caben{margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--raya)}.caben b{display:block;font:800 25px/1.2 Sansita,Reserva,Cabin,sans-serif;color:var(--ink)}#turnos:empty{display:none}.caben:has(+#turnos:empty){margin:0;padding:0;border:0}@media(max-width:1000px){.turnera .lado{order:-1}}
+@media(max-width:700px){.turnos .pega{padding-inline:7px;background:var(--c)}}
