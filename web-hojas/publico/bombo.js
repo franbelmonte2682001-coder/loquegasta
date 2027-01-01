@@ -53,8 +53,10 @@ if(!habla)F.voz.parentNode.hidden=true;else speechSynthesis.getVoices();
 if(M.voz===false)F.voz.checked=false;if(M.ritmo&&[].some.call(F.ritmo.options,function(o){return o.value==M.ritmo}))F.ritmo.value=M.ritmo;
 /* se llega desde una página de cartones con su bingo y su número de hoja detrás de #, que no llega al servidor */
 function llega(){var t=(/^#b=(.+)/.exec(location.hash)||[])[1];if(!t)return;history.replaceState(null,'',location.pathname);try{var v=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/'))))),o=v[1];if(!(v[0]>0&&v[0]<1e6)||!o||!/^(90|75|lista)$/.test(o.clase)||o.clase=='lista'&&o.base!='propias'&&!(PAL[o.base]&&PAL[o.base].l))return;
-    var w={clase:o.clase,base:o.base,lado:Math.max(2,Math.min(6,+o.lado||4)),libre:!!o.libre,letra:o.letra=='grande'?'grande':'normal',papel:'A4',titulo:'',palabras:String(o.palabras||'').slice(0,6000)};return{q:o.clase=='lista'?o.base=='propias'?'mias':o.base:o.clase,o:w,n:Math.floor(v[0])}}catch(x){}}
+    var w={clase:o.clase,base:o.base,lado:Math.max(2,Math.min(6,+o.lado||4)),libre:!!o.libre,letra:o.letra=='grande'?'grande':'normal',papel:'A4',titulo:'',palabras:String(o.palabras||'').slice(0,6000)};return{q:o.clase=='lista'?o.base=='propias'?'mias':o.base:o.clase,o:w,n:Math.floor(v[0]),r:v[2]}}catch(x){}}
+
 var L=llega(),S=M.p,vale=S&&S.o&&Array.isArray(S.sale)&&S.i>=0;
 try{if(vale&&(S.q=='mias'||C.tipos[S.q])&&(!L||S.num==L.n&&JSON.stringify(S.o)==JSON.stringify(L.o))){P=S;empieza()}else throw 0}catch(x){if(L){P={q:L.q,o:L.o,num:L.n,de:1,sale:[],i:0};empieza()}else nueva('90',Object.assign({},C.tipos['90']))}
+if(L&&[].some.call(F.ritmo.options,function(o){return o.value==L.r}))F.ritmo.value=L.r;
 if(C.tipos[P.q]||P.q=='mias')F.que.value=P.q;if(P.o.palabras)F.palabras.value=P.o.palabras;$('mias').hidden=P.q!='mias';
 })(this);
