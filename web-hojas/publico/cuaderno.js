@@ -11,10 +11,12 @@ function plan(){var k=+F.veces.value,l=[],fi=[],s=0;marcadas().forEach(function(
   if(C.mezcla)l.sort(function(a,b){return a.i-b.i});
   l.forEach(function(x,i){if(x.t!='bingo'){x.i=i;x.o=Object.assign({},x.o,{hojas:l.length})}});return{l:l,fi:fi,sol:F.sol&&F.sol.checked?Math.ceil(s/(s==1?1:4)):0}}
 function cuenta(){var p=plan(),n=p.l.length+p.fi.length+p.sol,m=marcadas().length;$('cuantas').textContent=m?'Has marcado '+m+': '+n+(n==1?' folio':' folios')+(p.sol?', con las soluciones al final':p.fi.length?', con las fichas para cantar':''):'Marca alguna hoja de abajo.';$('imprime').disabled=$('baja').disabled=!m;avisa()}
+function junta(rs,p){var s=p.sol?rs.filter(function(r){return r.sol}):[];return rs.concat(p.fi,s.length?Juegos.soluciones(s,p.l[0].o,num):[])}
+Hoja.alImprimir(function(){var p=plan();return junta(Hoja.seguidas(p.l.length,function(i){var x=p.l[i];return Juegos.una(x.t,x.o,num,x.i,x.mem)}),p)});
 /* a trozos, para que el móvil no se pare */
 function todas(){var p=plan(),rs=[],yo=++tarea;return new Promise(function(ok,no){(function sigue(){if(yo!=tarea)return no('otra');try{var t=Date.now();while(rs.length<p.l.length&&Date.now()-t<60){var x=p.l[rs.length];rs.push(Juegos.una(x.t,x.o,num,x.i,x.mem))}
     if(rs.length<p.l.length){avisa('Preparando la hoja '+rs.length+' de '+p.l.length+'…');setTimeout(sigue,0);return}
-    avisa();var s=p.sol?rs.filter(function(r){return r.sol}):[];ok(rs.concat(p.fi,s.length?Juegos.soluciones(s,p.l[0].o,num):[]))}catch(e){no(e)}})()})}
+    avisa();ok(junta(rs,p))}catch(e){no(e)}})()})}
 function falla(e){if(e!='otra')avisa('No se ha podido preparar. Vuelve a intentarlo.')}
 $('imprime').onclick=function(){todas().then(Hoja.imprime).catch(falla)};
 $('baja').onclick=function(){todas().then(function(h){return Hoja.aBlob(h,C.h1)}).then(function(b){Hoja.guarda(b,C.b+'-'+num+'.pdf')}).catch(falla)};

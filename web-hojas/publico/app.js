@@ -30,9 +30,11 @@ function envia(dice){var v={};[].forEach.call(F.elements,function(e){if(e.name&&
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:'Sopa de letras',text:'¿Encuentras todas las palabras?',url:u}).catch(function(x){if(x.name!='AbortError')copia().catch(no)});else if(navigator.clipboard)copia().catch(no);else no();
   function no(){prompt('Copia este enlace:',u)}}
 function recibe(t){try{var v=JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g,'+').replace(/_/g,'/')))));if(v[0]>0&&v[0]<1e6)num=Math.floor(v[0]);[].forEach.call(F.elements,function(e){var x=v[1][e.name];if(x==null||e.name=='num')return;if(e.type=='checkbox')e.checked=x===true;else if(e.tagName=='SELECT'){if([].some.call(e.options,function(p){return p.value==x}))e.value=x}else e.value=String(x).slice(0,6000)});return true}catch(x){return false}}
+function junta(rs,o){var h=rs.slice();if(o.sol&&rs[0].sol)h=h.concat(Juegos.soluciones(rs,o,num));if(C.tipo=='bingo'&&o.fichas&&(o.clase!='lista'||o.lista.length))h=h.concat(Juegos.bombo(o));return h}
+Hoja.alImprimir(function(){var o=op(),mem={};return junta(Hoja.seguidas(Juegos.total(C.tipo,o),function(i){return Juegos.una(C.tipo,o,num,i,mem)}),o)});
 /* todas las hojas, a trozos para que el móvil no se pare */
 function todas(){var o=op(),n=Juegos.total(C.tipo,o),rs=[],mem={},yo=++tarea,i=0;return new Promise(function(ok,no){(function sigue(){if(yo!=tarea)return no('otra');try{var t=Date.now();while(i<n&&Date.now()-t<60)rs.push(Juegos.una(C.tipo,o,num,i++,mem));if(i<n){avisa('Preparando la hoja '+i+' de '+n+'…');setTimeout(sigue,0);return}
-  avisa(falta(o));var h=rs.slice();if(o.sol&&rs[0].sol)h=h.concat(Juegos.soluciones(rs,o,num));if(C.tipo=='bingo'&&o.fichas&&(o.clase!='lista'||o.lista.length))h=h.concat(Juegos.bombo(o));ok({h:h,o:o})}catch(x){no(x)}})()})}
+  avisa(falta(o));ok({h:junta(rs,o),o:o})}catch(x){no(x)}})()})}
 function hazPDF(){return todas().then(function(r){return Hoja.aBlob(r.h,C.h1)})}
 function falla(x){if(x!='otra')avisa('No se ha podido preparar. Vuelve a intentarlo.')}
 function guarda(b,n){if(C.vista){var no=function(){avisa('En esta vista de prueba no se puede bajar desde aquí. En la web sí.')};

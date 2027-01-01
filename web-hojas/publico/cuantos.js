@@ -24,7 +24,9 @@ function cuenta(){var p=entero(F.personas,1000);tarea++;avisa(p?'':'Escribe cuá
   R=Cuantos.datos(D,{personas:p,cada:+F.cada.value,bolas:F.bolas.value,ritmo:+F.ritmo.value});$('sale').innerHTML=pinta(R);$('imprime').lastChild.textContent='Imprimir '+mil(R.n)+(R.n==1?' cartón':' cartones');
   $('canta').href=$('canta').href.split('#')[0]+'#b='+btoa(JSON.stringify([num,{clase:F.bolas.value,letra:'normal'},+F.ritmo.value])).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 /* a trozos, para que el móvil no se pare */
-function todas(){var o=Juegos.prepara('bingo',{clase:F.bolas.value,cartones:R.n,letra:'normal',titulo:'',papel:Hoja.carta()?'carta':'A4'},window.PALABRAS),n=Juegos.total('bingo',o),mem={},rs=[],yo=++tarea;return new Promise(function(ok,no){(function sigue(){if(yo!=tarea)return no('otra');try{var t=Date.now();while(rs.length<n&&Date.now()-t<60)rs.push(Juegos.una('bingo',o,num,rs.length,mem));
+function pide(){return Juegos.prepara('bingo',{clase:F.bolas.value,cartones:R.n,letra:'normal',titulo:'',papel:Hoja.carta()?'carta':'A4'},window.PALABRAS)}
+Hoja.alImprimir(function(){if($('imprime').disabled)return;var o=pide(),mem={};return Hoja.seguidas(Juegos.total('bingo',o),function(i){return Juegos.una('bingo',o,num,i,mem)})});
+function todas(){var o=pide(),n=Juegos.total('bingo',o),mem={},rs=[],yo=++tarea;return new Promise(function(ok,no){(function sigue(){if(yo!=tarea)return no('otra');try{var t=Date.now();while(rs.length<n&&Date.now()-t<60)rs.push(Juegos.una('bingo',o,num,rs.length,mem));
     if(rs.length<n){avisa('Preparando la hoja '+rs.length+' de '+n+'…');setTimeout(sigue,0);return}avisa();ok(rs)}catch(e){no(e)}})()})}
 function falla(e){if(e!='otra')avisa('No se ha podido preparar. Vuelve a intentarlo.')}
 $('imprime').onclick=function(){todas().then(Hoja.imprime).catch(falla)};

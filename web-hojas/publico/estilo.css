@@ -133,7 +133,7 @@ form#comprueba{margin-top:24px}#comprueba h2{font-size:22px}.fila{display:flex;f
 .lista dl{margin:0;columns:3 280px;column-gap:40px}
 .lista dl div{break-inside:avoid;padding:5px 0}
 .lista dt{font-weight:700}.lista dd{margin:0;color:var(--gris)}
-.pares dl{columns:5 130px}.pares dl div{display:flex;gap:10px}.pares dt{min-width:4.2em}
+.pares dl{columns:5 130px}.pares dl div{display:flex;gap:10px}.pares dt{min-width:4.2em}@media(max-width:480px){.voc dt{min-width:0}}
 .pronto{margin-top:20px}.pronto a{font-weight:700}
 .mas{margin-top:44px}
 .hojas{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));list-style:none;margin:0;padding:0;background:var(--t);border:3px solid var(--tinta);gap:0;overflow:hidden}
@@ -188,4 +188,4 @@ footer .an{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwee
  .hojas{grid-template-columns:1fr 1fr}
  .claro{padding:32px 0 40px}.nota{font-size:18px}
 }
-@media print{@page{margin:0}html,body{background:#fff}body>*:not(#impreso){display:none!important}#impreso{display:block}#impreso svg{display:block;break-after:page;break-inside:avoid}#impreso svg:last-child{break-after:auto}}
+@media print{html,body{background:#fff}.cab nav,footer,.fallo,.otras,.botones{display:none}.conhoja body>*:not(#impreso){display:none!important}.conhoja #impreso{display:block}#impreso svg{display:block;break-after:page;break-inside:avoid}#impreso svg:last-child{break-after:auto}}

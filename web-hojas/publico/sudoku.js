@@ -64,7 +64,7 @@ $('comprueba').onclick=function(){var f=fallos();mal={};f.forEach(function(i){ma
 $('otro').onclick=function(){if(C.dia){location.href=C.otro;return}if(!P.fin&&P.v.filter(Boolean).length>4&&!seguro){this.textContent='¿Dejar este?';seguro=1;var b=this;setTimeout(function(){if(seguro){seguro=0;b.textContent='Otro sudoku'}},4000);return}abre(C.nivel,C.nivel,otro())};
 $('envia').onclick=function(){var u=location.href.split('#')[0]+(C.dia?'':'#n='+P.n),t=P.fin?'Lo he resuelto en '+hora(P.t)+'. ¿Lo haces más rápido?':'¿Te atreves con este sudoku?';function copia(){return navigator.clipboard.writeText(u).then(function(){dice('Enlace copiado. Quien lo abra jugará al mismo sudoku.')})}function no(){prompt('Copia este enlace:',u)}
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({title:'Sudoku',text:t,url:u}).catch(function(x){if(x.name!='AbortError')copia().catch(no)});else if(navigator.clipboard)copia().catch(no);else no()};
-$('imprime').onclick=function(){var h=hoja();$('impreso').innerHTML=Hoja.aSVG(h);var s=$('tam')||document.head.appendChild(Object.assign(document.createElement('style'),{id:'tam'}));s.textContent='@page{size:'+h.w/10+'mm '+h.h/10+'mm;margin:0}#impreso svg{width:'+h.w/10+'mm;height:'+(h.h/10-.2)+'mm}';print()};
+$('imprime').onclick=function(){Hoja.imprime([hoja()])};Hoja.alImprimir(function(){return[hoja()]});
 if(C.dia){$('semana').onclick=function(e){var b=e.target.closest('button');if(b)dia(+b.value)};dia(0);
   /* si la página se queda abierta de un día para otro */
   var hoy=clave(new Date());document.addEventListener('visibilitychange',function(){if(!document.hidden&&clave(new Date())!=hoy){hoy=clave(new Date());dia(0)}})}
