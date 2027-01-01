@@ -1,16 +1,17 @@
 /* Sudokus para jugar. pinta() y raya() también las usa build.js. La partida se guarda solo en el aparato. */
 (function(raiz){
 'use strict';
-function pinta(g){return g.map(function(v,i){var f=Math.floor(i/9),c=i%9;return'<div role="gridcell" class="'+(v?'da':'')+(c%3==2&&c<8?' ld':'')+(f%3==2&&f<8?' lb':'')+'" tabindex="'+(i?-1:0)+'" aria-label="Fila '+(f+1)+', columna '+(c+1)+(v?': '+v:'')+'">'+(v||'')+'</div>'}).join('')}
+function pinta(g){var h=g.map(function(v,i){var f=Math.floor(i/9),c=i%9;return'<div role="gridcell" class="'+(v?'da':'')+(c%3==2&&c<8?' ld':'')+(f%3==2&&f<8?' lb':'')+'" tabindex="'+(i?-1:0)+'" aria-label="Fila '+(f+1)+', columna '+(c+1)+(v?': '+v:'')+'">'+(v||'')+'</div>'}),o='';for(var f=0;f<81;f+=9)o+='<div role="row">'+h.slice(f,f+9).join('')+'</div>';return o}
 /* el sudoku del día: el lunes fácil y el domingo extremo */
 var SEM=['extremo','facil','facil','medio','medio','dificil','experto'];
 function deldia(d,ext){var n=d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate(),k=Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),v=SEM[d.getDay()];return{f:n,nivel:v,n:v=='extremo'?ext[Math.floor(k/7)%ext.length]:n}}
 var API={pinta:pinta,deldia:deldia,SEM:SEM};
 if(typeof module!='undefined'&&module.exports){module.exports=API;return}
-var C=raiz.SUDOKU,$=function(i){return document.getElementById(i)},B=$('tab'),K=[].slice.call(B.children),T=Juegos.tb(9),NOM={facil:'fácil',medio:'medio',dificil:'difícil',experto:'experto',extremo:'extremo'},DIAS='domingo lunes martes miércoles jueves viernes sábado'.split(' ');
+var C=raiz.SUDOKU,$=function(i){return document.getElementById(i)},B=$('tab'),K=casillas(),T=Juegos.tb(9),NOM={facil:'fácil',medio:'medio',dificil:'difícil',experto:'experto',extremo:'extremo'},DIAS='domingo lunes martes miércoles jueves viernes sábado'.split(' ');
 var M=lee(),P=null,sel=-1,notas=false,pasos=[],reloj,seguro=0,mal={};
 function lee(){var m;try{m=JSON.parse(localStorage.getItem('sudokus'))}catch(x){}m=m&&typeof m=='object'?m:{};m.p=m.p||{};m.mejor=m.mejor||{};m.dias=m.dias||{};return m}
 function guarda(){try{localStorage.setItem('sudokus',JSON.stringify(M))}catch(x){}}
+function casillas(){return[].slice.call(B.querySelectorAll('[role=gridcell]'))}
 function dice(t){$('dice').textContent=t}
 function hora(s){return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
 function clave(d){return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()}
@@ -21,7 +22,7 @@ function hoja(){return Juegos.una('sudoku',{papel:papel(),lado:9,nivel:P.nivel,p
 var pes=document.querySelector('.nivs [aria-current]');pes.parentNode.scrollLeft=pes.offsetLeft-pes.parentNode.offsetLeft-60;
 /* k: dónde se guarda (el nivel o el día) */
 function abre(k,nivel,n){var q=M.p[k];P=q&&q.n==n&&q.nivel==nivel&&q.v&&q.v.length==81&&q.no&&q.no.length==81?q:{n:n,nivel:nivel,v:Array(81).fill(0),no:Array(81).fill(0),t:0,pi:0};var S=hoja().dato[0];P.k=k;M.p[k]=P;Object.defineProperty(P,'S',{value:S,enumerable:false,configurable:true,writable:true});
-  pasos=[];mal={};sel=-1;notas=false;B.innerHTML=pinta(S.g);K=[].slice.call(B.children);
+  pasos=[];mal={};sel=-1;notas=false;B.innerHTML=pinta(S.g);K=casillas();
   /* se queda con la partida de cada nivel y las de los últimos días */
   Object.keys(M.p).filter(function(x){return+x}).sort().slice(0,-10).forEach(function(x){delete M.p[x]});
   todo();guarda();clearInterval(reloj);reloj=setInterval(function(){if(!P.fin&&!document.hidden&&P.ya){P.t++;$('crono').textContent=hora(P.t);if(P.t%5==0)guarda()}},1000);

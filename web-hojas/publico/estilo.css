@@ -75,16 +75,16 @@ textarea{min-height:190px;resize:vertical}
 .sudo h1,.nivs,.dias{grid-column:1/-1}
 .nivs{display:flex;overflow-x:auto;scrollbar-width:none;border:3px solid var(--tinta);background:#fff}
 .nivs a{flex:1 0 auto;text-align:center;padding:10px 16px;text-decoration:none;white-space:nowrap}.nivs a:hover{text-decoration:underline}.nivs a+a{border-left:2px solid var(--tinta)}.nivs a[aria-current]{background:var(--tinta);color:#fff;font-weight:700}
-.dias{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;min-height:56px}#semana{display:flex;gap:6px}
-#semana button{width:42px;min-height:54px;padding:4px 0;border:2px solid var(--tinta);background:#fff;color:var(--tinta);line-height:1.2}#semana span{display:block;font-size:14px}
+.dias{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;min-height:56px}#semana{display:flex;gap:6px;flex:0 1 330px;min-width:0}
+#semana button{flex:1 1 42px;min-width:0;max-width:42px;min-height:54px;padding:4px 0;border:2px solid var(--tinta);background:#fff;color:var(--tinta);line-height:1.2}#semana span{display:block;font-size:14px}
 #semana .he{background:#a5e08f;color:var(--tinta)}#semana [aria-pressed=true]{outline:3px solid var(--violeta);outline-offset:1px;font-weight:700}
 .tablero{background:#fff;color:var(--tinta);padding:10px 14px 14px;border:3px solid var(--tinta)}
-#tab{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:3px solid var(--tinta);user-select:none;-webkit-user-select:none;touch-action:manipulation;container-type:inline-size}
-#tab>div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:7cqw;line-height:1;border-right:1px solid #9a919f;border-bottom:1px solid #9a919f;color:#1746a2;cursor:pointer;min-width:0;overflow:hidden}
-#tab>div:nth-child(9n){border-right:0}#tab>div:nth-child(n+73){border-bottom:0}#tab>.ld{border-right:3px solid var(--tinta)}#tab>.lb{border-bottom:3px solid var(--tinta)}
-#tab>.da{color:var(--tinta);font-weight:700}#tab>.ve{background:#f3eff6}#tab>.ig{background:var(--claro)}#tab>.sel{background:var(--rosa)}#tab>.mal{color:#b3200f;text-decoration:underline wavy 2px}#tab.fin>div{background:#e3f5dc;cursor:default}
-#tab>div:focus-visible{outline:3px solid var(--violeta);outline-offset:-3px}
-#tab i{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-style:normal;font-size:2.9cqw;color:var(--gris)}#tab s{text-decoration:none;display:flex;align-items:center;justify-content:center}
+#tab{display:grid;grid-template:repeat(9,minmax(0,1fr))/repeat(9,minmax(0,1fr));aspect-ratio:1;border:3px solid var(--tinta);user-select:none;-webkit-user-select:none;touch-action:manipulation;container-type:inline-size}
+#tab>div{display:contents}#tab [role=gridcell]{min-height:0;display:flex;align-items:center;justify-content:center;font-size:7cqw;line-height:1;border-right:1px solid #9a919f;border-bottom:1px solid #9a919f;color:#1746a2;cursor:pointer;min-width:0;overflow:hidden}
+#tab [role=gridcell]:last-child{border-right:0}#tab>:last-child>div{border-bottom:0}#tab .ld{border-right:3px solid var(--tinta)}#tab .lb{border-bottom:3px solid var(--tinta)}
+#tab .da{color:var(--tinta);font-weight:700}#tab .ve{background:#f3eff6}#tab .ig{background:var(--claro)}#tab .sel{background:var(--rosa)}#tab .mal{color:#b3200f;text-decoration:underline wavy 2px}#tab.fin [role=gridcell]{background:#e3f5dc;cursor:default}
+#tab [role=gridcell]:focus-visible{outline:3px solid var(--violeta);outline-offset:-3px}
+#tab i{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;font-style:normal;font-size:2.9cqw;color:var(--gris)}#tab .sel i{color:var(--tinta)}#tab .sel:not(.da){color:#10357f}#tab .sel.mal{color:#860f04}#tab s{text-decoration:none;display:flex;align-items:center;justify-content:center}
 #pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px}
 #pad button,.utiles button{border:2px solid var(--tinta);background:#fff;color:var(--tinta)}#pad button{min-height:58px;font-size:28px;font-weight:700;padding:0}
 .utiles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.utiles button{min-height:46px;padding:8px 14px}.utiles [aria-pressed=true]{background:var(--rosa);font-weight:700}
