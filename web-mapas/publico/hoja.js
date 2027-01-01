@@ -15,6 +15,7 @@ function parte(s){var p=s.split(' ');if(p.length<2)return null;var m=null;for(va
 /* las capitales con su punto; la comunidad que tiene dos sedes lleva las dos */
 function ciudades(m){var l=[];m.regiones.forEach(function(r){var c=r.cap||[],t=c.length>1?(r.capital||'').split(' y '):[r.capital];c.forEach(function(p,i){if(t[i])l.push({nombre:t[i],x:p[0],y:p[1],w:0,h:0,a:r.a,rio:1,ciu:1})})});return l}
 
+var ROM=['I','II','III','IV','V','VI'];
 function rotulos(m,o,L){
   var puestos=[],fuera=[];
   function choca(b){if(b[0]<4||b[1]<4||b[2]>m.w-4||b[3]>m.h-4)return true;for(var i=0;i<puestos.length;i++){var q=puestos[i];if(b[0]<q[2]&&b[2]>q[0]&&b[1]<q[3]&&b[3]>q[1])return true}return false}
@@ -23,11 +24,12 @@ function rotulos(m,o,L){
   // los puntos de capital reservan su sitio
   if(o.capitales||o.ver=='capitales')m.regiones.forEach(function(r){(r.cap||[]).forEach(function(c){L.push({t:'c',x:c[0],y:c[1],r:7,re:'#c0271d'});puestos.push([c[0]-10,c[1]-10,c[0]+10,c[1]+10])})});
   if(o.ver!='mudo'&&m.agua&&!m.sinagua)m.agua.forEach(function(a){var ls=o.ver!='numeros'?(ancho(a.nombre,34)>330?parte(a.nombre)||[a.nombre]:[a.nombre]):[a.l];var w=Math.max.apply(0,ls.map(function(s){return ancho(s,34)}));puestos.push(caja(a.x,a.y,w,ls.length*37));escribe(ls,a.x,a.y,34,{c:'#2f6f97',f:'i'})});
+  if(o.lineas&&m.lineas&&o.ver!='mudo')m.lineas.forEach(function(a,i){var s=o.ver=='numeros'?ROM[i]:a.nombre;var z=30,X=a.x+(a.al||0)*ancho(s,z)/2;puestos.push(caja(X,a.y,ancho(s,z),z));escribe([s],X,a.y,z,{c:'#a3241b',f:o.ver=='numeros'?'b':'n'})});
   if(o.ver=='mudo')return fuera;
   var R=o.ver=='capitales'?ciudades(m):m.sitios?m.sitios.map(function(r){var g=r.tipo=='sierra'||r.tipo=='llano';return{n:r.n,nombre:r.nombre,x:r.x,y:r.y,w:g?330:0,h:120,a:r.tipo=='sierra'?3:g?2:1,rio:g?0:1,tipo:r.tipo,rumbo:r.rumbo,pon:r.pon,tmax:m.linea?31:35}}):m.rios?m.rios.map(function(r){return{n:r.n,nombre:r.nombre,x:r.x,y:r.y,w:0,h:0,a:r.largo,rio:1}}):m.regiones.slice();
   if(m.rios&&o.ver=='nombres')m.regiones.forEach(function(r){});
   /* un clima sale en varios sitios: el número, en cada trozo */
-  if(o.ver=='numeros')R.slice().forEach(function(r){(r.mas||[]).forEach(function(q){R.push(Object.assign({},r,{x:q[0],y:q[1],w:q[2],h:q[3],a:1}))})});
+  if(o.ver=='numeros'||m.clave&&o.ver=='nombres')R.slice().forEach(function(r){(r.mas||[]).forEach(function(q){if(o.ver=='nombres'&&(r.id!='MON'||q[2]<130))return;R.push(Object.assign({},r,{x:q[0],y:q[1],w:q[2],h:q[3],a:1,tmax:31}))})});
   R.sort(function(a,b){return(b.pon?1:0)-(a.pon?1:0)||b.a-a.a});
   R.forEach(function(r){
     if(r.x==null)return;
@@ -68,6 +70,8 @@ function hoja(m,o){
   o=Object.assign({},o);m=filtra(m,o);
   /* el contorno de España: sin vecinos, o la península entera con Portugal */
   if(o.iberica&&m.iberica){o.titulo='Península ibérica';o.silueta=0;m=Object.assign({},m,{contexto:'',marcos:[],regiones:m.iberica.map(function(d,i){return{id:'P'+i,d:d,x:null}})})}
+  /* con el ecuador y los trópicos, los océanos se apartan de las líneas */
+  if(o.lineas&&m.corre)m=Object.assign({},m,{agua:m.agua.map(function(a){var c=m.corre[a.nombre]||[0,0];return Object.assign({},a,{x:a.x+c[0],y:a.y+c[1]})})});
   if(o.silueta)o.sincontexto=1;if(o.silueta||o.iberica)o.mar=0;if(o.islas&&m.islas){o.contorno=1;o.ver='mudo'}o.ver=o.ver||'mudo';var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],ox=100,oy=ap?250:260,g=(o.grosor||1)*(m.linea||1);
   function mueve(l){l.forEach(function(e){e.dx=ox;e.dy=oy;e.k=m.id});return l}
   var A=[];
@@ -90,6 +94,7 @@ function hoja(m,o){
   if(m.borde)A.push({t:'p',d:m.borde,c:'#222',w:4.5});
   if(o.municipios&&m.municipios){A.push({t:'p',d:m.municipios,c:'#8a8a86',w:1.5*g});m.regiones.forEach(function(r){A.push({t:'p',d:r.d,c:'#222',w:4*g})})}
   if(m.comus&&(o.comunidades||o.color=='comunidades'))A.push({t:'p',d:m.comus,c:'#111',w:9*g});
+  if(o.lineas&&m.lineas)m.lineas.forEach(function(r){A.push({t:'p',d:r.d,c:'#c0271d',w:/^(Ec|Me)/.test(r.nombre)?3.4:2.6,corta:1})});
   if(m.cauces&&!o.sincauces)A.push({t:'p',d:m.cauces,c:'#2b7db0',w:4.4*g,corta:1});
   if(m.rios)m.rios.forEach(function(r){A.push({t:'p',d:r.d,c:'#2b7db0',w:Math.max(3.4,5*g),corta:1})});
   if(o.vecinos&&m.vecinos)m.vecinos.concat(m.agua.map(function(a){return[a.nombre,m.vx&&m.vx[a.l]||a.x,a.y,34,1]})).forEach(function(v){if(o.iberica&&!v[4]&&v[0]!='Portugal'||o.silueta&&!v[4])return;var ls=v[4]&&ancho(v[0],34)>280?parte(v[0]):[v[0]];ls.forEach(function(s,i){A.push({t:'x',x:v[1],y:v[2]+(i-(ls.length-1)/2)*37+12,s:s,z:v[3],al:'c',c:v[4]?'#2f6f97':'#555',f:v[4]?'i':'n',halo:1})})});
@@ -103,6 +108,7 @@ function hoja(m,o){
   if(m.vert&&o.color=='comunidades'&&!o.pinta)m.vert.forEach(function(v,i){var x=w-1010,y=h-330+i*62;L.push({t:'r',x:x,y:y,w:58,h:40,re:COL[v[1]],c:'#555',w2:1.5});if(o.ver=='mudo'||o.ver=='numeros')L.push({t:'l',x1:x+80,y1:y+38,x2:x+520,y2:y+38,w:2,c:'#777'});else L.push({t:'x',x:x+80,y:y+32,s:'Vertiente '+v[0].toLowerCase(),z:36,al:'i',c:'#111',f:'n'})});
   /* climas: la leyenda, con renglones si el mapa va mudo */
   if(m.clave&&o.color=='colores'&&!o.pinta)m.clave.forEach(function(v,i){var x=w-820,y=h-520+i*62;L.push({t:'r',x:x,y:y,w:58,h:40,re:COL[v[1]],c:'#555',w2:1.5});if(o.ver!='nombres')L.push({t:'l',x1:x+80,y1:y+38,x2:x+560,y2:y+38,w:2,c:'#777'});else L.push({t:'x',x:x+80,y:y+32,s:v[0],z:36,al:'i',c:'#111',f:'n'})});
+  if(m.clave&&o.ver=='nombres'&&o.color!='colores')L.push({t:'x',x:w-820,y:h-180,s:'Las manchas pequeñas son clima de montaña.',z:32,al:'i',c:'#111',f:'n'});
   if(o.islas&&m.islas)m.islas.forEach(function(i){L.push({t:'x',x:ox+i[1],y:oy+i[2],s:i[0],z:i[3],al:'c',c:'#111',f:'n',halo:1})});
   L.push({t:'x',x:100,y:h-62,s:o.credito||'',z:20,al:'i',c:'#777',f:'n'},{t:'x',x:w-100,y:h-62,s:o.marca||'',z:24,al:'d',c:'#444',f:'b'});
   return{w:w,h:h,l:L,fuera:fuera}}
@@ -112,7 +118,7 @@ function lista(m,o,sol){
   m=filtra(m,o);
   var ap=m.w>m.h,w=ap?2970:2100,h=ap?2100:2970,L=[],F=(m.sitios||m.rios||m.regiones).filter(function(r){return r.n});
   var it=F.map(function(r){return{n:String(r.n),a:o.idioma&&o.idioma!='es'&&r.otros?r.otros[o.idioma]||r.nombre:r.nombre,b:m.sitios?tipo(r):m.rios?r.va:m.vert?'vertiente '+r.ca.toLowerCase():r.capital}});
-  if(m.agua)m.agua.forEach(function(a){it.push({n:a.l,a:a.nombre,b:''})});
+  if(m.agua)m.agua.forEach(function(a){it.push({n:a.l,a:a.nombre,b:''})});if(o.lineas&&m.lineas)m.lineas.forEach(function(a,i){it.push({n:ROM[i],a:a.nombre,b:''})});
   L.push({t:'x',x:100,y:165,s:(o.titulo||'')+(sol?': soluciones':''),z:50,al:'i',c:'#111',f:'b'});
   var y0=290,dis=h-y0-130,cols=ap?3:2;while(Math.ceil(it.length/cols)*(sol?42:62)>dis&&cols<6)cols++;
   var fil=Math.ceil(it.length/cols),paso=Math.min(sol?64:88,dis/fil),cw=(w-200)/cols,z=Math.min(32,paso*.62);
