@@ -26,6 +26,8 @@ function rotulos(m,o,L){
   if(o.ver=='mudo')return fuera;
   var R=o.ver=='capitales'?ciudades(m):m.sitios?m.sitios.map(function(r){var g=r.tipo=='sierra'||r.tipo=='llano';return{n:r.n,nombre:r.nombre,x:r.x,y:r.y,w:g?330:0,h:120,a:r.tipo=='sierra'?3:g?2:1,rio:g?0:1,tipo:r.tipo,rumbo:r.rumbo,pon:r.pon,tmax:m.linea?31:35}}):m.rios?m.rios.map(function(r){return{n:r.n,nombre:r.nombre,x:r.x,y:r.y,w:0,h:0,a:r.largo,rio:1}}):m.regiones.slice();
   if(m.rios&&o.ver=='nombres')m.regiones.forEach(function(r){});
+  /* un clima sale en varios sitios: el número, en cada trozo */
+  if(o.ver=='numeros')R.slice().forEach(function(r){(r.mas||[]).forEach(function(q){R.push(Object.assign({},r,{x:q[0],y:q[1],w:q[2],h:q[3],a:1}))})});
   R.sort(function(a,b){return(b.pon?1:0)-(a.pon?1:0)||b.a-a.a});
   R.forEach(function(r){
     if(r.x==null)return;
@@ -36,7 +38,7 @@ function rotulos(m,o,L){
     var tam=o.ver=='numeros'?[34,30,26]:[46,40,35,31,27,24,21,19].concat(m.sinlinea?[17,15,13]:[]).filter(function(t){return!r.tmax||t<=r.tmax}),ok=false,i,ls,w,h,b;
     /* r.pon: sitio del rótulo fijado a mano [dx, dy, renglones, cuerpo]; el número va sobre el propio lago */
     if(r.pon){var lago=r.tipo=='lago',num=o.ver=='numeros';if(!num||lago){var P=num?[0,0,1,24]:r.pon,te=P[3]||24,lt=P[2]==2?parte(nom):[nom];w=Math.max.apply(0,lt.map(function(s){return ancho(s,te)}));h=lt.length*te*1.08;puestos.push(caja(r.x+P[0],r.y+P[1],w,h));
-      if(lago&&!num){var ar=Math.abs(P[1])>h?1:0;L.push({t:'c',x:r.x,y:r.y,r:3,re:'#555'},{t:'l',x1:r.x,y1:r.y,x2:r.x+P[0]-(ar?0:(P[0]>0?1:-1)*(w/2+4)),y2:r.y+P[1]-(ar?(P[1]>0?1:-1)*(h/2+1):0),w:1.6,c:'#555'})}
+      if((lago||P[4])&&!num){var ar=Math.abs(P[1])>h?1:0;L.push({t:'c',x:r.x,y:r.y,r:3,re:'#555'},{t:'l',x1:r.x,y1:r.y,x2:r.x+P[0]-(ar?0:(P[0]>0?1:-1)*(w/2+4)),y2:r.y+P[1]-(ar?(P[1]>0?1:-1)*(h/2+1):0),w:1.6,c:'#555'})}
       escribe(lt,r.x+P[0],r.y+P[1],te,est);return}}
     for(i=0;i<tam.length&&!ok&&!r.rio;i++){
       var ops=[[nom]];if(o.ver=='nombres'&&parte(nom))ops.push(parte(nom));
@@ -99,6 +101,8 @@ function hoja(m,o){
   if(T){var ley=['0','200','500','1.000','2.000 m'];if(m.relieve.length>4)ley[4]='2.000',ley.push('4.000 m');if(m.hielo)ley.push('hielo');var le=m.hielo?140:150,lx=w/2-(m.hielo?ap?490:372:ley.length>5?ap?405:375:330);ley.forEach(function(t,i){if(t=='hielo')lx+=28;L.push({t:'r',x:lx+i*le,y:h-88,w:44,h:30,re:t=='hielo'?'#fff':T[i],c:'#777',w2:1.5},{t:'x',x:lx+i*le+52,y:h-64,s:t,z:24,al:'i',c:'#333',f:'n'})})}
   /* vertientes: la leyenda, con renglones si el mapa va mudo */
   if(m.vert&&o.color=='comunidades'&&!o.pinta)m.vert.forEach(function(v,i){var x=w-1010,y=h-330+i*62;L.push({t:'r',x:x,y:y,w:58,h:40,re:COL[v[1]],c:'#555',w2:1.5});if(o.ver=='mudo'||o.ver=='numeros')L.push({t:'l',x1:x+80,y1:y+38,x2:x+520,y2:y+38,w:2,c:'#777'});else L.push({t:'x',x:x+80,y:y+32,s:'Vertiente '+v[0].toLowerCase(),z:36,al:'i',c:'#111',f:'n'})});
+  /* climas: la leyenda, con renglones si el mapa va mudo */
+  if(m.clave&&o.color=='colores'&&!o.pinta)m.clave.forEach(function(v,i){var x=w-820,y=h-520+i*62;L.push({t:'r',x:x,y:y,w:58,h:40,re:COL[v[1]],c:'#555',w2:1.5});if(o.ver!='nombres')L.push({t:'l',x1:x+80,y1:y+38,x2:x+560,y2:y+38,w:2,c:'#777'});else L.push({t:'x',x:x+80,y:y+32,s:v[0],z:36,al:'i',c:'#111',f:'n'})});
   if(o.islas&&m.islas)m.islas.forEach(function(i){L.push({t:'x',x:ox+i[1],y:oy+i[2],s:i[0],z:i[3],al:'c',c:'#111',f:'n',halo:1})});
   L.push({t:'x',x:100,y:h-62,s:o.credito||'',z:20,al:'i',c:'#777',f:'n'},{t:'x',x:w-100,y:h-62,s:o.marca||'',z:24,al:'d',c:'#444',f:'b'});
   return{w:w,h:h,l:L,fuera:fuera}}
