@@ -284,3 +284,12 @@ h1{font-size:38px}h2{font-size:27px}
 @media(max-width:800px){.folleto.nueve{grid-template-columns:repeat(3,minmax(0,1fr))}.nueve .pr{font-size:27px}}
 @media(max-width:560px){.pl summary h2,.pl summary h2:not(:first-child){font-size:21px}.pregunta input{height:60px;font-size:18px;padding:0 14px}#que-r{top:58px}.versus{gap:0 10px}.versus select{font-size:16px;padding:0 6px;height:52px}.fallo{padding:16px}.gana1{font-size:17px}}
 .cab+section.w.pl,.elegida+section.w.pl{margin-top:34px;border-top:2px solid var(--tinta)}
+
+/* qué gasta más en mi casa */
+#micasa{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px;align-items:start}#micasa h2{margin-top:0}
+.mc-ap{display:flex;flex-wrap:wrap;gap:8px}.mc-ap label{position:relative;cursor:pointer}.mc-ap input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mc-ap span{display:flex;align-items:center;min-height:44px;padding:0 13px;border:1px solid #767676;background:#fff;font-size:16px}.mc-ap input:checked+span{background:#ffde00;border-color:#1c1c1c;box-shadow:inset 0 0 0 1px #1c1c1c;font-weight:700}.mc-ap input:focus-visible+span{outline:3px solid #1c1c1c;outline-offset:2px}
+.mc-aj{display:flex;gap:16px;margin-top:18px}.mc-aj label{flex:1;font-weight:700;font-size:15px;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}.mc-aj select,.mc-aj input{min-height:46px;width:100%;font:700 18px Asap,Arial,sans-serif;padding:0 10px;border:1px solid #767676;background:#fff;color:inherit}
+#mc-l{list-style:none;margin:0;padding:0}#mc-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--raya)}#mc-l a{font-weight:700;padding:3px 0}#mc-l b{font:800 27px/1 var(--t);text-align:right}#mc-l i{grid-column:1/-1;height:14px;min-width:3px;background:#3a3a3a}#mc-l li:nth-child(-n+3) i{background:var(--rojo)}#mc-l li:nth-child(-n+3) b{color:var(--rojo)}
+#mc-l .uso{grid-column:1/-1;font-size:15px;display:flex;gap:8px;align-items:center;min-height:24px}#mc-l .uso input{width:78px;min-height:44px;font:700 17px Asap,Arial,sans-serif;padding:0 8px;border:1px solid #767676}
+.mc-t{margin:16px 0 0;font-size:18px}@media(max-width:800px){#micasa{grid-template-columns:minmax(0,1fr)}}

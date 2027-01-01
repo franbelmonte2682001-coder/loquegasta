@@ -215,6 +215,47 @@
     Object.keys(cv).forEach(k => $('#c-' + k).addEventListener('input', e => { const kw = parseFloat(e.target.value) / cv[k]; if (isFinite(kw)) Object.keys(cv).forEach(j => { if (j !== k) $('#c-' + j).value = +(kw * cv[j]).toFixed(j === 'kw' ? 2 : 0) }) }));
   }
 
+  // Qué gasta más en mi casa: se marca lo que hay y las barras se ordenan solas.
+  const mc = $('#micasa');
+  if (mc) {
+    const D = JSON.parse($('#mc-d').textContent), ol = $('#mc-l'), ep = $('#mc-e'), pr = $('#mc-p'), cj = $$('.mc-ap input'), g = lee('casa', null);
+    const mes = new Date().getMonth(), fila = {}, uso = Object.fromEntries(D.map(a => [a.s, a.x]));
+    const raiz = $('a', ol).getAttribute('href').replace(/aparatos\/.*/, 'aparatos/'), idx = /index\.html$/.test($('a', ol).getAttribute('href')) ? 'index.html' : '';
+    let mia = !!(g && Array.isArray(g.s));
+    if (mia) { cj.forEach(c => c.checked = g.s.includes(c.value)); Object.keys(uso).forEach(k => { if (g.u && isFinite(g.u[k]) && g.u[k] !== null) uso[k] = +g.u[k] }) }
+    ep.value = mes > 3 && mes < 9 ? 'v' : 'i'; pr.value = precio;
+    const baja = t => t[0].toLowerCase() + t.slice(1);
+    const hazFila = a => {
+      const li = document.createElement('li'), n = document.createElement('a'), b = document.createElement('b'), u = document.createElement('span'), i = document.createElement('i');
+      n.href = raiz + a.s + '/' + idx; n.textContent = a.n; u.className = 'uso';
+      if (a.u) {
+        const c = document.createElement('input'); Object.assign(c, { type: 'number', inputMode: 'decimal', min: 0, max: a.t, step: 'any', value: uso[a.s] }); c.setAttribute('aria-label', a.n + ': ' + a.u);
+        c.addEventListener('input', () => { uso[a.s] = lim(c.value, 0, a.t, 0); mia = true; pinta(false) });
+        c.addEventListener('change', () => { c.value = uso[a.s]; setTimeout(() => { const x = document.activeElement; pinta(true); if (ol.contains(x)) x.focus() }) });
+        u.append(c, ' ' + a.u);
+      } else u.textContent = 'día y noche';
+      li.append(n, b, u, i); return { li, b, i };
+    };
+    // mueve: al escribir no se cambia el orden, para que la casilla no salte bajo el dedo; se ordena al terminar.
+    function pinta(mueve) {
+      const si = new Set(cj.filter(c => c.checked).map(c => c.value));
+      const l = D.filter(a => si.has(a.s) && (!a.e || a.e === ep.value)).map(a => ({ a, q: a.f + a.k * (uso[a.s] || 0) })).sort((x, y) => y.q - x.q);
+      const t = l.reduce((x, y) => x + y.q, 0), m = l.length ? l[0].q : 0;
+      l.forEach(({ a, q }) => { const f = fila[a.s] ||= hazFila(a); f.b.textContent = L.eur(q * precio).replace('menos de una décima de céntimo', '0 cts.').replace(/ céntimos?$/, ' cts.'); f.i.style.width = (m ? q / m * 100 : 0).toFixed(1) + '%' });
+      if (mueve) ol.replaceChildren(...l.map(x => fila[x.a.s].li));
+      $('#mc-t').textContent = L.eur(t * precio); $('#mc-k').textContent = L.num(Math.round(t));
+      const pct = n => Math.round(l.slice(0, n).reduce((x, y) => x + y.q, 0) / t * 100), casa = mia ? 'En tu casa' : 'En esta casa de ejemplo';
+      $('#mc-f').textContent = !t ? 'Marca los aparatos que tienes y los ordenamos del que más gasta al que menos.' : l.length > 3 ? `${casa}, tres aparatos se llevan el ${pct(3)} % de la luz: ${baja(l[0].a.n)}, ${baja(l[1].a.n)} y ${baja(l[2].a.n)}.` : `Lo que más gasta: ${baja(l[0].a.n)}, el ${pct(1)} % de lo que has marcado.`;
+      if (mia) guarda('casa', { s: [...si], u: Object.fromEntries(D.filter(a => a.u && uso[a.s] !== a.x).map(a => [a.s, uso[a.s]])) });
+    }
+    cj.forEach(c => c.addEventListener('change', () => { const a = D.find(y => y.s === c.value); mia = true; if (c.checked && a.e) ep.value = a.e; pinta(true) }));
+    ep.addEventListener('change', () => pinta(true));
+    pr.addEventListener('input', () => { precio = lim(pr.value, .01, 2, .2); guarda('precio', precio); pinta(false) });
+    pr.addEventListener('change', () => { pr.value = precio });
+    $('#mc-0').addEventListener('click', () => { mia = true; cj.forEach(c => c.checked = false); D.forEach(a => { uso[a.s] = a.x; delete fila[a.s] }); pinta(true); cj[0].focus() });
+    pinta(true);
+  }
+
   const po = $('#pot');
   if (po) {
     const p = () => {
