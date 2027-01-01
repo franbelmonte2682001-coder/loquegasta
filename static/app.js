@@ -77,6 +77,20 @@
       const a = document.createElement('a'); a.href = '../' + o.value; a.textContent = 'Ver su página';
       $('#elige-ver').replaceChildren('Son valores de ejemplo: cámbialos por los tuyos. ', a, '.');
     });
+    // Desde la ficha de un aparato se llega con sus vatios ya puestos: /calculadora/#de-calefactor
+    const deFicha = () => { const o = el && location.hash.startsWith('#de-') && [...el.options].find(o => o.value === `aparatos/${location.hash.slice(4)}/`); if (o) { el.value = o.value; el.dispatchEvent(new Event('change')) } };
+    addEventListener('hashchange', deFicha); deFicha();
+    const cg = $('#cgas');
+    if (cg) {
+      const g = k => { const i = $('#g-' + k); return lim(i.value, +i.min, +i.max, +i.defaultValue) }, kwh = () => (g('b') - g('a')) * g('f') / g('m') * 60;
+      const p = () => {
+        const x = kwh(), mal = !(x > 0) || x > 60;
+        $('#g-res').textContent = !(x > 0) ? 'La segunda lectura tiene que ser mayor.' : mal ? 'Sale demasiado: repasa las lecturas.' : `Gasta ${L.eur(x * +nums.pg.value)} por hora.`;
+        $('#g-kwh').textContent = mal ? '' : L.num(x) + ' kWh de gas cada hora'; $('#g-usa').disabled = mal;
+      };
+      cg.addEventListener('input', p); nums.pg.addEventListener('input', p); p();
+      $('#g-usa').addEventListener('click', () => { pon('kw', +(kwh() * nums.ren.value / 100).toFixed(1)); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) });
+    }
     const cv = $('#conv');
     if (cv) {
       const [V, I, W] = ['v', 'a', 'w'].map(k => $('#c-' + k)), n = x => Math.max(0, parseFloat(x.value) || 0), r = x => +x.toFixed(2);
