@@ -22,6 +22,14 @@ function baraja(a,az){a=a.slice();az=az||Math.random;for(let i=a.length-1;i>0;i-
 // Repaso con las letras que más se fallan
 function repaso(letras,palabras,n){const p=palabras.map(w=>[w,[...w].filter(c=>letras.includes(c)).length/Math.sqrt(w.length)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,60).map(x=>x[0]);
   let r=[];while(r.length<(n||24)&&p.length)r=r.concat(baraja(p));return r.slice(0,n||24).join(' ')}
-const api={Practica,peores,repaso,baraja,sinTilde,facil};
+// Texto pegado por el usuario: quita lo que no se puede teclear (comillas curvas, guiones largos, saltos raros, emojis). Máximo, 6.000 letras.
+const TOPE=6000;
+function limpia(t){t=String(t).normalize('NFC').replace(/\r\n?|[\u2028\u2029\v\f]/g,'\n').replace(/[\u00ad\u200b-\u200f\u202a-\u202e\u2060\ufeff]/g,'').replace(/[\t\u00a0\u1680\u2000-\u200a\u202f\u205f\u3000]/g,' ')
+  .replace(/[“”„‟«»″]/g,'"').replace(/[‘’‚‛‹›′]/g,"'").replace(/[‐‑‒–—―−]/g,'-').replace(/…/g,'...').replace(/^[ ]*[•▪◦‣●■]+ */gm,'').replace(/ﬁ/g,'fi').replace(/ﬂ/g,'fl')
+  .replace(/(\p{L})-\n(\p{Ll})/gu,'$1$2');
+  t=[...t].map(c=>/[\n -~áéíóúüñçàèìòùâêîôûäëïöÁÉÍÓÚÜÑÇÀÈÌÒÙÂÊÎÔÛÄËÏÖ¿¡ºª€·¬°]/.test(c)?c:c.normalize('NFD').replace(/[^ -~]/g,'')).join('').replace(/\s+/g,' ').trim();
+  if(t.length>TOPE){t=t.slice(0,TOPE+1);t=t.slice(0,Math.max(t.lastIndexOf(' '),TOPE/2))}
+  return t}
+const api={limpia,TOPE,Practica,peores,repaso,baraja,sinTilde,facil};
 if(typeof module!='undefined')module.exports=api;else g.Motor=api;
 })(this);

@@ -103,3 +103,5 @@ footer{background:var(--azul2);margin-top:0}footer .an{max-width:1500px}
 #sin{margin-bottom:26px}
 
 .reco{width:100%;border-collapse:collapse}.reco th,.reco td{text-align:left;vertical-align:top;padding:7px 12px 7px 0;border-bottom:1px solid #5fe3ee55}.reco th{font-weight:500;white-space:nowrap;color:#ffee32}.reco+.nota,.pals{margin-top:12px}
+
+.propio{border:6px double var(--cian);padding:18px clamp(14px,1.6vw,24px) 20px;margin-top:34px}.propio label{display:block;margin-bottom:8px}.propio textarea{display:block;width:100%;min-height:6em;padding:12px;font:500 1.05rem/1.5 var(--mono);color:#fff;background:#06064f;border:2px solid var(--cian);border-radius:0;resize:vertical}.propio .botones{align-items:center;margin-bottom:12px}.maquina h2{margin-bottom:6px}#corte:empty{display:none}

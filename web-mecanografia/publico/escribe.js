@@ -14,6 +14,7 @@ const arregla=t=>(ops.facil?M.facil(t):t).replace(/\s*\n+\s*/g,' ').trim();
 let bolsa=[];function frase(){if(!bolsa.length)bolsa=M.baraja(W.FRASES);return arregla(bolsa.pop())+' '}
 function texto(){
   if(C.modo=='leccion')return C.series[serie];
+  if(C.modo=='propio')return C.texto||'';
   if(C.modo=='texto')return arregla(C.texto);
   if(C.modo=='repaso'){const l=repite();return l.length?M.repaso(l,W.PALABRAS,24):''}
   let t='';while(t.length<500)t+=frase();return t}
@@ -71,5 +72,9 @@ if($('.series',caja))$('.series',caja).addEventListener('click',e=>{const l=e.ta
 const le=$('#letras');if(le){const h=decodeURIComponent(location.hash.slice(1)),g=M.peores(lee('letras',{}),5).join('');le.value=(h||g||'ñqpbv').slice(0,12);$('#deDonde').textContent=h?'Las que has fallado ahora.':g?'Las que más fallas hasta hoy.':'Aún no tenemos datos tuyos. Prueba con estas o cámbialas.';le.addEventListener('input',()=>empieza())}
 function dibujaMarcas(){const c=$('#marcas');if(!c)return;const m=lee('marcas',[]).filter(x=>x.m!='leccion'&&x.m!='repaso').slice(-20);if(m.length<2){c.hidden=true;return}
   const max=Math.max(...m.map(x=>x.p),50),n=m.length;c.hidden=false;c.querySelector('.barras').innerHTML=m.map(x=>`<li style="height:${Math.max(6,Math.round(x.p/max*100))}%"><span>${x.p}</span></li>`).join('');c.querySelector('.sr').textContent='Tus últimas marcas: '+m.map(x=>x.p).join(', ')}
-tecl();empieza(!tactil&&!location.hash&&!window.PAGINA.marco);dibujaMarcas();
+// el texto del usuario: se queda en la página, no se envía ni se guarda
+const pr=$('#propio');if(pr){const zona=$('#tuyo'),av=$('#propio-aviso');pr.addEventListener('submit',e=>{e.preventDefault();const v=$('#mio').value,t=M.limpia(v);if(!t){av.textContent='Pega o escribe algo primero.';$('#mio').focus();return}
+  av.textContent='';C.texto=t;$('#corte').textContent=v.length>M.TOPE&&t.length>M.TOPE*.9?'Es muy largo: hemos cogido el principio.':'';zona.hidden=false;empieza();zona.scrollIntoView();ent.focus({preventScroll:true})});
+  $('#cambia').addEventListener('click',()=>{zona.hidden=true;$('#mio').focus();pr.scrollIntoView({block:'center'})})}
+tecl();empieza(!pr&&!tactil&&!location.hash&&!window.PAGINA.marco);dibujaMarcas();
 })();
