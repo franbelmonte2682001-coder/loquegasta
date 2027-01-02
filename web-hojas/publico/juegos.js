@@ -26,7 +26,7 @@ function sopa(o,rnd){
   if(o.propias)P.forEach(function(e){n=Math.max(n,Math.min(30,e.w.length))});
   if(o.modo=='pistas')P=P.filter(function(e){return e.p});
   P=P.filter(function(e){return e.w.length<=n});
-  var nd={facil:2,media:4,dificil:8}[o.dir]||4,g,puestas,mejor=null;
+  var nd={recta:1,facil:2,media:4,dificil:8}[o.dir]||4,g,puestas,mejor=null;
   for(var v=0;v<40;v++){
     var elegidas=[];(o.propias?P:rnd.baraja(P)).forEach(function(e){if(elegidas.length<cuantas&&!elegidas.some(function(q){return q.w.indexOf(e.w)>=0||e.w.indexOf(q.w)>=0||q.w==e.w.split('').reverse().join('')}))elegidas.push(e)});
     elegidas.sort(function(a,b){return b.w.length-a.w.length});g=new Array(n*n).fill('');puestas=[];
@@ -46,12 +46,12 @@ function sopa(o,rnd){
   puestas.sort(function(a,b){return a.e.v.localeCompare(b.e.v,'es')});
   /* dibujo */
   var pw=PAPEL[o.papel][0],ph=PAPEL[o.papel][1],l=[],y0=cabeza(l,o,pw)+30,an=pw-220,G=o.letra=='grande',bloque=[],alto;
-  var di=o.modo=='hueco'?function(p,i){return(i+1)+'. '+hueco(o.tema,p.e.v)}:function(p){return p.e.v.toUpperCase()};
+  var di=o.modo=='hueco'?function(p,i){return(i+1)+'. '+hueco(o.tema,p.e.v)}:function(p){return o.caja=='min'?p.e.v:p.e.v.toUpperCase()},caja=function(s){return o.caja=='min'?s.toLowerCase():s};
   if(o.modo=='pistas'){var z=G?44:38;for(;;){var cw=(an-60)/2,cols=[[],[]],alt=[0,0];puestas.forEach(function(p,i){var rs=H.renglones((i+1)+'. '+p.e.p+' ('+p.e.w.length+')',z,cw);var c=i<Math.ceil(puestas.length/2)?0:1;rs.forEach(function(s,j){cols[c].push([s,alt[c]+j*z*1.25])});alt[c]+=rs.length*z*1.25+z*.3});alto=Math.max(alt[0],alt[1]);if(alto<ph*.4||z<22)break;z-=2}
     bloque=[];cols.forEach(function(c,i){c.forEach(function(s){bloque.push(X(110+i*(cw+60),s[1]+z,s[0],z))})})}
-  else{var z2=G?48:puestas.length>60?29:puestas.length>30?33:puestas.length>22?38:44,may=Math.max.apply(0,puestas.map(function(p,i){return H.ancho(di(p,i),z2)}).concat(1)),nc=Math.max(1,Math.min(puestas.length>60?6:G?3:4,Math.floor(an/(may+30)))),fil=Math.ceil(puestas.length/nc),paso=z2*1.42;alto=fil*paso;puestas.forEach(function(p,i){bloque.push(X(110+Math.floor(i/fil)*(an/nc),(i%fil)*paso+z2,di(p,i),z2))})}
-  var sit=ph-150-y0-alto-70,cel=Math.min(an/n,sit/n,G?170:120),lado=cel*n,gx=(pw-lado)/2,gy=y0+Math.max(0,(sit-lado)/3),letra=[];
-  for(var f=0;f<n;f++){var xs=[];for(var c=0;c<n;c++)xs.push(gx+(c+.5)*cel);letra.push({t:'f',xs:xs,y:gy+(f+.5)*cel+cel*.22,z:cel*.64,s:g.slice(f*n,f*n+n).join('')})}
+  else{var z2=G?o.curso?66:48:puestas.length>60?29:puestas.length>30?33:puestas.length>22?38:44,may=Math.max.apply(0,puestas.map(function(p,i){return H.ancho(di(p,i),z2)}).concat(1)),nc=Math.max(1,Math.min(puestas.length>60?6:G?3:4,Math.floor(an/(may+30)))),fil=Math.ceil(puestas.length/nc),paso=z2*1.42;alto=fil*paso;puestas.forEach(function(p,i){bloque.push(X(110+Math.floor(i/fil)*(an/nc),(i%fil)*paso+z2,di(p,i),z2))})}
+  var sit=ph-150-y0-alto-70,cel=Math.min(an/n,sit/n,G?o.curso?240:170:120),lado=cel*n,gx=(pw-lado)/2,gy=y0+Math.max(0,(sit-lado)/3),letra=[];
+  for(var f=0;f<n;f++){var xs=[];for(var c=0;c<n;c++)xs.push(gx+(c+.5)*cel);letra.push({t:'f',xs:xs,y:gy+(f+.5)*cel+cel*.22,z:cel*.64,s:caja(g.slice(f*n,f*n+n).join(''))})}
   l=l.concat([R(gx-12,gy-12,lado+24,lado+24,5)],letra,H.encaja(bloque,1,0,gy+lado+70));pie(l,o,pw,ph,o.cod);
   var cap=puestas.map(function(p){var s=p.s,a=DIR[s[2]],k=p.e.w.length-1;return L(gx+(s[0]+.5)*cel,gy+(s[1]+.5)*cel,gx+(s[0]+a[0]*k+.5)*cel,gy+(s[1]+a[1]*k+.5)*cel,cel*.72,'#cfcfcf')});
   var sol=[R(gx-12,gy-12,lado+24,lado+24,5)].concat(cap,letra);
@@ -206,17 +206,19 @@ function una(T,o,num,i,mem){o=Object.assign({},o);var n=total(T,o);o.cod='N.º '
 function soluciones(rs,o,num){var P=PAPEL[o.papel],pw=P[0],ph=P[1],pp=rs.length==1?1:4,out=[];for(var d=0;d<rs.length;d+=pp){var l=[X(pw/2,150,'Soluciones',54,'c',1)],cols=pp==1?1:2,fil=pp==1?1:2,an=(pw-220-(cols-1)*80)/cols,al=(ph-380-(fil-1)*80)/fil;rs.slice(d,d+pp).forEach(function(r,i){var hr=r.resp?pp==1?Math.ceil(r.resp.length/3)*42+30:Math.ceil(r.resp.length/2)*30+24:0,k=Math.min(an/r.sw,(al-50-hr)/r.sh,1),x=110+i%cols*(an+80)+(an-r.sw*k)/2,y=230+Math.floor(i/cols)*(al+80);if(rs.length>1)l.push(X(110+i%cols*(an+80),y,'Hoja '+(d+i+1),30,null,1));l=l.concat(H.encaja(r.sol,k,x,y+24));if(r.resp){var nc=pp==1?3:2,z=pp==1?30:21,f=Math.ceil(r.resp.length/nc);r.resp.forEach(function(s,j){l.push(X(110+i%cols*(an+80)+Math.floor(j/f)*an/nc,y+24+r.sh*k+z*1.6+(j%f)*z*1.4,s,z))})}});pie(l,o,pw,ph,'N.º '+num);out.push({w:pw,h:ph,l:l})}return out}
 /* de lo elegido en la página a lo que entiende cada creador */
 function lee(t){var v={};return(t||'').split(/[\n,;]+/).map(function(s){var i=s.indexOf(':');return(i<0?[s]:[s.slice(0,i),s.slice(i+1).trim()]).map(function(x){return x.trim().slice(0,90)})}).filter(function(e){var k=e[0].toLowerCase();if(!e[0]||v[k])return false;return v[k]=1}).slice(0,60)}
+/* sopas para niños: lo que cambia en cada curso (i5, infantil de 5 años; p1 a p6, primaria) */
+var CURSOS={i5:{lado:7,cuantas:5,corta:5,letra:'grande',dir:'recta'},p1:{lado:8,cuantas:6,corta:5,letra:'grande',dir:'facil'},p2:{lado:9,cuantas:8,corta:6,letra:'grande',dir:'facil'},p3:{lado:10,cuantas:10,corta:8,letra:'grande',dir:'facil'},p4:{lado:12,cuantas:12,corta:9,letra:'grande',dir:'media'},p5:{lado:13,cuantas:15,corta:10,letra:'normal',dir:'media'},p6:{lado:15,cuantas:18,corta:12,letra:'normal',dir:'dificil'}};
 function prepara(T,o,PAL){o=Object.assign({},o);
-  if(T=='sopa'){if(o.tema=='mias')o.crea=1;if(o.tam){o.lado={p:9,m:12,g:15}[o.tam];o.cuantas={p:8,m:12,g:18}[o.tam]}
+  if(T=='sopa'){var cu=CURSOS[o.curso];if(cu)for(var cl in cu)o[cl]=cu[cl];if(o.tema=='mias')o.crea=1;if(o.tam){o.lado={p:9,m:12,g:15}[o.tam];o.cuantas={p:8,m:12,g:18}[o.tam]}
     if(o.crea){o.lista=lee(o.palabras).filter(function(e){return limpia(e[0]).length>2});o.propias=1;o.cuantas=60;var le=0,ma=0;o.lista.forEach(function(e){var k=limpia(e[0]).length;le+=k;ma=Math.max(ma,k)});o.lado=Math.min(30,Math.max(9,ma+1,Math.ceil(Math.sqrt(le*2))));if(o.modo=='pistas'&&!o.lista.some(function(e){return e[1]}))o.modo='palabras'}
     else if(o.tema=='todo'){if(o.mide)o.lado={10:11,15:13,20:15,30:18,50:22}[o.cuantas];o.lista=[];'animales frutas cuerpo naturaleza cocina casa deportes musica viajes oficios'.split(' ').forEach(function(k){o.lista=o.lista.concat(PAL[k].l)});if(!o.titulo)o.titulo=o.tam?'Sopa de letras':o.cuantas+' palabras'}
     else{o.lista=PAL[o.tema].l;if(!o.titulo)o.titulo=PAL[o.tema].n}
-    if(o.corta)o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=o.corta});
+    if(o.corta){var todas=o.lista,co=o.corta;do o.lista=todas.filter(function(e){var k=limpia(e[0]).length;return k>2&&k<=co});while(o.lista.length<o.cuantas*(o.curso?1.5:0)&&co++<o.lado)}
     if(o.letra=='grande'&&!o.crea){o.lado=Math.min(o.lado,12);o.cuantas=Math.min(o.cuantas,12);o.lista=o.lista.filter(function(e){return limpia(e[0]).length<=10})}}
   if(T=='crucigrama'){o.lista=o.crea?lee(o.palabras).filter(function(e){return limpia(e[0]).length>1}):PAL[o.tema].l;o.propias=!!o.crea;if(o.crea)o.cuantas=60}
   if(T=='refranes')o.lista=PAL.refranes.l;
   if(T=='bingo'&&o.clase=='lista'){if(o.base=='propias')o.lista=lee(o.palabras);else if(o.base=='hasta'){o.lista=[];for(var q=1;q<=o.hasta;q++)o.lista.push([q,String(q)]);while(o.lado>2&&o.lado*o.lado>o.hasta*.62)o.lado--;if(!o.titulo)o.titulo='Bingo del 1 al '+o.hasta}else if(o.base=='animales'||o.base=='ingles'){if(o.base=='ingles')o.idi='en';var gr=(raiz.DIBUJOS||require('./dibujos.js')).l[o.cuales],en=o.idi=='en'?2:1;o.dib={};o.lista=gr.l.map(function(e){o.dib[e[en]]=e[0];return[e[en],e[en]]});while(o.lado>2&&o.lado*o.lado>o.lista.length*.65)o.lado--;if(!o.titulo)o.titulo=en==2?gr.e:gr.t}else o.lista=PAL[o.base].l;}
   return o}
-var API={hueco:hueco,prepara:prepara,una:una,total:total,soluciones:soluciones,bombo:bombo,CONSOL:CONSOL,PAPEL:PAPEL,limpia:limpia,azar:azar,nivel:nivel,dureza:dureza,unSudoku:unSudoku,semilla:semilla,resuelve:resuelve,tb:tb,busca:busca,DIR:DIR,FEAS:FEAS,llevadas:llevadas,prestadas:prestadas};
+var API={CURSOS:CURSOS,hueco:hueco,prepara:prepara,una:una,total:total,soluciones:soluciones,bombo:bombo,CONSOL:CONSOL,PAPEL:PAPEL,limpia:limpia,azar:azar,nivel:nivel,dureza:dureza,unSudoku:unSudoku,semilla:semilla,resuelve:resuelve,tb:tb,busca:busca,DIR:DIR,FEAS:FEAS,llevadas:llevadas,prestadas:prestadas};
 if(typeof module!='undefined'&&module.exports)module.exports=API;else raiz.Juegos=API;
 })(this);

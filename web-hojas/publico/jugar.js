@@ -4,7 +4,7 @@
 var ROT=['#ffd84a','#a5e08f','#93d5f5','#f8b0c8','#f9bf85'];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function pinta(r,o){var d=r.dato,n=d.n,s='',pis=o.modo=='pistas',hu=o.modo=='hueco',J=raiz.Juegos||hu&&require('./juegos.js');
-  for(var y=0;y<n;y++){var xs=[];for(var x=0;x<n;x++)xs.push(x*10+5);s+='<text x="'+xs.join(' ')+'" y="'+(y*10+7.4)+'">'+d.g.slice(y*n,y*n+n).join('')+'</text>'}
+  for(var y=0;y<n;y++){var xs=[];for(var x=0;x<n;x++)xs.push(x*10+5);s+='<text x="'+xs.join(' ')+'" y="'+(y*10+7.4)+'">'+(o.caja=='min'?d.g.slice(y*n,y*n+n).join('').toLowerCase():d.g.slice(y*n,y*n+n).join(''))+'</text>'}
   return'<div class="marcha"><b id="van">0 de '+d.puestas.length+'</b><span id="crono">0:00</span></div><div class="reja"><svg id="reja" viewBox="0 0 '+n*10+' '+n*10+'" style="--n:'+n+'" tabindex="0" role="application" aria-label="Cuadrícula de letras. Muévete con las flechas y pulsa Intro en la primera letra y en la última de cada palabra."><g id="marcas"></g><path id="trazo"/><g text-anchor="middle" font-size="7">'+s+'</g><rect id="cursor" width="10" height="10" hidden/></svg></div>'+
   '<p id="dice" role="status">Pasa el dedo o el ratón por la palabra. También vale tocar la primera letra y la última.</p><ul id="busca"'+(pis?' class="pis"':'')+'>'+d.puestas.map(function(p){return'<li>'+(pis?esc(p.e.p)+' ('+p.e.w.length+') <b></b>':hu?esc(J.hueco(o.tema,p.e.v).toLowerCase())+' <b></b>':esc(p.e.v))+'</li>'}).join('')+'</ul>'+
   '<div class="ayuda"><button type="button" id="pista">Dame una pista</button><button type="button" id="envia">Enviar esta sopa</button></div>'}
