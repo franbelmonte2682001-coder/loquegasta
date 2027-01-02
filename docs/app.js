@@ -91,6 +91,16 @@
       cg.addEventListener('input', p); nums.pg.addEventListener('input', p); p();
       $('#g-usa').addEventListener('click', () => { pon('kw', +(kwh() * nums.ren.value / 100).toFixed(1)); f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) });
     }
+    const ca = $('#cambia');
+    if (ca) {
+      const v = k => { const i = $('#v-' + k); return lim(i.value, +i.min, +i.max, +i.defaultValue) };
+      const p = () => {
+        const a = v('a'), b = v('b'), e = v('e'), ah = (a - b) * precio, n = e / ah;
+        $('#v-res').textContent = ah <= 0 ? 'El nuevo no gasta menos: no lo cambies por la luz.' : n > 15 ? 'Por la luz no compensa: más de 15 años.' : n < 1 ? 'Lo recuperas en menos de un año.' : `Tardas ${L.num(Math.round(n * 2) / 2)} ${n < 1.25 ? 'año' : 'años'} en recuperarlo.`;
+        $('#v-det').textContent = `${ah > 0 ? `Ahorras ${L.eur(ah)} de luz al año. ` : ''}Si desenchufas el viejo y no compras otro, ahorras ${L.eur(a * precio)}.`;
+      };
+      ca.addEventListener('input', p); nums.precio.addEventListener('input', p); p();
+    }
     const ci = $('#cinta');
     if (ci) {
       const km = $('#k-k'), d = () => { const [v, w] = $('#k-r').value.split(',').map(Number), k = lim(km.value, +km.min, +km.max, 5); return { k, w, min: k / v * 60 } };
