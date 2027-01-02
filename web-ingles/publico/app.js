@@ -13,7 +13,7 @@ const marca=(t,ev,k,num)=>{const p=t.tagName=='P'?t:$('p',t);if(!p||$(`mark[data
 function corrige(q){limpia(q);const k=q.dataset.q,c=C[k],v=lee(q),n=$('.nota',q);let pt=0,de=1,h='';
  if(c.orden){const o=v.split(',');de=5;$$('li',q).forEach((l,i)=>{if(!i)return;const ok=o[i]==String(i);pt+=ok;l.classList.add(ok?'si':'no')});h=(pt==5?'<p class="si">¡Perfecto!</p>':`<p>El orden bueno: ${o.map((_,i)=>o.indexOf(String(i))+1).join(', ')} de tu lista.</p>`)+`<p>${es(c.w)}</p>`;q.classList.add(pt==5?'bien':'mal')}
  else{const ok=v===c.ok;pt=+ok;q.classList.add(ok?'bien':'mal');const l=$$('.ops label',q),s=$('select',q),buena=l.length?l[c.ok].textContent.trim():s.options[+c.ok+1].text;l[c.ok]?.classList.add('es');
-  h=(ok?'<p class="si">Bien.</p>':`<p>${v===''?'Sin contestar. Era':'Era'} <span lang="en">${esc(buena)}</span>.</p>`)+`<p>${es(c.w)}</p>`+(c.sobra!==undefined&&v==c.sobra?`<p>Ese es el título que sobra. ${es(c.ws)}</p>`:'');
+  h=(ok?'<p class="si">Bien.</p>':`<p>${v===''?'Sin contestar. Era':'Era'} <span lang="en">${esc(buena)}</span>${/[.?!]$/.test(buena)?'':'.'}</p>`)+`<p>${es(c.w)}</p>`+(c.sobra!==undefined&&v==c.sobra?`<p>Ese es el título que sobra. ${es(c.ws)}</p>`:'');
   if(c.en)marca(document.getElementById(c.en),c.ev,k,$('i',q)?.textContent)}
  if(c.guion)h+=`<div class="guion" lang="en">${c.guion.map(g=>`<p>${g[0]?`<b>${g[0]}:</b> `:''}${esc(g[1])}</p>`).join('')}</div>`;
  n.innerHTML=h;n.hidden=false;
