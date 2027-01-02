@@ -296,3 +296,4 @@ h1{font-size:38px}h2{font-size:27px}
 @media(max-width:560px){.cd.plato{grid-column:1/-1}.cd.plato select{width:100%}}
 .zl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;max-width:520px}.zl select{width:100%;max-width:190px}
 @media(max-width:560px){#cinta .comun{grid-template-columns:1.5fr 1fr}}
+.s-mas{border:0;margin:6px 0 14px;padding:0}.s-mas legend{font-weight:700;padding:0 0 8px}#solar .cd select{width:100%;max-width:190px}

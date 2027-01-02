@@ -60,6 +60,12 @@
   }
   // precio de folleto: euros grandes y céntimos pequeños arriba
   const pre = x => x < .995 ? eur(x).replace(/ céntimos$/, ' <i>cts.</i>').replace(/ céntimo$/, ' <i>ct.</i>') : eur(x).replace(/,(\d+) €/, '<sup>,$1</sup> €');
+  // Placas: c kWh al año, y kWh por kW de placas, t tejado (1 = sur), a parte que se aprovecha al momento. Lo que sobra se paga a exc, como mucho lo que se compra.
+  function solar(v, p) {
+    const n = Math.max(1, Math.ceil(v.c / (v.y * v.t * v.kwp) - .05)), prod = n * v.kwp * v.y * v.t, usa = Math.min(prod * v.a, v.c), coste = v.coste || Math.max(v.min, Math.round(n * v.kwp * v.kw / 100) * 100);
+    const ahorro = usa * p + Math.min((prod - usa) * v.exc, (v.c - usa) * p);
+    return { n, prod, coste, ahorro, anos: coste / ahorro };
+  }
   const num = x => corta((x >= 100 ? n0 : x >= 10 ? n1 : n2).format(x));
   // € por cada kWh de calor que llega a la habitación. r: 1 = 100 %; en la bomba de calor, el SCOP
   const calor = { bomba: (p, r) => p / r, radiador: p => p, gas: (p, r) => p / r, gasoil: (p, r) => p / (9.9 * r), pellet: (p, r) => p / (15 * 4.8 * r), butano: (p, r) => p / (12.5 * GLP * r) };
@@ -85,6 +91,6 @@
   const empatan = o => o.empate && o.empate < 5 ? `Empatan con la luz a ${n2.format(o.empate)} € por kWh.` : '';
   // Apagar la luz o dejarla: el precio de la bombilla (e) se reparte entre los encendidos (c) y las horas (h) que aguanta.
   const bombilla = ({ w, e, c, h }, p) => { const enc = e / c, hora = w / 1000 * p + e / h; return { enc, hora, min: enc / hora * 60 } };
-  const api = { bombilla, casa, frente, veredicto, empatan, deLuz, horas, dura, calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
+  const api = { solar, bombilla, casa, frente, veredicto, empatan, deLuz, horas, dura, calcula, calor, eur, num, pre, FG, GLP, SEM, DIAS, UNI };
   if (typeof module !== 'undefined') module.exports = api; else g.LQG = api;
 })(this);

@@ -225,6 +225,25 @@
     alCambiar.push(p); p();
   }
 
+  // Placas solares: el presupuesto se calcula solo hasta que se escribe uno.
+  const so = $('#solar');
+  if (so) {
+    const B = JSON.parse(so.dataset.b), z = k => { const i = $('#s-' + k); return lim(i.value, +i.min, +i.max, +i.defaultValue) }, pr = $('#s-p'), pe = $('#s-e');
+    let mio = false;
+    const p = yo => {
+      if (yo !== pr) pr.value = precio;
+      const c = z('c') + $$('.mc-ap input:checked', so).reduce((t, i) => t + +i.value, 0), y = +$('#s-y').value, t = +$('#s-t').value;
+      const o = L.solar({ c, y, t, a: +$('#s-a').value, ...B, exc: z('x'), ...(mio ? { coste: z('e') } : {}) }, precio);
+      if (!mio && yo !== pe) pe.value = o.coste;
+      $('#s-n').textContent = o.n + (o.n === 1 ? ' placa' : ' placas'); $('#s-m').textContent = `De 450 W. Ocupan unos ${o.n * 2} m² de tejado.`;
+      $('#s-k').textContent = L.eur(o.coste); $('#s-h').textContent = L.eur(o.ahorro); $('#s-z').textContent = o.anos > 25 ? 'más de 25 años' : o.anos < 1.25 ? '1 año o menos' : L.num(Math.round(o.anos * 2) / 2) + ' años';
+      $('#s-d').textContent = $('#s-y').selectedOptions[0].text; $$('#s-l [data-q]').forEach(d => d.textContent = L.num(Math.round(d.dataset.q / (y * t * B.kwp) * 10) / 10));
+    };
+    so.addEventListener('input', e => { const x = parseFloat(pr.value); if (e.target === pe) mio = pe.value !== ''; if (e.target === pr) { if (x >= .01 && x <= 2) ponPrecio(x, pr) } else p(e.target) });
+    so.addEventListener('change', e => { const i = e.target; if (i === pr) i.value = precio; else if (i.type === 'number') { if (i !== pe || mio) i.value = lim(i.value, +i.min, +i.max, +i.defaultValue); p() } });
+    alCambiar.push(p); p();
+  }
+
   // ¿Apago la luz o la dejo? Al cambiar el tipo se ponen sus datos de ejemplo.
   const zl = $('#apaga-luz');
   if (zl) {
