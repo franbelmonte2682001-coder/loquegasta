@@ -3,7 +3,7 @@
 'use strict';
 const C=window.JUEGO,$=i=>document.getElementById(i),campo=$('lienzo'),orden=$('orden'),lado=$('lado'),NS='http://www.w3.org/2000/svg';
 const COL=['#ffc94d','#9ad46f','#ff9c86','#c6abef','#ffe45e','#86cbee','#f3b06b'],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const datos={};let m,svg,R,z,J,modo,turno=0,reto=null,aula=null,lugar=C.lugares[0][0];
+const datos={};let m,svg,R,z,J,modo,turno=0,reto=null,aula=null,lugar=C.lugares[0][0],parte=0,eb,bx,by;
 const h=(t,a,...k)=>{const e=document.createElement(t);for(const i in a||{})i.startsWith('on')?e[i]=a[i]:a[i]===false||a[i]==null||e.setAttribute(i,a[i]===true?'':a[i]);e.append(...k.flat().filter(x=>x!=null&&x!==false));return e};
 const s=(t,a)=>{const e=document.createElementNS(NS,t);for(const i in a)e.setAttribute(i,a[i]);return e};
 const azar=n=>()=>{n=n+0x6D2B79F5|0;let t=Math.imul(n^n>>>15,1|n);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -15,11 +15,14 @@ const cap=r=>{const c=(r.capital||'').replace(lugar=='espana-comunidades'?' (sed
 
 /* ---- el mapa: se acerca, se aleja y se arrastra ---- */
 let W,H,e0,e,cx,cy;
+/* las partes de un continente: solo cuentan sus países y el mapa se acerca a ellos */
+const dentro=r=>!parte||C.partes[parte][1].includes(r.id);
+function encaja(){eb=e0;bx=m.w/2;by=m.h/2;if(!parte)return;let a=1e9,b=1e9,c=0,d=0;for(const r of R){const q=r.p.getBBox();if(q.width>m.w*.3){if(!r.cap)continue;const[x,y]=r.cap[0];a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x+70);d=Math.max(d,y);continue}a=Math.min(a,q.x);b=Math.min(b,q.y);c=Math.max(c,q.x+q.width);d=Math.max(d,q.y+q.height)}eb=Math.max(e0,Math.min(e0*5,W/(c-a)*.9,H/(d-b)*.9));bx=(a+c)/2;by=(b+d)/2}
 /* el nombre va debajo de la marca, y encima si se saldría por abajo */
 const baja=r=>(r.y+24/e>m.h?-17:17)/e;
 function mide(){const b=campo.getBoundingClientRect();W=b.width;H=b.height;e0=Math.min(W/m.w,H/m.h)}
 function ajusta(){e=Math.max(e0,Math.min(e0*14,e));const a=W/e/2,b=H/e/2;/* deja llevar al centro lo que está en el borde */cx=a*2>=m.w?m.w/2:Math.max(a*.75,Math.min(m.w-a*.75,cx));cy=b*2>=m.h?m.h/2:Math.max(b*.75,Math.min(m.h-b*.75,cy));
-  svg.setAttribute('viewBox',[cx-a,cy-b,a*2,b*2].map(v=>v.toFixed(1)).join(' '));campo.style.touchAction=e>e0*1.02?'none':'pan-y';
+  svg.setAttribute('viewBox',[cx-a,cy-b,a*2,b*2].map(v=>v.toFixed(1)).join(' '));campo.style.touchAction=e>eb*1.02?'none':'pan-y';
   for(const r of R){if(r.punto)r.g.setAttribute('transform','translate('+r.x+' '+r.y+') scale('+(W<520?.74:1)/e+')');else r.g.setAttribute('r',r.a*e*e<(R.length>99?16:40)?(R.length>99?Math.min(5.5,(W<520?2:3)*e/e0):5.5)/e:0);if(r.t){r.t.setAttribute('font-size',12.5/e);if(r.punto)r.t.setAttribute('y',r.y+baja(r));if(!C.capas)r.t.style.display=r.fijo||r.w*e>r.nombre.length*5.2&&r.a*e*e>200?'':'none'}}
   if(C.capas){/* los nombres que se pisarían esperan a que se acerque el mapa */const l=[];for(const r of [...R].sort((a,b)=>(b.fijo||0)-(a.fijo||0))){if(!r.t)continue;const a=r.nombre.length*3.5/e,x=r.x,y=r.y+(r.punto?baja(r):0),k=r.fijo||!l.some(q=>Math.abs(q[0]-x)<q[2]+a&&Math.abs(q[1]-y)<14/e)&&!R.some(q=>q!=r&&q.punto&&Math.abs(q.x-x)<a+8/e&&Math.abs(q.y-y)<13/e);r.t.style.display=k?'':'none';if(k)l.push([x,y,a])}}
   for(const p of svg.trz)p.setAttribute('patternTransform','rotate('+p.ang+') scale('+1/e+')');
@@ -27,18 +30,18 @@ function ajusta(){e=Math.max(e0,Math.min(e0*14,e));const a=W/e/2,b=H/e/2;/* deja
 let paso=0;
 function ve(x,y,k){const n=++paso,a=[cx,cy,Math.log(e)],b=[x,y,Math.log(k)],t0=performance.now();if(quieto){cx=x;cy=y;e=k;return ajusta()}
   const f=t=>{if(n!=paso)return;let p=Math.min(1,(t-t0)/380);p=1-(1-p)**3;cx=a[0]+(b[0]-a[0])*p;cy=a[1]+(b[1]-a[1])*p;e=Math.exp(a[2]+(b[2]-a[2])*p);ajusta();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
-const todo=()=>ve(m.w/2,m.h/2,e0);
+const todo=()=>ve(bx,by,eb);
 /* si la zona es diminuta, el mapa se acerca solo */
-function enfoca(r){if(r.punto)return e>e0*1.02?todo():0;const l=Math.sqrt(r.a);if(l*e0>=26)return e>e0*1.02?todo():0;ve(r.x,r.y,Math.min(e0*5,Math.max(e0*1.6,34/l)))}
+function enfoca(r){const v=()=>Math.abs(e/eb-1)>.02||parte&&Math.hypot(cx-bx,cy-by)*e>9?todo():0;if(r.punto)return v();const l=Math.sqrt(r.a);if(l*eb>=26)return v();ve(r.x,r.y,Math.max(eb,Math.min(e0*5,Math.max(eb*1.6,34/l))))}
 /* en el mapa de relieve: triángulo, montañas; cuadrado, llanuras; punto, cabos */
 const MARCA={sierra:'M0 -9L10 7H-10Z',pico:'M0 -9L10 7H-10Z',llano:'M-7 -7H7V7H-7Z',cabo:'M0 -6A6 6 0 1 1 0 6A6 6 0 1 1 0 -6'};
-function monta(d){/* los botones de acercar, en la esquina de abajo que no tape nada */{const a=.17*d.w,h=100*d.w/355;const t=f=>d.regiones.filter(r=>r.n&&r.y>d.h-h&&f(r)).length;$('cerca').parentNode.classList.toggle('izq',!!d.aparte||t(r=>r.x>d.w-a)>t(r=>r.x<a))}m=d;R=m.regiones.filter(r=>r.n);svg=s('svg',{role:'group','aria-label':'Mapa mudo'});lapices();
+function monta(d){/* los botones de acercar, en la esquina de abajo que no tape nada */{const a=.17*d.w,h=100*d.w/355;const t=f=>d.regiones.filter(r=>r.n&&r.y>d.h-h&&f(r)).length;$('cerca').parentNode.classList.toggle('izq',!!d.aparte||t(r=>r.x>d.w-a)>t(r=>r.x<a))}m=d;R=m.regiones.filter(r=>r.n&&dentro(r));/* Rusia no cabe entera al lado de sus vecinos: por partes, su nombre va en Moscú */for(const r of R)if(r.w>m.w*.3&&r.w<m.w&&r.cap){r.o=r.o||[r.x,r.y];[r.x,r.y]=parte?r.cap[0]:r.o}svg=s('svg',{role:'group','aria-label':'Mapa mudo'});lapices();
   if(m.contexto)svg.append(s('path',{d:m.contexto,class:'cx'}));for(const b of m.marcos||[])svg.append(s('rect',{x:b[0],y:b[1],width:b[2],height:b[3],class:'mc'}));
   const a=s('g',{class:C.capas?'fi':''}),b=s('g',{class:C.capas?'pt':''}),c=s('g',{class:'nm'}),l=s('g',{class:'li'}),an=s('g',{class:'an2'}),re=s('g',{class:'re'});
   (m.relieve||[]).forEach(q=>re.append(s('path',{d:q})));for(const q of m.rios||[])if(typeof q=='string')l.append(s('path',{d:q,class:'pas'}));
-  for(const r of m.regiones){const p=s('path',{d:r.punto?MARCA[r.tipo]:r.d,class:r.n?'z ':'cx b'+(r.terr?' ve':'')+(r.fino?' fino':'')});(r.punto?b:r.linea?l:a).append(p);if(!r.n)continue;r.p=p;
+  for(const r of m.regiones){const p=s('path',{d:r.punto?MARCA[r.tipo]:r.d,class:r.n&&dentro(r)?'z ':'cx b'+(r.terr?' ve':'')+(r.fino?' fino':'')});(r.punto?b:r.linea?l:a).append(p);if(!r.n||!dentro(r))continue;r.p=p;
     /* un río es una raya: se deja tocar también un poco al lado */if(r.linea){const q=s('path',{d:r.d});q.zona=r;an.append(q)}if(C.capas)p.dataset.t=r.tipo;r.t=null;r.fijo=0;p.zona=r;p.setAttribute('role','button');p.setAttribute('aria-label','Zona '+r.n);if(r.punto){r.g=p;continue}r.g=s('circle',{cx:r.x,cy:r.y,class:'z '});r.g.zona=r;b.append(r.g)}
-  svg.append(a,re,an,l,b,c);svg.nombres=c;campo.replaceChildren(svg);mide();e=e0;cx=m.w/2;cy=m.h/2;paso++;ajusta()}
+  svg.append(a,re,an,l,b,c);svg.nombres=c;campo.replaceChildren(svg);mide();encaja();e=eb;cx=bx;cy=by;paso++;ajusta();if(parte){const t=f=>R.filter(r=>(r.y-cy)*e>H/2-112&&f((r.x-cx)*e)).length;$('cerca').parentNode.classList.toggle('izq',t(x=>x>W/2-60)>t(x=>x<60-W/2))}}
 const LAPIZ={ok:'#4c9f38',mal:'#dd3b35',no:'#dd3b35',casi:'#e0b400',foco:'#f08c00'};
 const clase=(r,c)=>{for(const x of[r.p,r.g]){x.setAttribute('class','z '+(c||''));if(r.linea)x.style.stroke=LAPIZ[c]||'';else x.style.fill=LAPIZ[c]?r.punto?LAPIZ[c]:'url(#l-'+c+')':''}};
 const conEl=r=>r.con||r.nombre,pregunta=r=>r.linea?'¿Qué río es?':r.tipo=='provincia'?'¿Qué provincia es?':C.capas?r.tipo=='cabo'?'¿Qué cabo es?':'¿Cómo se llama?':'¿Qué '+C.una+' es?';
@@ -62,15 +65,15 @@ campo.addEventListener('pointerup',suelta);campo.addEventListener('pointercancel
 function acerca(k,x,y){const c=campo.getBoundingClientRect(),dx=x-c.left-W/2,dy=y-c.top-H/2,v=e;paso++;e=Math.max(e0,Math.min(e0*14,e*k));cx+=dx/v-dx/e;cy+=dy/v-dy/e;ajusta()}
 campo.addEventListener('wheel',v=>{if(!v.ctrlKey||!m)return;v.preventDefault();acerca(Math.exp(-v.deltaY/120),v.clientX,v.clientY)},{passive:false});
 campo.addEventListener('keydown',v=>{if((v.key=='Enter'||v.key==' ')&&v.target.zona){v.preventDefault();elige(v.target.zona)}});
-$('cerca').onclick=()=>m&&ve(cx,cy,Math.min(e0*14,e*1.8));$('lejos').onclick=()=>m&&(e/1.8<e0*1.1?todo():ve(cx,cy,e/1.8));
-addEventListener('resize',()=>{if(!m)return;const k=e/e0;mide();e=e0*k;ajusta()});
+$('cerca').onclick=()=>m&&ve(cx,cy,Math.min(e0*14,e*1.8));$('lejos').onclick=()=>m&&(e/1.8<e0*1.1?ve(m.w/2,m.h/2,e0):ve(cx,cy,e/1.8));
+addEventListener('resize',()=>{if(!m)return;const k=e/eb;mide();encaja();e=eb*k;ajusta()});
 
 /* ---- la partida ---- */
 /* «¡Bien!» y «No» van a boli rojo, como los pone el profe */
 const di=(...k)=>{k=k.flat();const c=typeof k[0]=='string'&&k[0].match(/^(¡Bien!|No\.|Ahí no:) ?/);if(c)k.splice(0,1,h('i',{class:'boli'},c[1]),' ',k[0].slice(c[0].length));orden.replaceChildren(...k)},b=t=>h('b',{},t),boton=(t,f,c)=>h('button',{type:'button',class:c||'pr',onclick:f},t);
 const luego=(f,t)=>{const n=turno;setTimeout(()=>n==turno&&f(),t)};
 const sirve=()=>modo=='capitales'?R.filter(cap):R;
-const guarda=()=>'marca.'+lugar+'.'+modo+'.'+J.total,lee=k=>{try{return+localStorage.getItem(k)||0}catch(_){return 0}};
+const guarda=()=>'marca.'+lugar+(parte?'-'+parte:'')+'.'+modo+'.'+J.total,lee=k=>{try{return+localStorage.getItem(k)||0}catch(_){return 0}};
 function gomets(){const n=J.total,k=J.hechos;return n>20?null:h('div',{class:'gom','aria-hidden':'true'},[...Array(n)].map((_,i)=>h('i',{class:k[i]||(i==k.length&&J.r?'y':'')})))}
 function cuenta(){return h('p',{class:'cta'},'Pregunta '+(J.total-J.cola.length)+' de '+J.total+(J.bien?'. Llevas '+J.bien+' bien':''))}
 function pon(...k){lado.replaceChildren(...k.filter(Boolean),pie())}
@@ -117,9 +120,9 @@ function fin(){todo();const t='',k=guarda(),an=lee(k);di(t+'Has acertado ',b(J.b
   const f=J.mal;pon(h('div',{class:'not','aria-hidden':'true'},b(J.bien+'/'+J.total),NOTA(J.bien/J.total*10)),gomets(),n&&h('p',{class:'nota'},n),f.length?h('div',{class:'rep'},h('p',{},'Para repasar:'),h('ul',{},f.map(r=>h('li',{},b(r.nombre),modo=='capitales'?' '+cap(r):'')))):null,
     f.length?boton('Repetir solo los fallos',()=>{reto=null;empieza(baraja(f))},'si'):boton('Jugar otra vez',()=>{reto=null;empieza()},'si'),J.suelta?null:aula?.s!=null?boton('Copiar mi resultado',resultado):boton('Retar a alguien',manda))}
 /* tarea de clase: la nota la copia cada uno y se la manda a su profe */
-function resultado(v){copia('Tarea '+aula.s+', '+C.nombre+' ('+C.juegos[modo]+'): '+J.bien+' de '+J.total+' a la primera.',v.currentTarget,'Copiado, pégalo donde te diga tu profe')}
+function resultado(v){copia('Tarea '+aula.s+', '+C.nombre+(parte?', '+C.partes[parte][0]:'')+' ('+C.juegos[modo]+'): '+J.bien+' de '+J.total+' a la primera.',v.currentTarget,'Copiado, pégalo donde te diga tu profe')}
 function copia(t,x,ok){const mal=()=>{const i=h('input',{class:'cop',readonly:true,value:t,'aria-label':'Copia este texto'});x.replaceWith(i);i.select()};try{navigator.clipboard.writeText(t).then(()=>x.textContent=ok,mal)}catch(_){mal()}}
-function manda(v){const x=v.currentTarget,u=location.origin+location.pathname.replace('/insertar/','/juegos/')+'#reto='+[modo,J.n,J.sem,J.bien,...C.capas?[C.lugares.findIndex(q=>q[0]==lugar)]:[]].join('.'),t='He acertado '+J.bien+' de '+J.total+' en «'+C.nombre+'». Te tocan las mismas preguntas. ¿Me superas?';
+function manda(v){const x=v.currentTarget,u=location.origin+location.pathname.replace('/insertar/','/juegos/')+'#reto='+[modo,J.n,J.sem,J.bien,...C.capas?[C.lugares.findIndex(q=>q[0]==lugar)]:parte?[parte]:[]].join('.'),t='He acertado '+J.bien+' de '+J.total+' en «'+C.nombre+(parte?', '+C.partes[parte][0]:'')+'». Te tocan las mismas preguntas. ¿Me superas?';
   if(navigator.share&&matchMedia('(pointer:coarse)').matches)return navigator.share({text:t,url:u}).catch(()=>{});
   copia(t+' '+u,x,'Enlace copiado, pégalo donde quieras')}
 
@@ -149,7 +152,7 @@ let sel=null;function ficha(r){if(sel&&R.includes(sel)){clase(sel);rotula(sel)}s
 let S=null,giro=0;
 function quitaRuleta(){campo.querySelector('.rul')?.remove()}
 /* con «Todo el mundo» se sortea entre todos los continentes; cada país, una vez */
-function bombo(){const ids=C.mundo&&lugar=='todo'?C.lugares.slice(1).map(l=>l[0]):[lugar],vi=new Set,l=[];for(const i of ids)for(const r of datos[i].regiones)if(r.n&&!vi.has(r.id)){vi.add(r.id);l.push([i,r])}return l}
+function bombo(){const ids=C.mundo&&lugar=='todo'?C.lugares.slice(1).map(l=>l[0]):[lugar],vi=new Set,l=[];for(const i of ids)for(const r of datos[i].regiones)if(r.n&&dentro(r)&&!vi.has(r.id)){vi.add(r.id);l.push([i,r])}return l}
 function sortea(){const q=val('que')||'nombre';S={quedan:baraja(bombo().filter(([,r])=>q=='nombre'||cap(r))),q,r:null,bien:0,puestos:0,salidos:[]};S.total=S.quedan.length;rueda()}
 const dice=r=>S.q=='nombre'?r.nombre:cap(r);
 function rueda(){turno++;S.r=null;quitaRuleta();if(!S.quedan.length){di('Ya han salido todos. Has colocado bien ',b(S.bien+' de '+S.total));return ruletaLado()}
@@ -168,14 +171,16 @@ function situa(r){if(!S?.r)return;const q=S.r;if(r==q){S.puestos++;if(!S.fallo)S
   S.puestos++;S.r=null;turno++;clase(q,'mal');rotula(q,1);enfoca(q);di('Está aquí: ',b(q.nombre),cap(q)?'. Capital: '+cap(q):'');ruletaLado()}
 
 /* ---- arranque ---- */
-function cambia(x,sinHash){modo=x;const i=$('m-'+x);if(i)i.checked=true;if($('cuantas'))$('cuantas').hidden=x=='estudiar'||x=='ruleta'||!!R&&R.length<11;if($('sorteo'))$('sorteo').hidden=x!='ruleta';if(!sinHash)history.replaceState(null,'',x=='senalar'||C.mundo?location.pathname:'#'+x);empieza();
+function cambia(x,sinHash){modo=x;const i=$('m-'+x);if(i)i.checked=true;if($('cuantas'))$('cuantas').hidden=x=='estudiar'||x=='ruleta'||!!R&&R.length<11;if(C.partes)$('n-20').parentNode.hidden=!!R&&R.length<21;if($('sorteo'))$('sorteo').hidden=x!='ruleta';if(!sinHash)history.replaceState(null,'',x=='senalar'||C.mundo?location.pathname:'#'+x);empieza();
   if(!sinHash&&!C.dentro&&innerWidth<921){const y=orden.getBoundingClientRect();if(y.top>innerHeight*.4||y.top<0)orden.scrollIntoView({block:'start',behavior:quieto?'auto':'smooth'})}}
-document.addEventListener('change',v=>{const n=v.target.name;if(!m)return;if(n=='modo'){reto=null;cambia(v.target.value)}if(n=='n'){reto=null;empieza()}if(n=='que'){limpia();sortea()}if(n=='lugar'){reto=null;carga(v.target.value)}});
+document.addEventListener('change',v=>{const n=v.target.name;if(!m)return;if(n=='modo'){reto=null;cambia(v.target.value)}if(n=='n'){reto=null;empieza()}if(n=='que'){limpia();sortea()}if(n=='parte')ponParte(+v.target.value);if(n=='lugar'){reto=null;carga(v.target.value)}});
+function ponParte(k){reto=null;parte=k;const i=$('parte-'+k);if(i)i.checked=true;monta(m);cambia(modo,1)}
+document.querySelectorAll('[data-parte]').forEach(x=>x.onclick=()=>{if(!m)return;ponParte(+x.dataset.parte);document.querySelector('.jg').scrollIntoView({block:'start',behavior:quieto?'auto':'smooth'})});
 function carga(id){lugar=id;const l=id=='todo'?C.lugares.slice(1).map(q=>q[0]):[id];di('Cargando el mapa…');turno++;return Promise.all(l.map(trae)).then(d=>{if(lugar!=id)return;monta(d[0]);cambia(modo,1)}).catch(x=>{console.error(x);di('No se ha podido cargar el mapa. Mira la conexión y recarga la página.')})}
 const q=location.hash.match(/^#reto=(\w+)\.(\d+)\.(\d+)\.(\d+)(?:\.(\d))?$/),a=location.hash.slice(1);modo=C.modos[0];
-if(q&&C.modos.includes(q[1])&&!/estudiar|ruleta/.test(q[1])){modo=q[1];reto={n:+q[2],s:+q[3],b:+q[4]};const i=$('n-'+(q[2]>99?0:q[2]));if(i)i.checked=true;const L=q[5]&&C.lugares[q[5]];if(L){lugar=L[0];$('lugar-'+lugar).checked=true}}else if(C.modos.includes(a))modo=a;
+if(q&&C.modos.includes(q[1])&&!/estudiar|ruleta/.test(q[1])){modo=q[1];reto={n:+q[2],s:+q[3],b:+q[4]};const i=$('n-'+(q[2]>99?0:q[2]));if(i)i.checked=true;const L=q[5]&&C.lugares[q[5]];if(L){lugar=L[0];$('lugar-'+lugar).checked=true}else if(C.partes?.[q[5]]){parte=+q[5];$('parte-'+parte).checked=true}}else if(C.modos.includes(a))modo=a;
 /* #tarea=modo.preguntas.número: las mismas para toda la clase. #solo=modo.preguntas: ese juego, con preguntas distintas cada vez */
 const cl=location.hash.match(/^#(?:tarea|solo)=(\w+)\.(\d+)(?:\.(\d+))?(?:_(\d))?$/);
-if(cl&&C.modos.includes(cl[1])){modo=cl[1];aula={n:+cl[2],s:/^#tarea/.test(location.hash)&&!/estudiar|ruleta/.test(modo)&&cl[3]!=null?+cl[3]:null};document.body.classList.add('aula');const L=cl[4]&&C.lugares[cl[4]];if(L){lugar=L[0];const i=$('lugar-'+lugar);if(i)i.checked=true}}
+if(cl&&C.modos.includes(cl[1])){modo=cl[1];aula={n:+cl[2],s:/^#tarea/.test(location.hash)&&!/estudiar|ruleta/.test(modo)&&cl[3]!=null?+cl[3]:null};document.body.classList.add('aula');const L=cl[4]&&C.lugares[cl[4]];if(L){lugar=L[0];const i=$('lugar-'+lugar);if(i)i.checked=true}else if(C.partes?.[cl[4]]){parte=+cl[4];$('parte-'+parte).checked=true}}
 carga(lugar);addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(/^(tarea|solo|reto)=/.test(x))return location.reload();if(C.modos.includes(x)&&x!=modo){reto=null;cambia(x,1)}});
 })();
