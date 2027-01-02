@@ -59,10 +59,13 @@ function rotulos(m,o,L){
 /* examen: unos cuantos al azar y con los números barajados. que: lista de los elegidos */
 function examen(m,o,que){m=filtra(m,o);var k=m.sitios?'sitios':m.rios?'rios':'regiones',x={agua:null};x[k]=m[k].map(function(r){return Object.assign({},r,{n:que.indexOf(r.nombre)+1||null})}).sort(function(a,b){return(a.n||0)-(b.n||0)});return Object.assign({},m,x)}
 function sorteo(m,o,cuantos,azar){m=filtra(m,o);var l=(m.sitios||m.rios||m.regiones).filter(function(r){return r.n});if(l.length>120)l=l.slice().sort(function(a,b){return b.a-a.a}).slice(0,110);l=l.map(function(r){return r.nombre});
-  for(var i=l.length-1;i>0;i--){var j=Math.floor(azar()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}return l.length<2*cuantos?[l.slice(0,cuantos),l.slice(-cuantos)]:[l.slice(0,cuantos),l.slice(cuantos,2*cuantos)]}
+  for(var i=l.length-1;i>0;i--){var j=Math.floor(azar()*(i+1)),t=l[i];l[i]=l[j];l[j]=t}if(l.length<=cuantos)return[l,l.slice(l.length>>1).concat(l.slice(0,l.length>>1))];return l.length<2*cuantos?[l.slice(0,cuantos),l.slice(-cuantos)]:[l.slice(0,cuantos),l.slice(cuantos,2*cuantos)]}
 
 /* mapa físico con solo una parte: los ríos, o las montañas y llanuras. Los números vuelven a empezar en el 1 */
-function filtra(m,o){if(!m.sitios||!/^(rios|tierra)$/.test(o.sale||''))return m;var agua=o.sale=='rios';
+function filtra(m,o){
+  /* mapa de ríos: solo los ocho grandes, o todos los que llegan al mar */
+  if(!m.sitios&&m.rios&&/^(grandes|mar)$/.test(o.sale||''))return Object.assign({},m,{rios:m.rios.filter(function(r){return o.sale=='mar'?/^(mar|océano) /.test(r.va):/^(Miño|Duero|Tajo|Guadiana|Guadalquivir|Ebro|Júcar|Segura)$/.test(r.nombre)}).map(function(r,i){return Object.assign({},r,{n:i+1})})});
+  if(!m.sitios||!/^(rios|tierra)$/.test(o.sale||''))return m;var agua=o.sale=='rios';
   return Object.assign({},m,{rios:agua?m.rios:[],sitios:m.sitios.filter(function(r){return agua?r.va:/^(sierra|llano|pico)$/.test(r.tipo)}).map(function(r,i){return Object.assign({},r,{n:i+1})})})}
 
 /* Hoja completa. Devuelve {w,h,l:[…]} */
